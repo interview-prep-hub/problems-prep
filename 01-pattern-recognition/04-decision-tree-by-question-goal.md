@@ -8,13 +8,13 @@ The input tells you what you have. The goal tells you what you must produce, and
 
 - **Find a value:** sorted means binary search. A number whose yes or no test flips only once means binary search on the answer. Otherwise use a hash set.
 - **Find a pair or triple:** unsorted with indexes means a hash map. Otherwise sort and use two pointers. For a triple, fix one item first.
-- **Contiguous subarray:** fixed length means a fixed window. A monotonic rule means a variable window. A sum with negative values means prefix sums.
+- **Contiguous subarray:** fixed length means a fixed window. A monotonic rule means a variable window. A sum with negative values means prefix sums. For a total over all subarrays or pairs, count what each item adds.
 - **Subsequence:** gaps are allowed, so think DP. A window cannot skip items.
-- **Count the ways:** "modulo 10^9 + 7" means the answer is too big to list. Use DP or a formula, not backtracking.
-- **Min or max cost:** "minimize the largest" usually means binary search on the answer. Use greedy only when you can prove the local choice is safe. Otherwise use DP.
-- **Is it possible:** often the same technique as min or max, but you can stop at the first yes.
-- **List all solutions:** if the number of answers can grow exponentially, use backtracking.
-- **Top k:** a heap of size k. A min-heap keeps the k largest.
+- **Count the ways:** "modulo 10^9 + 7" means the answer is too big to list. Use DP or a formula, not backtracking. For a probability or an expected value, think of DP over states first.
+- **Min or max cost:** "minimize the largest" usually means binary search on the answer. Use greedy only when you can prove the local choice is safe. Otherwise use DP. To make all items equal with steps of 1 on one item, aim for the median.
+- **Is it possible:** often the same technique as min or max, but you can stop at the first yes. In a two-player game, a state wins if some move leaves a losing state.
+- **List all solutions:** if the number of answers can grow exponentially, use backtracking. For one answer only, build the smallest one greedily, or find a pattern that gives any valid one.
+- **Top k:** a heap of size k. A min-heap keeps the k largest. If the candidates are too many to store, count how many are at most x, and binary search on x.
 - **Next greater or smaller:** nearest by position means a monotonic stack. Nearest by value means an ordered set.
 - **Shortest path:** same cost per step means BFS. Costs of 0 and 1 mean 0-1 BFS. Non-negative costs mean Dijkstra. Negative costs or a step limit mean Bellman-Ford.
 - **Ordering with dependencies:** "A before B" means topological sort.
@@ -41,7 +41,7 @@ nums = [4, 2, 1, 2], target = 5
 Same data. Different chapters. So do these four steps:
 
 1. **Name the goal.** Read the last sentence. Say the goal in one short phrase, using the table below.
-2. **Walk the tree.** Answer each question with yes or no. Check the real input. Do not guess from the problem's story.
+2. **Walk the tree.** Answer each question, and follow the matching arrow. Check the real input. Do not guess from the problem's story.
 3. **Check the lookalike.** Each tree has a table that says why its neighbours do not fit. Read that row.
 4. **Check the constraints.** Use [Constraints Tell You the Algorithm](02-constraints-tell-you-the-algorithm.md) to confirm the speed you need.
 
@@ -64,6 +64,14 @@ A problem can pass through two trees. For example, "minimum cost" can send you t
 | "Connected", "same group", "islands" | [13. Connectivity](#13-connectivity) |
 | "For each query", "sum from l to r" | [14. Range queries](#14-range-queries) |
 | "Palindrome" | [15. Palindromes](#15-palindromes) |
+| "Sum over all subarrays", "total over all pairs" | [A sum over all subarrays or pairs](#a-sum-over-all-subarrays-or-pairs) |
+| "Probability", "expected number of" | [Probability and expected value](#probability-and-expected-value) |
+| "Minimize the maximum", "maximize the minimum" | [Minimize the maximum](#minimize-the-maximum) |
+| "Make all elements equal" | [Make all elements equal](#make-all-elements-equal) |
+| "Who wins", "both play optimally" | [Who wins a game](#who-wins-a-game) |
+| "Lexicographically smallest" | [The lexicographically smallest answer](#the-lexicographically-smallest-answer) |
+| "Return any valid answer", "construct" | [Construct any valid answer](#construct-any-valid-answer) |
+| "k-th smallest" among a huge number of candidates | [The k-th smallest of something too big to list](#the-k-th-smallest-of-something-too-big-to-list) |
 
 ## 1. Find a value
 
@@ -166,7 +174,7 @@ flowchart TD
 | Fixed sliding window | [Sliding Window: Fixed Size](../05-core-patterns/04-sliding-window-fixed.md) | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/), [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) | Every window has the same size, so you need no shrink rule. An anagram of `p` always has the length of `p`. |
 | Monotonic queue | [Monotonic Queue](../05-core-patterns/13-monotonic-queue.md) | [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | A running sum can subtract the leaving item. A maximum cannot. When the max leaves, you need the next best one. |
 | Kadane | [Kadane's Algorithm](../05-core-patterns/08-kadane-and-subarray-dp.md) | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/), [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | No rule tells a window when to shrink. Kadane asks one thing at each index: extend the old piece, or start again? A product also tracks the smallest value, because a negative flips it. |
-| Contribution technique | [Contribution Technique](../05-core-patterns/18-contribution-technique.md) | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/), [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | Do not visit each subarray. Ask how many subarrays each item affects. |
+| Contribution technique | [Contribution Technique](../05-core-patterns/18-contribution-technique.md) | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/), [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | Do not visit each subarray. Ask how many subarrays each item affects. See [A sum over all subarrays or pairs](#a-sum-over-all-subarrays-or-pairs). |
 | Variable sliding window | [Sliding Window: Variable Size](../05-core-patterns/05-sliding-window-variable.md) | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/), [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/), [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) | A monotonic rule lets you throw away a start for good. Monotonic means the rule flips only one way as the window grows. |
 | Prefix sums and hash map | [Prefix Sums](../05-core-patterns/06-prefix-sums.md) | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/), [Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/), [Contiguous Array](https://leetcode.com/problems/contiguous-array/) | With negative values, or a rule like "divisible by k", a window has no safe move. The map finds earlier prefixes that match. |
 | Prefix sums and monotonic queue | [Monotonic Queue](../05-core-patterns/13-monotonic-queue.md) | [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | A hash map only finds exact values, and "at least" needs the best earlier prefix. |
@@ -184,6 +192,34 @@ flowchart TD
 **Negative numbers alone do not ban the window.** The real test is whether the rule is monotonic. In [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/), a new item can never shrink the gap between largest and smallest, even with negative values. So the window still works, with two [monotonic queues](../05-core-patterns/13-monotonic-queue.md) holding the largest and smallest.
 
 **Trap:** [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) says "consecutive", but it means consecutive values such as 4, 5, 6 at any positions. It is not a subarray. Use a [hash set](../02-arrays-strings-hashing/04-hashing-patterns.md).
+
+### A sum over all subarrays or pairs
+
+**Words that show this goal:** "sum over all subarrays", "for every substring, add up", "total distance between all pairs".
+
+There are about n^2 groups, so do not build them. Flip the question: how much does one item add to the total? In `[1, 2, 3]`, the item at index `i` (from 0) is in `(i + 1) * (n - i)` subarrays, which gives 3, 4 and 3. So the sum of all subarray sums is `1*3 + 2*4 + 3*3 = 20`.
+
+```mermaid
+flowchart TD
+    A["A total over many groups"] --> B{"Are the groups subarrays or substrings?"}
+    B -->|"yes"| C{"What does one group give?"}
+    C -->|"its sum, or a count of some letters"| D["Count the groups that hold each item"]
+    C -->|"its minimum or maximum"| E["Contribution with a monotonic stack"]
+    C -->|"its letters that appear once"| F["Contribution with previous and next copy"]
+    B -->|"no, pairs"| G{"What does one pair give?"}
+    G -->|"absolute difference"| H["Sort, then prefix sums"]
+    G -->|"number of differing bits"| I["Count each bit alone"]
+```
+
+| Leaf | Chapter | Real problems | Why it works |
+|---|---|---|---|
+| Count the groups that hold each item | [Contribution Technique](../05-core-patterns/18-contribution-technique.md) | [Vowels of All Substrings](https://leetcode.com/problems/vowels-of-all-substrings/) | Each vowel adds 1 to every substring that holds it. |
+| Contribution with a monotonic stack | [Contribution Technique](../05-core-patterns/18-contribution-technique.md), [Monotonic Stack](../05-core-patterns/12-monotonic-stack.md) | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/), [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | The nearest smaller or bigger item on each side limits where an item is the minimum or maximum. For equal values, make one side strict and the other not, so that no subarray counts twice. |
+| Contribution with previous and next copy | [Contribution Technique](../05-core-patterns/18-contribution-technique.md) | [Count Unique Characters of All Substrings of a Given String](https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/) | Take one copy of a letter. It is the only copy of its letter in a substring exactly when the substring holds it, but does not hold the previous or the next copy of that letter. |
+| Sort, then prefix sums | [Prefix Sums](../05-core-patterns/06-prefix-sums.md) | [Sum of Absolute Differences in a Sorted Array](https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/), [Sum of Distances](https://leetcode.com/problems/sum-of-distances/) | After sorting, all earlier values are at most `x`. With `c` of them and sum `s`, their differences from `x` add to `x * c - s`. Later values are the mirror case, which you need when each item wants its own total. In Sum of Distances, first group equal values with a hash map. In each group you compare indexes, and they are already in order if you collect them from left to right. |
+| Count each bit alone | [Bit Manipulation](../05-core-patterns/17-bit-manipulation.md) | [Total Hamming Distance](https://leetcode.com/problems/total-hamming-distance/) | If `c` of the `n` numbers have a 1 at some bit, then `c * (n - c)` pairs differ at that bit. |
+
+Use `long long` for these totals. The same idea works for a total over all **subsequences**: count in how many of them each item matters. In [Sum of Subsequence Widths](https://leetcode.com/problems/sum-of-subsequence-widths/), you add `max - min` of every subsequence. Sort first. Then the item at index `i` is the maximum of `2^i` subsequences and the minimum of `2^(n-1-i)` subsequences.
 
 ## 4. Subsequence questions
 
@@ -226,7 +262,7 @@ flowchart TD
 
 **The key thought:** backtracking visits every answer once, so it takes at least as many steps as the count. When a problem says "return it modulo 10^9 + 7", it is telling you that the count can be far too big to visit. So you must add up counts without visiting each way.
 
-If you count subarrays, go to [tree 3](#3-contiguous-subarray-questions). If you count pairs, go to [tree 2](#2-find-a-pair-or-triple). Otherwise use this tree.
+If you count subarrays, go to [tree 3](#3-contiguous-subarray-questions). If you count pairs, go to [tree 2](#2-find-a-pair-or-triple). For a chance or an average, go to [Probability and expected value](#probability-and-expected-value). Otherwise use this tree.
 
 ```mermaid
 flowchart TD
@@ -259,11 +295,40 @@ flowchart TD
 
 **Two rarer cases.** To count the shortest paths in a graph, use [Dijkstra](../08-graphs/08-dijkstra.md) and keep a count next to each distance, as in [Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/). If n is near 10^18, even O(n) is too slow. A fixed rule such as Fibonacci then needs [matrix exponentiation](../11-math-geometry-games/05-matrix-exponentiation.md).
 
+### Probability and expected value
+
+**Words that show this goal:** "probability that", "chance of", "expected number of", "on average".
+
+A **probability** is a number from 0 to 1 that says how likely an event is. An **expected value** is the long-run average of a result: each possible result times its probability, added up. For example, flip a fair coin until the first head. You always flip once, and half the time you start again. So `E = 1 + 0.5 * E`, and `E = 2` flips.
+
+```mermaid
+flowchart TD
+    A["Probability or expected value"] --> B{"Must your code make random choices?"}
+    B -->|"yes"| C["Randomized algorithm"]
+    B -->|"no"| D{"Does a process move from state to state?"}
+    D -->|"yes"| E{"Asked for a chance, or an average cost?"}
+    E -->|"chance"| F["Probability DP"]
+    E -->|"average cost"| G["Expected value DP"]
+    D -->|"no"| H{"Need the average of a total of many small parts?"}
+    H -->|"yes"| I["Add the expected value of each part"]
+    H -->|"no"| J["Combinatorics: count the cases"]
+```
+
+| Leaf | Chapter | Real problems | Why this leaf |
+|---|---|---|---|
+| Probability DP | [Counting and Probability DP](../09-dynamic-programming/14-counting-and-probability-dp.md) | [Knight Probability in Chessboard](https://leetcode.com/problems/knight-probability-in-chessboard/), [New 21 Game](https://leetcode.com/problems/new-21-game/), [Soup Servings](https://leetcode.com/problems/soup-servings/) | It is counting DP with weights. Each state passes its chance to the next states, times the chance of that move. |
+| Expected value DP | [Counting and Probability DP](../09-dynamic-programming/14-counting-and-probability-dp.md) | Classic: average number of die rolls until the total reaches n | Work back from the end, where the remaining cost is 0. A state costs this step plus the weighted average of the next states. If a state can lead back to itself, solve its equation, as with the coin above. |
+| Add the expected value of each part | [Counting and Probability DP](../09-dynamic-programming/14-counting-and-probability-dp.md) | Classic: average number of heads in n fair flips, which is n / 2 | The expected value of a sum is the sum of the expected values, even when the parts depend on each other. A part that is 1 when an event happens, and 0 when it does not, has an expected value equal to the chance of the event. |
+| Combinatorics | [Combinatorics](../11-math-geometry-games/04-combinatorics.md) | Classic: chance that two dice add to 7, which is 6 cases of 36 | When all cases are equally likely, the answer is good cases divided by all cases. |
+| Randomized algorithm | [Randomized Algorithms](../11-math-geometry-games/06-randomized-algorithms.md) | [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/), [Shuffle an Array](https://leetcode.com/problems/shuffle-an-array/), [Implement Rand10() Using Rand7()](https://leetcode.com/problems/implement-rand10-using-rand7/) | Here you do not compute a probability. Your code must produce results with the asked probabilities. |
+
+**Trap:** [Path with Maximum Probability](https://leetcode.com/problems/path-with-maximum-probability/) asks for the best single route, not a total chance. That is the [shortest path tree](#11-shortest-path).
+
 ## 6. Min or max cost
 
 **Words that show this goal:** "minimum cost", "maximum profit", "fewest", "at least how many", "best".
 
-This goal has two steps. The first tree picks the family. The second tree picks the kind of DP.
+This goal has two steps. The first tree picks the family. The second tree picks the kind of DP. Two special goals have their own branches after them: [Minimize the maximum](#minimize-the-maximum) and [Make all elements equal](#make-all-elements-equal).
 
 ```mermaid
 flowchart TD
@@ -322,11 +387,51 @@ flowchart TD
 | Bitmask DP | [Bitmask DP](../09-dynamic-programming/12-bitmask-dp.md) | [Smallest Sufficient Team](https://leetcode.com/problems/smallest-sufficient-team/), [Minimum XOR Sum of Two Arrays](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) | The set of items already used or covered. |
 | One-dimensional DP | [One-Dimensional DP](../09-dynamic-programming/02-one-dimensional-dp.md) | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | Only the current position. |
 
+### Minimize the maximum
+
+**Words that show this goal:** "minimize the largest", "minimize the maximum", "maximize the minimum".
+
+Turn it into a yes or no question: "can every part stay at or below `x`?". Split `[7, 2, 5]` into 2 contiguous parts. With `x = 6` the answer is no, because 7 alone is too big. With `x = 7` it is yes: `[7]` and `[2, 5]`. So the smallest largest sum is 7. A larger `x` never turns a yes into a no, so [binary search](../04-sorting-searching/07-binary-search-on-answer.md) can find the smallest yes. For "maximize the minimum", ask "can every part reach at least `x`?", and search for the largest yes. How you can test one `x` decides what else you need. The last two rows are special: one needs no search, and one has only a slow test.
+
+| What you see | Technique | Real problems |
+|---|---|---|
+| One greedy pass that fills parts in order can test `x` | [Binary search on the answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/), [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) |
+| A formula for each item, such as how many cuts it needs, can test `x` | [Binary search on the answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Minimum Limit of Balls in a Bag](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/), [Minimized Maximum of Products Distributed to Any Store](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/) |
+| To test `x`, walk the sorted values and take the next one as soon as the gap is at least `x` | Sort, then [binary search on the answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/), [Maximum Tastiness of Candy Basket](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/) |
+| To test `x`, look for a route that uses only cells or steps of cost at most `x` | Binary search with [BFS](../08-graphs/02-bfs-and-dfs.md), or [Dijkstra](../08-graphs/08-dijkstra.md), or [Union-Find](../08-graphs/07-union-find.md) | [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/), [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) |
+| No search is needed: units can only move left, so each prefix has a lowest possible maximum | [Prefix sums](../05-core-patterns/06-prefix-sums.md): take the largest prefix average, rounded up | [Minimize Maximum of Array](https://leetcode.com/problems/minimize-maximum-of-array/) |
+| No quick test of `x`: any item can go to any group, and n is tiny | [Backtracking](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md) or [bitmask DP](../09-dynamic-programming/12-bitmask-dp.md) | [Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/) |
+
+### Make all elements equal
+
+**Words that show this goal:** "make all elements equal", "minimum moves so that every value is the same".
+
+First ask what one move is. The move decides the target value. Take `[1, 2, 9]`, where one move adds or subtracts 1 on one item. The target 2 (the **median**, the middle value after sorting) costs `1 + 0 + 7 = 8` moves. The target 4 (the average) costs `3 + 2 + 5 = 10`.
+
+```mermaid
+flowchart TD
+    A["Make all elements equal"] --> B{"What does one move do?"}
+    B -->|"plus or minus a fixed step on one item"| C{"Same price for every item?"}
+    C -->|"yes"| D["Aim for the median"]
+    C -->|"no"| E["Weighted median"]
+    B -->|"plus 1 on all items but one"| F["Think of it as minus 1 on one item"]
+    B -->|"at most k plus-1 moves, make the most items equal"| G["Sort, then variable window"]
+```
+
+| Leaf | Chapter | Real problems | Why this leaf |
+|---|---|---|---|
+| Median | [Quick Sort and Quickselect](../04-sorting-searching/03-quick-sort-and-quickselect.md) | [Minimum Moves to Equal Array Elements II](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/), [Minimum Operations to Make a Uni-Value Grid](https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/) | Moving the target toward the side with more items lowers the total, so you stop at the middle. With a step of `s`, all values must first have the same remainder when divided by `s`. |
+| Weighted median | [Quick Sort and Quickselect](../04-sorting-searching/03-quick-sort-and-quickselect.md), [Other Searching Algorithms](../04-sorting-searching/08-other-searches.md) | [Minimum Cost to Make Array Equal](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) | An item with price `p` acts like `p` copies of itself. Sort by value and stop where half of the total price is reached. Ternary search on the target also works, because the total cost is convex: its slope never decreases. |
+| Minus 1 on one item | [Transform the Input](../05-core-patterns/21-transform-the-input.md) | [Minimum Moves to Equal Array Elements](https://leetcode.com/problems/minimum-moves-to-equal-array-elements/) | Only the differences between items matter. So everything comes down to the minimum, and the answer is `sum - n * min`. |
+| Sort, then variable window | [Sliding Window: Variable Size](../05-core-patterns/05-sliding-window-variable.md) | [Frequency of the Most Frequent Element](https://leetcode.com/problems/frequency-of-the-most-frequent-element/) | The items to raise sit next to each other after sorting. Raising them to the right end costs `right value * length - window sum`. |
+
+**Trap:** the average is the best target for the sum of **squared** differences, not for the number of moves.
+
 ## 7. Is it possible
 
 **Words that show this goal:** "can you", "return true if", "is it possible", "determine whether".
 
-A yes or no question is often a min or max question with the number removed. Finding one good answer is enough, so you can stop early. Ask first: **is there a rule between pairs of items?** The kind of rule picks the graph tool.
+A yes or no question is often a min or max question with the number removed. Finding one good answer is enough, so you can stop early. If two players take turns, go to [Who wins a game](#who-wins-a-game). Otherwise ask first: **is there a rule between pairs of items?** The kind of rule picks the graph tool.
 
 ```mermaid
 flowchart TD
@@ -360,11 +465,40 @@ flowchart TD
 
 **Trap:** "can you finish within h hours?" with a number to choose is the test inside [binary search on the answer](../04-sorting-searching/07-binary-search-on-answer.md). If the problem then asks for the smallest such number, go to [tree 6](#6-min-or-max-cost).
 
+### Who wins a game
+
+**Words that show this goal:** "two players take turns", "both play optimally", "return true if the first player wins".
+
+A state is **winning** if at least one move leads to a losing state for the other player. It is **losing** if every move leads to a winning state. Here is a game: take 1, 2 or 3 stones, and whoever takes the last stone wins. With 1, 2 or 3 stones you win at once. With 4, every move leaves 1, 2 or 3, so 4 is losing. With 5, take 1 and leave 4, so 5 is winning.
+
+```mermaid
+flowchart TD
+    A["Two players, both play well"] --> B{"Do the players collect points?"}
+    B -->|"yes"| C["Score difference DP"]
+    B -->|"no"| D{"Can a position repeat?"}
+    D -->|"yes"| E["Work backwards from the final positions"]
+    D -->|"no"| F{"Separate piles or parts, same moves for both?"}
+    F -->|"yes"| G["Grundy numbers and XOR"]
+    F -->|"no"| H{"Do small cases show a simple rule?"}
+    H -->|"yes"| I["Math rule, then prove it"]
+    H -->|"no"| J["Win or lose DP"]
+```
+
+| Leaf | Chapter | Real problems | Why this leaf |
+|---|---|---|---|
+| Math rule | [Game Theory](../11-math-geometry-games/08-game-theory.md) | [Nim Game](https://leetcode.com/problems/nim-game/), [Divisor Game](https://leetcode.com/problems/divisor-game/) | In Nim Game you lose exactly when n is a multiple of 4. From a multiple, every move leaves a non-multiple. From a non-multiple, one move gets back to a multiple. |
+| Win or lose DP | [Game Theory](../11-math-geometry-games/08-game-theory.md), [Bitmask DP](../09-dynamic-programming/12-bitmask-dp.md) | [Stone Game IV](https://leetcode.com/problems/stone-game-iv/), [Can I Win](https://leetcode.com/problems/can-i-win/) | Remember the result of each state. In Can I Win, the state is the set of used numbers, so a bitmask holds it. |
+| Score difference DP | [Game Theory](../11-math-geometry-games/08-game-theory.md), [Interval DP](../09-dynamic-programming/09-interval-dp.md) | [Predict the Winner](https://leetcode.com/problems/predict-the-winner/), [Stone Game III](https://leetcode.com/problems/stone-game-iii/) | Store the best value of "my score minus the other score". One move is worth the points you take minus that value for the next state. |
+| Grundy numbers and XOR | [Game Theory](../11-math-geometry-games/08-game-theory.md) | [Game of Nim](https://leetcode.com/problems/game-of-nim/) (Premium) | The **Grundy number** of a position is the smallest number, starting from 0, that is not the Grundy number of any position one move away. Suppose the game must end, both players have the same moves, each turn is a move in exactly one part, and the player who cannot move loses. Then the first player wins exactly when the XOR of the Grundy numbers of all parts is not 0. In plain Nim, a pile's Grundy number is its size. |
+| Work backwards | [Game Theory](../11-math-geometry-games/08-game-theory.md) | [Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | Positions form cycles, so plain recursion never ends. Start from decided positions and spread the results back. What stays undecided is a draw. |
+
+**Trap:** do not assume that taking the biggest item now is best. Two players take a number from either end of `[3, 9, 1, 2]`. If you take the 3, the other player gets the 9. If you take the 2, the 9 will be yours on your next turn, whatever they do.
+
 ## 8. List all solutions
 
 **Words that show this goal:** "return all", "generate all", "list every", "all possible".
 
-Do not jump to backtracking when you see "all". First ask how many answers there can be. [3Sum](https://leetcode.com/problems/3sum/) says "all triplets", but there are at most about n^2 of them. So a smart scan can find them without trying every group. Backtracking is for answers that can grow exponentially, such as 2^n. In those problems n is small, because just printing the output takes that long.
+Do not jump to backtracking when you see "all". First ask how many answers there can be. [3Sum](https://leetcode.com/problems/3sum/) says "all triplets", but there are at most about n^2 of them. So a smart scan can find them without trying every group. Backtracking is for answers that can grow exponentially, such as 2^n. In those problems n is small, because just printing the output takes that long. If you need only one answer, see [The lexicographically smallest answer](#the-lexicographically-smallest-answer) or [Construct any valid answer](#construct-any-valid-answer) below.
 
 ```mermaid
 flowchart TD
@@ -391,6 +525,59 @@ flowchart TD
 | Subsets | [Backtracking: Subsets](../06-recursion-backtracking-greedy/02-backtracking-subsets.md) | [Subsets](https://leetcode.com/problems/subsets/), [Subsets II](https://leetcode.com/problems/subsets-ii/) | Every group of any size is valid. Each item is in or out. |
 
 **Trap:** [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) asks for all ways to cut a string. Each gap between letters is "cut" or "no cut", so it has the shape of subsets. If it asked only for the fewest cuts, it would be [DP](../09-dynamic-programming/08-palindrome-dp.md). Listing and optimizing use different tools, even on the same input.
+
+### The lexicographically smallest answer
+
+**Words that show this goal:** "lexicographically smallest", "smallest in dictionary order".
+
+**Lexicographic order** is dictionary order: the first position that differs decides. So when all answers have the same length, fill the positions from left to right with the smallest choice that can still be completed. Keep each different letter of `"bcab"` exactly once, without changing the order. Starting with `a` fails, because no `c` comes after the `a`. Starting with `b` works, and the answer is `"bca"`.
+
+```mermaid
+flowchart TD
+    A["Smallest answer in dictionary order"] --> B{"What are you building?"}
+    B -->|"keep some items in their order"| C["Monotonic stack"]
+    B -->|"swap letters at allowed index pairs"| D["Union-Find, then sort each group"]
+    B -->|"an order where A comes before B"| E["Topological sort with a min-heap"]
+    B -->|"a route that uses every edge once"| F["Euler path, smallest edge first"]
+    B -->|"something else that follows rules"| G["Smallest choice that can still finish"]
+```
+
+| Leaf | Chapter | Real problems | The "can still finish" test |
+|---|---|---|---|
+| Monotonic stack | [Monotonic Stack](../05-core-patterns/12-monotonic-stack.md) | [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/), [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) | Pop a bigger item only if you can afford to lose it: the letter appears again later, or you still have removals left. |
+| Union-Find, then sort | [Union-Find](../08-graphs/07-union-find.md) | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | Letters can move freely inside one connected group, and never leave it. |
+| Topological sort with a min-heap | [Topological Sort](../08-graphs/06-topological-sort.md) | Classic: the smallest valid order of courses numbered 0 to n - 1 | Take the smallest course that waits for nothing. If the rules have no cycle, every such choice can be finished. |
+| Euler path | [Euler and Hamiltonian Paths](../08-graphs/14-euler-and-hamiltonian-paths.md) | [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | The smallest edge may lead to a dead end too early. Adding a node to the route only after all its edges are used, and then reversing the route, fixes this. |
+| Smallest choice that can still finish | [Greedy Foundations](../06-recursion-backtracking-greedy/06-greedy-foundations.md), [Backtracking: Constraint Search](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md) | [Construct Smallest Number From DI String](https://leetcode.com/problems/construct-smallest-number-from-di-string/) | If no quick test exists and n is small, try choices from small to large, and stop at the first complete answer. |
+
+### Construct any valid answer
+
+**Words that show this goal:** "return any", "construct", "any valid answer is accepted".
+
+You need one answer, so choose one that is easy to build. For "give n different integers that add to 0" with n = 5, return `[-2, -1, 0, 1, 2]`. Work in three steps. Find when no answer exists. Solve tiny cases by hand and look for a pattern. Then explain why the pattern keeps every rule.
+
+```mermaid
+flowchart TD
+    A["Return any valid answer"] --> B{"Must equal items stay apart?"}
+    B -->|"yes"| C["Greedy by the largest count left"]
+    B -->|"no"| D{"Rules that say A before B?"}
+    D -->|"yes"| E["Topological sort"]
+    D -->|"no"| F{"Two options per item, with rules on pairs?"}
+    F -->|"yes"| G["2-SAT"]
+    F -->|"no"| H{"Can a fixed pattern or a sorted order work?"}
+    H -->|"yes"| I["Constructive pattern"]
+    H -->|"no"| J["Backtracking, stop at the first answer"]
+```
+
+| Leaf | Chapter | Real problems | Why this leaf |
+|---|---|---|---|
+| Greedy by the largest count | [Top K With Heaps](../05-core-patterns/14-top-k-and-heaps.md) | [Reorganize String](https://leetcode.com/problems/reorganize-string/), [Distant Barcodes](https://leetcode.com/problems/distant-barcodes/), [Longest Happy String](https://leetcode.com/problems/longest-happy-string/) | The most common item is the hardest to place, so use it as early as the rules allow. |
+| Topological sort | [Topological Sort](../08-graphs/06-topological-sort.md) | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Any order that respects every rule is accepted. |
+| 2-SAT | [2-SAT](../08-graphs/17-two-sat.md) | Classic: give each person one of two shifts, with rules between pairs of people | Each rule can be rewritten as statements of the form "if this choice, then that choice". Each statement is an edge in a graph. |
+| Constructive pattern | [Simulation, Enumeration and Brainteasers](../02-arrays-strings-hashing/06-simulation-and-enumeration.md) | [Find N Unique Integers Sum up to Zero](https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/), [DI String Match](https://leetcode.com/problems/di-string-match/), [Gray Code](https://leetcode.com/problems/gray-code/), [Array With Elements Not Equal to Average of Neighbors](https://leetcode.com/problems/array-with-elements-not-equal-to-average-of-neighbors/) | A rule such as "take from the low end or the high end", or "sort, then place small and big values in turn", builds the answer directly. |
+| Backtracking | [Backtracking: Constraint Search](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md) | [Sudoku Solver](https://leetcode.com/problems/sudoku-solver/) | No pattern is known and the input is small. |
+
+**"When is it impossible?"** For Reorganize String, an answer exists exactly when no letter appears more than `(n + 1) / 2` times (integer division). With more copies, two of them must touch. Otherwise, fill positions 0, 2, 4 and so on, then 1, 3, 5 and so on, placing all copies of one letter before the next letter, and the most common letter first.
 
 ## 9. Top k
 
@@ -420,13 +607,36 @@ flowchart TD
 | Heap of size k | [Top K With Heaps](../05-core-patterns/14-top-k-and-heaps.md) | [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/), [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) | A min-heap keeps the k largest, because its top is the smallest kept item and the first to be thrown out. A max-heap keeps the k smallest, as in K Closest Points. It costs O(n log k) time. |
 | Two heaps | [Two Heaps](../05-core-patterns/15-two-heaps.md) | [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | The median sits between a lower half and an upper half. One max-heap and one min-heap show both middle values. |
 | K-way merge | [K-Way Merge](../05-core-patterns/16-k-way-merge.md) | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/), [Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) | The next smallest item is always at the front of some list. A heap holds only those fronts. |
-| Binary search on the value | [Binary Search on the Answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/), [Kth Smallest Number in Multiplication Table](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) | There are too many values to store. But "how many values are at most x?" can be counted quickly, and that count never falls as x rises. |
+| Binary search on the value | [Binary Search on the Answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/), [Kth Smallest Number in Multiplication Table](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) | There are too many values to store. But "how many values are at most x?" can be counted quickly, and that count never falls as x rises. For other tools, see [The k-th smallest of something too big to list](#the-k-th-smallest-of-something-too-big-to-list). |
 | Quickselect | [Quick Sort and Quickselect](../04-sorting-searching/03-quick-sort-and-quickselect.md) | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | It is O(n) on average, and O(n^2) in the worst case. A stream cannot use it, because all the data must be present. |
 | Bucket sort | [Counting, Radix and Bucket Sort](../04-sorting-searching/04-non-comparison-sorts.md) | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/), [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) | A count can never pass n, so counts can be used as array indexes. |
 
 **Trap 1:** [Find K Closest Elements](https://leetcode.com/problems/find-k-closest-elements/) gives a sorted array, so the k closest values form one contiguous block. [Binary search](../04-sorting-searching/06-binary-search-basics.md) finds the block, and a heap would ignore the order you were given.
 
 **Trap 2:** [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) looks like a stream, but items also leave. A plain heap cannot remove from the middle. Use an [ordered set](../05-core-patterns/19-ordered-set-patterns.md), or [two heaps](../05-core-patterns/15-two-heaps.md) that skip removed items when they reach the top.
+
+### The k-th smallest of something too big to list
+
+**Words that show this goal:** "k-th smallest" together with "all pairs", "all fractions", "the table", "all permutations".
+
+The candidates may number n^2 or more, so you cannot sort them all. Take the 3 by 3 multiplication table and ask for the 5th smallest value. Row `i` holds `min(3, x / i)` values that are at most `x` (integer division). For `x = 2` the rows give `2 + 1 + 0 = 3` values. For `x = 3` they give `3 + 1 + 1 = 5`. The answer is the smallest `x` whose count is at least 5, so it is 3.
+
+```mermaid
+flowchart TD
+    A["k-th smallest, too many to list"] --> B{"Dictionary order, and you can count each prefix block?"}
+    B -->|"yes"| C["Skip whole blocks"]
+    B -->|"no"| D{"Is k small, with each candidate leading to a few next ones?"}
+    D -->|"yes"| E["Heap that grows from the smallest"]
+    D -->|"no"| F{"Can you count the candidates at most x quickly?"}
+    F -->|"yes"| G["Binary search on the value"]
+    F -->|"no"| H["Check the limits again for a hidden structure"]
+```
+
+| Leaf | Chapter | Real problems | Why this leaf |
+|---|---|---|---|
+| Skip whole blocks | [Permutations and Combinations](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md), [Trie](../07-trees/13-trie.md) | [Permutation Sequence](https://leetcode.com/problems/permutation-sequence/), [K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) | A block is all the answers that begin with the same prefix. Count the answers in the next block. If that count is below k, skip the whole block and subtract the count from k. Otherwise go inside the block. |
+| Heap that grows from the smallest | [K-Way Merge](../05-core-patterns/16-k-way-merge.md) | [Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) | Pop the smallest candidate and push only its successors. You create about k candidates, not all of them. |
+| Binary search on the value | [Binary Search on the Answer](../04-sorting-searching/07-binary-search-on-answer.md) | [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/), [K-th Smallest Prime Fraction](https://leetcode.com/problems/k-th-smallest-prime-fraction/), [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/), [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) | The count of candidates at most `x` never falls as `x` rises. For multiples of several numbers, count with inclusion-exclusion: add the single counts, then correct for numbers counted more than once. |
 
 ## 10. Next greater or smaller
 

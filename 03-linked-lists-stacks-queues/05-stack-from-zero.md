@@ -7,7 +7,7 @@ A stack is a list where you add and remove only at one end. That one rule makes 
 ## Quick revision
 
 - A **stack** is last in, first out (**LIFO**): the last item you pushed is the first you pop.
-- Operations: `push` adds to the top, `pop` removes from the top, `top` reads it. All are O(1).
+- Operations: `push` adds to the top, `pop` removes from the top, `top` reads it. All are O(1). On a growing array, `push` is O(1) amortized (on average over many pushes).
 - **Overflow:** pushing to a full fixed-size stack. **Underflow:** popping from an empty stack.
 - Array version: keep `topIndex`, starting at -1. Linked list version: push and pop at the head.
 - `std::stack::pop()` returns nothing. Read `top()` first, and never call either on an empty stack.
@@ -49,7 +49,7 @@ Ask these four questions. If most answers are yes, use a stack.
 | Add or remove at both ends | [Deque](09-deque.md) | A stack has one open end. |
 | Always take the smallest or largest | [Heap](../07-trees/11-heap-from-zero.md) | A stack knows only the newest item. |
 | Next greater element for each item | [Monotonic stack](../05-core-patterns/12-monotonic-stack.md) | Still a stack, with one added rule that keeps it sorted. |
-| Only one kind of bracket, no order to check | A counter | A plain count of open brackets uses O(1) space. |
+| Only one kind of bracket, and you only need valid or not | A counter | Add 1 for `(` and subtract 1 for `)`. The count must never drop below 0 and must end at 0. This uses O(1) space. |
 | Read any position | [Array](../02-arrays-strings-hashing/01-arrays-from-zero.md) | A stack only shows its top. |
 
 ## 1. The idea in plain English
@@ -176,7 +176,7 @@ All tests passed
 
 A fixed array has a hard limit. Two other designs have none.
 
-- **Growing array:** when the array is full, make one twice as big and copy everything across. This is what `vector` does, so a push is O(1) amortized.
+- **Growing array:** when the array is full, make one twice as big and copy everything across. `vector` grows in a similar way, although the growth factor depends on the library. A push is O(1) **amortized**: one push can cost O(n) when it copies, but n pushes cost only O(n) in total. [Amortized analysis](../00-start-here/07-amortized-analysis.md) explains why.
 - **Linked list:** each push makes a new node at the head. The head is the top of the stack, because removing at the head is O(1) in a [singly linked list](01-singly-linked-list.md).
 
 ```cpp
@@ -292,10 +292,10 @@ int main() {
 | Design | push | pop | Memory | Limit |
 |---|---|---|---|---|
 | Fixed array | O(1) | O(1) | Fixed block, may be partly unused | Overflow when full |
-| Growing array | O(1) amortized | O(1) | Up to about twice what is used | Only available memory |
+| Growing array | O(1) amortized | O(1) | Room for up to about twice the largest size so far (this one never shrinks) | Only available memory |
 | Linked list | O(1), with one allocation | O(1) | One pointer per item | Only available memory |
 
-Prefer the growing array in practice. Its items sit together in memory, so it is faster than a linked list.
+Prefer the growing array in practice. Its items sit together in memory, so it is usually faster than a linked list.
 
 ## 4. `std::stack`
 
@@ -340,7 +340,7 @@ main calls a, a calls b:     b returns:     a returns:
    [main]                       [main]         [main]
 ```
 
-This is why deep recursion can crash a program with a **stack overflow**: the call stack has a limited size. It is also why any recursive function can be rewritten with an explicit stack, and why the recursive problems in this chapter use O(n) space even though they have no visible stack.
+**Recursion** means that a function calls itself. Each of those calls adds one more frame. This is why deep recursion can crash a program with a **stack overflow**: the call stack has a limited size. It is also why any recursive function can be rewritten with an explicit stack, and why the recursive problems in this chapter use O(n) space even though their extra storage is not visible.
 
 ## 6. Solved problems
 
@@ -354,7 +354,7 @@ This is why deep recursion can crash a program with a **stack overflow**: the ca
 
 **How to recognize it:** "Matching" and "correct order". A closing bracket must match the most recent opener that is still open, and "most recent unfinished" means a stack.
 
-**Brute force:** Repeatedly delete neighbouring pairs such as `()` until none are left. O(n^2) time.
+**Brute force:** Repeatedly delete a neighbouring pair `()`, `[]` or `{}` until no pair is left. The string is valid if nothing remains. There can be n / 2 deletions and each costs O(n), so this is O(n^2) time.
 
 **Key idea:** Push each opener. For a closer, the stack must not be empty, and its top must be the matching opener. At the end, the stack must be empty.
 
@@ -409,7 +409,7 @@ int main() {
 
 ### P2. Baseball Game ([LeetCode 682](https://leetcode.com/problems/baseball-game/), Easy)
 
-**Problem:** Process a list of operations on a score record. An integer records that score. `"+"` records the sum of the last two scores. `"D"` records double the last score. `"C"` removes the last score. Return the total.
+**Problem:** Process a list of operations on a score record. An integer records that score. `"+"` records the sum of the last two scores. `"D"` records double the last score. `"C"` removes the last score. Return the total. Every operation is valid, so the scores it needs always exist.
 
 **Example:** `["5", "2", "C", "D", "+"]` gives `30`.
 
@@ -514,7 +514,7 @@ int main() {
 
 **Complexity:** O(n + m) time and space.
 
-**Follow-up:** "Can you do it in O(1) space?" Yes. Walk both strings from the end with two pointers. Keep a count of pending backspaces for each string, skip the characters they delete, and compare the next real characters.
+**Follow-up:** "Can you do it in O(1) space?" Yes. Walk both strings from the end with two pointers. Going backwards, you see each `#` before the character it deletes. So keep a count of pending backspaces for each string and skip that many characters. Then compare the next surviving characters. The answer is `false` if they differ, or if only one string has a character left.
 
 ### P4. Remove All Adjacent Duplicates In String ([LeetCode 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/), Easy)
 
@@ -582,6 +582,18 @@ int main() {
 **How to recognize it:** You may use only the top, but you need to reach the bottom. Recursion gives you a hidden second stack: the items wait in the call frames.
 
 **Key idea:** Pop the top and hold it in a local variable. Insert into the smaller stack. Then push the held item back. When the stack is empty, you are at the bottom, so push the new value.
+
+**Dry run:** insert 9 into `1, 2, 3`. Each list is written from bottom to top.
+
+```text
+insert into [1, 2, 3]: hold 3
+  insert into [1, 2]: hold 2
+    insert into [1]: hold 1
+      insert into []: it is empty, so push 9    gives [9]
+    push 1 back                                 gives [9, 1]
+  push 2 back                                   gives [9, 1, 2]
+push 3 back                                     gives [9, 1, 2, 3]
+```
 
 ```cpp
 #include <bits/stdc++.h>
@@ -773,7 +785,7 @@ int main() {
 
 ### P8. Sort a Stack Using Another Stack (Classic, Medium)
 
-**Problem:** Sort a stack so that its largest item is on top. You may use one extra stack, and nothing else.
+**Problem:** Sort a stack so that its largest item is on top. You may use one extra stack and a single variable, but no other storage.
 
 **Example:** `34, 3, 31` (top is 31) becomes `3, 31, 34` (top is 34).
 
@@ -841,7 +853,7 @@ int main() {
 
 ### P9. Removing Stars From a String ([LeetCode 2390](https://leetcode.com/problems/removing-stars-from-a-string/), Medium)
 
-**Problem:** Each `*` removes itself and the closest non-star character to its left. Return the result.
+**Problem:** Each `*` removes itself and the closest non-star character to its left. Such a character always exists. Return the result.
 
 **Example:** `"leet**cod*e"` gives `"lecoe"`.
 
@@ -877,11 +889,11 @@ int main() {
 }
 ```
 
-**Complexity:** O(n) time and space. Using `erase` on the string instead would be O(n^2).
+**Complexity:** O(n) time and space. Calling `erase` in the middle of the input for every star would be O(n^2) in total, because each call shifts all the characters after it.
 
 ### P10. Min Stack ([LeetCode 155](https://leetcode.com/problems/min-stack/), Medium)
 
-**Problem:** Build a stack with `push`, `pop`, `top` and `getMin`, all in O(1) time.
+**Problem:** Build a stack with `push`, `pop`, `top` and `getMin` (the smallest value now in the stack), all in O(1) time. The last three are only called when the stack is not empty.
 
 **Example:** Push -2, 0, -3. `getMin` gives -3. After `pop`, `top` gives 0 and `getMin` gives -2.
 
@@ -1035,7 +1047,7 @@ int main() {
 
 **How to recognize it:** The problem describes a real stack, so the simplest thing is to run one.
 
-**Key idea:** Push the values in order. After each push, pop for as long as the top equals the next value in `popped`. Popping as soon as you can is always safe, because the values are distinct, so waiting can never help. At the end, the stack must be empty.
+**Key idea:** Push the values in order. After each push, pop for as long as the top equals the next value in `popped`. You must pop at that moment. If you push another value on top first, that value has to leave before the old top. It cannot be the next one in `popped`, because the values are distinct. So the simulation never has a real choice: the sequences are valid exactly when the stack is empty at the end.
 
 **Dry run:** on the example.
 
@@ -1085,7 +1097,7 @@ int main() {
 
 ### P13. Asteroid Collision ([LeetCode 735](https://leetcode.com/problems/asteroid-collision/), Medium)
 
-**Problem:** Each number is an asteroid. Its size is the absolute value, and its sign is its direction: positive moves right, negative moves left. When two meet, the smaller one explodes, and equal sizes both explode. Asteroids moving the same way never meet. Return what is left.
+**Problem:** Each non-zero number is an asteroid in a row. Its size is the absolute value, and its sign is its direction: positive moves right, negative moves left. When two meet, the smaller one explodes, and equal sizes both explode. Asteroids moving the same way never meet. Return what is left.
 
 **Example:** `[5, 10, -5]` gives `[5, 10]`. `[8, -8]` gives `[]`.
 
@@ -1147,7 +1159,7 @@ int main() {
 
 ### P14. Decode String ([LeetCode 394](https://leetcode.com/problems/decode-string/), Medium)
 
-**Problem:** A string encodes repeats as `k[text]`, which means `text` written k times. Brackets can be nested. Return the decoded string.
+**Problem:** A string encodes repeats as `k[text]`, which means `text` written k times, where k is a positive integer. Brackets can be nested. The input is always valid, and digits appear only in counts. Return the decoded string.
 
 **Example:** `"3[a2[c]]"` gives `"accaccacc"`.
 
@@ -1155,7 +1167,7 @@ int main() {
 
 **How to recognize it:** "Nested" brackets. An inner group must finish before the outer one can continue, so the outer state must wait. Waiting state means a stack.
 
-**Key idea:** Keep the current text and the current number. On `[`, push both, and start fresh. On `]`, pop the outer text and the count, then add the inner text that many times.
+**Key idea:** Keep the current text and the current number. On `[`, push both, and start fresh. On `]`, pop the outer text and the count, then add the inner text that many times. Use `move` when you save and restore a string, so that a long text is handed over instead of copied.
 
 **Dry run:** on `"3[a2[c]]"`.
 
@@ -1185,14 +1197,14 @@ public:
             if (isdigit((unsigned char)c)) {
                 number = number * 10 + (c - '0');  // a count can have several digits
             } else if (c == '[') {
-                saved.push_back({number, current});
+                saved.push_back({number, move(current)});
                 number = 0;
                 current.clear();
             } else if (c == ']') {
-                auto [count, outer] = saved.back();
+                auto [count, outer] = move(saved.back());
                 saved.pop_back();
                 for (int i = 0; i < count; i++) outer += current;
-                current = outer;
+                current = move(outer);
             } else {
                 current += c;
             }
@@ -1212,11 +1224,11 @@ int main() {
 }
 ```
 
-**Complexity:** O(L) time and space, where L is the length of the decoded output, plus the input length.
+**Complexity:** Let n be the input length, L the output length and d the deepest nesting, and assume that no brackets are empty. Time is O(n + L * (d + 1)), because a letter can be copied once for each pair of brackets around it. Space is O(n + L) for the saved entries and the text.
 
 ### P15. Remove All Adjacent Duplicates in String II ([LeetCode 1209](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/), Medium)
 
-**Problem:** Repeatedly remove k equal neighbouring letters until no such group is left. Return the result.
+**Problem:** Repeatedly remove k equal neighbouring letters until no such group is left, where k is at least 2. Return the result.
 
 **Example:** `"deeedbbcccbdaa"` with `k = 3` gives `"aa"`.
 
@@ -1263,7 +1275,7 @@ int main() {
 
 ### P16. Exclusive Time of Functions ([LeetCode 636](https://leetcode.com/problems/exclusive-time-of-functions/), Medium)
 
-**Problem:** A single CPU runs n functions, and functions can call each other. Logs have the form `"id:start:time"` or `"id:end:time"`, sorted by time. Time is measured in whole units, so a function that starts at 2 and ends at 5 runs for 4 units. Return the time spent in each function, not counting the functions it called.
+**Problem:** A single CPU runs n functions, and functions can call each other. Logs have the form `"id:start:time"` or `"id:end:time"`, in time order. A start is at the beginning of its time unit and an end is at the end of its unit, so a call from 2 to 5 lasts 4 units. Return the time spent in each function, not counting time spent in the calls it made.
 
 **Example:** With `n = 2` and `["0:start:0", "1:start:2", "1:end:5", "0:end:6"]`, the answer is `[3, 4]`.
 
@@ -1326,7 +1338,7 @@ int main() {
 }
 ```
 
-**Complexity:** O(m) time, where m is the number of logs, because each log has a fixed small size. O(m) space for the stack.
+**Complexity:** O(n + m) time, where m is the number of logs: O(n) to create the totals, and O(1) for each log because a log is short. O(n + m) space for the totals and the stack.
 
 ### P17. Two Stacks in One Array (Classic, Medium)
 
@@ -1345,7 +1357,8 @@ int main() {
         ^     ^
       top1   top2
 
-Full when top1 + 1 == top2.
+One slot is still free here.
+The array is full when top1 + 1 == top2.
 ```
 
 ```cpp
@@ -1427,7 +1440,7 @@ int main() {
 - `topOf[s]` is the top slot of stack s, or -1.
 - `freeSlot` is the first free slot.
 
-A push takes a slot from the free list. A pop gives its slot back. Each stack is a linked list that lives inside the arrays. [Array-based lists and memory](10-array-based-lists-and-memory.md) uses the same idea.
+The **free list** is the chain of slots that no stack is using. A push takes a slot from the free list. A pop gives its slot back. Each stack is a linked list that lives inside the arrays. [Array-based lists and memory](10-array-based-lists-and-memory.md) uses the same idea.
 
 **Dry run:** with k = 2 and n = 3.
 
@@ -1516,14 +1529,14 @@ int main() {
 
 ## Common pitfalls
 
-1. **Calling `top()` or `pop()` on an empty stack.** It is undefined behaviour. Check `empty()` first, and read each condition from left to right: `!s.empty() && s.top() == x`.
+1. **Calling `top()` or `pop()` on an empty `std::stack`.** It is undefined behaviour. Check `empty()` first. In a condition, put that check on the left: `!s.empty() && s.top() == x`. C++ stops at the first false part, so `top()` is never called on an empty stack.
 2. **Expecting `pop()` to return a value.** `std::stack::pop()` returns nothing. Read `top()` first.
 3. **Forgetting to check the stack at the end.** In [P1](#p1-valid-parentheses-leetcode-20-easy), `"(("` never fails during the loop. It fails only because the stack is not empty.
 4. **Using `<` in a min stack with two stacks.** Equal minimums must all be stored, so use `<=`.
 5. **Using `string::erase` for a backspace.** Removing from the end with `pop_back` is O(1). `erase` at a middle index is O(n).
 6. **Reading a multi-digit count one digit at a time.** In `"12[a]"` the count is 12. Build it with `number * 10 + digit`.
 7. **Treating a recursive solution as O(1) space.** The call stack holds a frame for each level.
-8. **Using a stack when a counter is enough.** With one bracket type, a counter gives O(1) space.
+8. **Using a stack when a counter is enough.** To check one bracket type, a counter gives O(1) space. Still return `false` as soon as it drops below 0, or `")("` will pass.
 
 ## Practice list
 
@@ -1541,7 +1554,7 @@ int main() {
 <details>
 <summary><strong>Q1. How do you know that a problem needs a stack?</strong></summary>
 
-I look for items that stay unfinished until something later arrives, with the most recent one finished first. Brackets, undo, nested structures and function calls all behave this way. If a new item only ever has to look at the most recent open item, a stack gives that in O(1), and the whole scan is O(n), because each item is pushed and popped at most once.
+I look for items that stay unfinished until something later arrives, with the most recent one finished first. Brackets, undo, nested structures and function calls all behave this way. If a new item only ever has to look at the most recent open item, a stack gives that in O(1). When each item is also pushed and popped at most once, all the stack work over the whole scan is O(n).
 
 </details>
 

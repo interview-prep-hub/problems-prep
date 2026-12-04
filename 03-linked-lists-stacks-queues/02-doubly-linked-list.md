@@ -9,7 +9,7 @@ A doubly linked list is a linked list where each node knows both its next and it
 - A **node** is one box in the list. Here it holds a value and two pointers: `prev` and `next`.
 - **The linking rule:** if `a->next` is `b`, then `b->prev` is `a`. Every operation must keep this rule true.
 - **Insert** between `before` and `after` changes 4 pointers: two in the new node, one in each neighbor.
-- **Delete** a node changes 2 pointers: `node->prev->next` and `node->next->prev`.
+- **Delete** changes 2 pointers: `node->prev->next` and `node->next->prev`.
 - With a pointer to the node, insert and delete cost **O(1)**. Finding the node by value or by index still costs O(n).
 - A **sentinel** is a fake node that holds no real data. Use two, `head` and `tail`, so that every real node has two real neighbors.
 - With sentinels, the first, last and only node need no special code.
@@ -17,17 +17,17 @@ A doubly linked list is a linked list where each node knows both its next and it
 - **Without sentinels,** check for `nullptr` on both sides, and update `head` when the first node goes away.
 - Compared with a singly linked list, it costs one more pointer per node, and gives backward walks and O(1) delete by pointer.
 - `std::list` is a doubly linked list. It has no `[]`, and its iterators stay valid when other elements change.
-- `splice` moves nodes between positions in O(1), with no copying.
+- `splice` moves nodes with no copying. One node or a whole list moves in O(1).
 - **LRU cache:** a hash map finds the node, and the doubly linked list moves it to the front in O(1).
 - **XOR linked list:** one `link` field stores `prev XOR next`. It saves one pointer per node, but it is rarely used in real code.
 
 ## How to recognize it
 
-For a data structure, recognition means asking which operations must be fast. Ask these five questions. If the first answer is yes, or the second and third are both yes, a doubly linked list is a strong candidate.
+For a data structure, recognition means asking which operations must be fast. Ask these five questions. A doubly linked list is a strong candidate when question 4 is a yes, and so is either question 1, or both 2 and 3. Question 5 often gives you that yes to question 1.
 
 1. Do you already hold a pointer to the node that you must remove or move, with no search?
 2. Must you step both forward and backward from a position?
-3. Are many inserts and deletes happening in the middle of the sequence?
+3. Are there many inserts and deletes in the middle, at positions you already hold?
 4. Can you live without jumping to an index in O(1)?
 5. Does another structure, such as a hash map, give you the node pointer?
 
@@ -37,7 +37,7 @@ For a data structure, recognition means asking which operations must be fast. As
 | "least recently used", "evict the oldest" | Hash map plus doubly linked list |
 | "move to front" | Unlink the node and link it again at the front, both O(1) |
 | "back" and "forward" with a current position | A current pointer that can move both ways |
-| "delete this node in O(1)" | You need `prev`, or a trick like [P2](#p2-delete-a-node-given-only-a-pointer-to-it-classic-easy) follow-up |
+| "delete this node in O(1)" | You need `prev`. For a singly linked list, see the follow-up of [P2](#p2-delete-a-node-given-only-a-pointer-to-it-classic-easy) |
 | "insert before the cursor", "text editor" | Nodes around a cursor, with cheap changes on both sides |
 | "add and remove from both ends and the middle" | A linked list, because a deque is slow in the middle |
 | "pairs in a sorted linked list" | Two pointers from both ends, which needs `prev` |
@@ -73,7 +73,7 @@ node->next->prev = node->prev    30's prev becomes 10
 after:   10 <-> 30
 ```
 
-Two pointer changes, and no walking. That is the whole reason this structure exists.
+Two pointer changes, and no walking.
 
 ## 2. Two pointers in each node
 
@@ -118,7 +118,7 @@ step 4:       C->prev = B
 finish:       A <-> B <-> C
 ```
 
-Fill in the new node first. The list stays correct while you do this, and you lose nothing. If you hold only `A`, this order also matters for a second reason: you reach `C` through `A->next`, so step 3 must come after step 2.
+Fill in the new node first. The list stays correct while you do this. If you hold only `A`, you reach `C` through `A->next`, so step 3 must come after step 2.
 
 ### Delete a node
 
@@ -173,9 +173,9 @@ In an interview, use sentinels when you write the structure yourself. Do not use
 
 ## 4. The full class
 
-This class has every operation, with sentinels. Read `insertBetween` and `remove` first, because all the others call them.
+This class has every operation, with sentinels. Read `insertBetween` and `remove` first, because every insert and delete goes through them.
 
-`front`, `back`, `popFront`, `popBack` and `removeAt` throw an exception if the list has no such element. `remove(node)` needs a pointer to a real node of this list.
+`front`, `back`, `popFront`, `popBack`, `insertAt` and `removeAt` throw an exception if the element or position does not exist. `remove(node)` needs a pointer to a real node of this list.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -449,16 +449,17 @@ All tests passed
 | `remove(node)` | O(1) | The node knows both neighbors |
 | `insertAt`, `removeAt` | O(min(i, n - i)) | The walk starts from the nearer end |
 | `find` | O(n) | It may check every node |
-| `reverse` | O(n) | It visits every node once |
-| `forward`, `backward` | O(n) | They visit every node once |
+| `reverse`, `forward`, `backward` | O(n) | They visit every node once |
 | Destructor | O(n) | It frees every node once |
 
 **How `reverse` works here.** Each node swaps its two pointers, and this includes the sentinels. Then the sentinels trade names.
 
 ```text
-start:             HEAD <-> 10 <-> 20 <-> TAIL
-swap in each node: TAIL <-> 20 <-> 10 <-> HEAD    (read from the right end)
-swap(head, tail):  the node called head is now the left end
+Arrows follow `next`.
+
+start:                    HEAD -> 10 -> 20 -> TAIL
+after the swaps in nodes: TAIL -> 20 -> 10 -> HEAD
+after swap(head, tail):   HEAD -> 20 -> 10 -> TAIL
 ```
 
 [P1](#p1-reverse-a-doubly-linked-list-classic-easy) traces the same idea step by step on a list with no sentinels.
@@ -470,10 +471,10 @@ n is the number of elements.
 | Operation | Array (`vector`) | Singly linked list | Doubly linked list |
 |---|---|---|---|
 | Read position i | O(1) | O(i) | O(min(i, n - i)) |
-| Add or remove at the back | O(1) amortized | O(1) with a tail pointer, but O(n) to remove | O(1) |
+| Add or remove at the back | O(1) amortized | Add O(1) with a tail pointer, remove O(n) | O(1) |
 | Add or remove at the front | O(n) | O(1) | O(1) |
 | Remove, given a pointer to the node | O(n) | O(n), because you need the previous node | O(1) |
-| Walk backward | Easy | Not possible | Easy |
+| Walk backward | Easy | Not directly | Easy |
 | Extra memory per element | None | 1 pointer | 2 pointers |
 
 The right-hand column looks best, but the array still wins for most tasks. Its elements sit next to each other in memory, so a scan is fast in practice. Each list node is a separate allocation, and each pointer you follow can land anywhere in memory. Choose a list only when you need O(1) changes at a position you already hold.
@@ -484,8 +485,10 @@ The right-hand column looks best, but the array still wins for most tasks. Its e
 
 Two features make it useful:
 
-- **Stable iterators.** An iterator is a safe pointer to an element. Adding or removing other elements does not break it. In a `vector`, these changes can break it.
-- **`splice`.** It moves nodes from one position to another in O(1), by changing pointers only. Nothing is copied.
+- **Stable iterators.** An iterator is an object that points to one element, much like a pointer. Adding or removing other elements does not break it. In a `vector`, these changes can break it.
+- **`splice`.** It moves nodes to a new position, even from another list, by changing pointers only. Nothing is copied. Moving one node or a whole list is O(1). Moving k nodes out of a *different* list is O(k), because they must be counted to keep `size()` right.
+
+`std::sort` does not work on a list, because it needs jumps by index. Call `items.sort()`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -529,13 +532,13 @@ map:   key -> pointer to node
 list:  HEAD <-> newest <-> ... <-> oldest <-> TAIL
 ```
 
-A singly linked list cannot do it, because removing a node needs its previous node. [LRU and LFU cache](../13-design-problems/01-lru-and-lfu-cache.md) builds the whole structure.
+With a singly linked list and the same map, this step costs O(n), because you must walk to find the previous node. Each node also stores its key. You need it to erase the oldest node from the map. [LRU and LFU cache](../13-design-problems/01-lru-and-lfu-cache.md) builds the whole structure.
 
 ## 8. Other list variants
 
 - **XOR linked list:** one field replaces both pointers. [P7](#p7-xor-linked-list-classic-medium) builds it.
-- **Unrolled linked list:** each node holds a small array of elements. You get a list's cheap changes, and most scans stay inside one block of memory.
-- **Self-organizing list:** after a search finds an element, the list moves it toward the front, so that popular elements are found faster.
+- **Unrolled linked list:** each node holds a small array of elements. A change shifts only the elements of one block, and a full block splits in two. A scan is usually faster than in a normal list, because most steps stay inside one block of memory.
+- **Self-organizing list:** after a search finds an element, the list moves it toward the front. *Move-to-front* makes it the first one. *Transpose* swaps it with the one before it. Popular elements are then found faster, but the worst case is still O(n).
 
 ## 9. Solved problems
 
@@ -579,9 +582,10 @@ struct Node {
 
 Node* reverseList(Node* head) {
     Node* newHead = nullptr;
+    // after the swap, the old next is in prev, so the loop steps with prev
     for (Node* current = head; current != nullptr; current = current->prev) {
         swap(current->prev, current->next);
-        newHead = current;  // after the swap, the old next is in prev, so the loop uses prev
+        newHead = current;
     }
     return newHead;
 }
@@ -652,7 +656,7 @@ int main() {
 
 **Brute force:** Walk from the first node to find the node before it. That is O(n), and the walk is not needed, because `prev` already tells you.
 
-**Key idea:** Fix each neighbour only if it exists. If there is no previous node, the node was first, so the head moves.
+**Key idea:** Fix each neighbor only if it exists. If there is no previous node, the node was first, so the head moves.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -707,17 +711,17 @@ int main() {
 
 **Complexity:** O(1) time and space.
 
-**Follow-up:** "What if the list is singly linked, and you get only the node?" You cannot reach the previous node. If the node is not the last, copy the next node's value into it, then delete the next node. This is [Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/). The last node cannot be deleted this way.
+**Follow-up:** "What if the list is singly linked, and you get only the node?" You cannot reach the previous node. If the node is not the last, copy the next node's value into it, then delete the next node. This is LeetCode 237, solved in [Singly Linked List](01-singly-linked-list.md). The last node cannot be deleted this way.
 
 ### P3. Find Pairs With a Given Sum in a Sorted Doubly Linked List (Classic, Easy)
 
-**Problem:** A doubly linked list is sorted and has distinct values. Find all the pairs that add up to a target, using O(1) extra space.
+**Problem:** A doubly linked list has distinct values in increasing order, and you get its first and last nodes. Find all pairs of two different nodes that add up to a target, using O(1) extra space besides the output.
 
 **Example:** `1 <-> 2 <-> 4 <-> 5 <-> 6 <-> 8 <-> 9` with target 7 gives `(1, 6)` and `(2, 5)`.
 
 **Pattern:** Two pointers: opposite ends
 
-**How to recognize it:** "Sorted" and "pairs with a sum" point to two pointers from both ends. An array gives this directly. A list gives it only because `prev` lets the right pointer move backward.
+**How to recognize it:** "Sorted" and "pairs with a sum" point to two pointers from both ends. A list allows it only because `prev` lets the right pointer move backward.
 
 **Brute force:** Check every pair, which is O(n^2).
 
@@ -787,7 +791,7 @@ int main() {
     assert(pairsWithSum(a.first(), a.last(), 7) == Pairs({{1, 6}, {2, 5}}));
 
     TestList b({1, 2, 3, 4});
-    assert(pairsWithSum(b.first(), b.last(), 5) == Pairs({{1, 4}, {2, 3}}));  // even length: pointers cross
+    assert(pairsWithSum(b.first(), b.last(), 5) == Pairs({{1, 4}, {2, 3}}));  // neighbors both move, so they cross
 
     TestList c({1, 5, 6});
     assert(pairsWithSum(c.first(), c.last(), 100).empty());  // no pair
@@ -803,13 +807,13 @@ int main() {
 
 **Complexity:** O(n) time, because each step moves a pointer and they meet after at most n steps. O(1) extra space, not counting the output.
 
-**Edge cases:** the loop has two stop rules. `left != right` handles an odd meeting. `right->next != left` handles an even meeting, where the pointers cross without landing on one node.
+**Edge cases:** the loop has two stop rules. `left != right` stops when both pointers land on the same node. `right->next != left` stops after they cross, which happens when they are neighbors and both move.
 
 ### P4. Design Browser History ([LeetCode 1472](https://leetcode.com/problems/design-browser-history/), Medium)
 
 **Problem:** Build a browser history. `visit(url)` opens a page and clears all the forward history. `back(steps)` and `forward(steps)` move at most that many steps, and return the current URL.
 
-**Example:** Visit `a`, then `b`, then `c`. `back(1)` gives `b`. Visiting `d` now removes `c` from the forward history.
+**Example:** Start on `h`, then visit `a` and `b`. `back(1)` gives `a`. Visiting `c` now removes `b` from the forward history.
 
 **Pattern:** Design: data structure
 
@@ -822,13 +826,13 @@ int main() {
 **Dry run:** the state after each call. The `*` marks the current page.
 
 ```text
-BrowserHistory(leet)   leet*
-visit(google)          leet <-> google*
-visit(fb)              leet <-> google <-> fb*
-back(1) -> google      leet <-> google* <-> fb
-forward(5) -> fb       leet <-> google <-> fb*     (stops at the end)
-back(1) -> google      leet <-> google* <-> fb
-visit(link)            leet <-> google <-> link*   (fb is gone)
+BrowserHistory(h)    h*
+visit(a)             h <-> a*
+visit(b)             h <-> a <-> b*
+back(1) -> a         h <-> a* <-> b
+forward(5) -> b      h <-> a <-> b*    (stops at the end)
+back(1) -> a         h <-> a* <-> b
+visit(c)             h <-> a <-> c*    (b is gone)
 ```
 
 ```cpp
@@ -888,24 +892,23 @@ public:
 };
 
 int main() {
-    BrowserHistory history("leetcode.com");
-    history.visit("google.com");
-    history.visit("facebook.com");
-    history.visit("youtube.com");
-    assert(history.back(1) == "facebook.com");
-    assert(history.back(1) == "google.com");
-    assert(history.forward(1) == "facebook.com");
-    history.visit("linkedin.com");                  // removes youtube.com
-    assert(history.forward(2) == "linkedin.com");   // nothing ahead, so it stays
-    assert(history.back(2) == "google.com");
-    assert(history.back(7) == "leetcode.com");      // stops at the first page
+    BrowserHistory history("h");
+    history.visit("a");
+    history.visit("b");
+    assert(history.back(1) == "a");
+    assert(history.forward(5) == "b");  // stops at the newest page
+    assert(history.back(1) == "a");
+    history.visit("c");                 // removes b
+    assert(history.forward(1) == "c");  // nothing ahead, so it stays
+    assert(history.back(7) == "h");     // stops at the first page
+    assert(history.forward(2) == "c");  // b is really gone
     cout << "All tests passed\n";
 }
 ```
 
-**Complexity:** `back` and `forward` take O(steps) time. `visit` takes O(1) amortized time: each node is freed at most once, so the frees are paid for by the visits that made them. O(n) space for n pages.
+**Complexity:** `back` and `forward` take O(min(steps, n)) time. `visit` takes O(1) amortized time: each node is freed at most once, so the frees are paid for by the visits that made them. O(n) space for n pages.
 
-**Follow-up:** "Can `back` and `forward` be O(1)?" Yes. Store the pages in a `vector`, with a `current` index and a `last` index. Then `back(steps)` is `current = max(0, current - steps)`, and `visit` overwrites the next slot and sets `last`, with no need to free anything.
+**Follow-up:** "Can `back` and `forward` be O(1)?" Yes. Store the pages in a `vector`, with a `current` index and a `last` index. Then `back(steps)` is `current = max(0, current - steps)`, and `visit` moves `current` one slot ahead, writes the URL there (or appends it), and sets `last = current`.
 
 ### P5. Flatten a Multilevel Doubly Linked List ([LeetCode 430](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/), Medium)
 
@@ -927,7 +930,7 @@ becomes 1, 2, 3, 7, 8, 11, 12, 9, 10, 4, 5, 6
 
 **How to recognize it:** "Child pointer" and "flatten" mean you must splice one list into another. The order (a child goes right after its parent) is the same as a preorder walk of a tree.
 
-**Brute force:** Do a preorder walk, copy the values to an array, and build a new list. That is O(n) extra space, and the problem wants the same nodes.
+**Brute force:** Do a preorder walk, copy the values to an array, and build a new list. That is O(n) extra space, although you could reuse the nodes.
 
 **Key idea:** Walk the top level. When a node has a child, find the tail of the child list, and splice the whole child list between the node and its `next`. Then keep walking. You will walk through the child list you just spliced, so deeper children are handled the same way, with no recursion.
 
@@ -942,6 +945,8 @@ step 3:  3->next = 7,   7->prev = 3
 step 4:  3->child = null
 
 after:   3 <-> 7 <-> 8 <-> 9 <-> 10 <-> 4
+
+later:   the walk reaches 8, and splices 11 <-> 12 between 8 and 9
 ```
 
 ```cpp
@@ -1030,7 +1035,7 @@ int main() {
 
 **Complexity:** O(n) time. The main walk visits each node once. Each child list is walked once to find its tail, so that adds at most n steps. O(1) extra space.
 
-**Edge cases:** a child on the last node, where `current->next` is null. Forgetting to set `child` to null is the most common bug here.
+**Edge cases:** a child on the last node, where `current->next` is null. Two easy bugs are not setting `child` to null, and not setting the `prev` of the first child.
 
 ### P6. Convert Binary Search Tree to Sorted Doubly Linked List ([LeetCode 426](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/), Medium, Premium)
 
@@ -1042,16 +1047,18 @@ int main() {
 
 **How to recognize it:** "Sorted" with a BST means an inorder walk, because inorder visits a BST's values in sorted order. "In place" means you reuse the two child pointers as `prev` and `next`.
 
-**Brute force:** Copy the nodes in inorder to an array, then link neighbours. That is O(n) extra space.
+**Brute force:** Copy the nodes in inorder to an array, then link neighbors. That is O(n) extra space.
 
 **Key idea:** During the inorder walk, remember the last node you visited. Link it with the current node. At the end, join the first and last nodes.
 
+**Dry run:** on the example. The walk visits 1, 2, 3, 4, 5.
+
 ```text
-     4            visit order: 1, 2, 3, 4, 5
-   /   \
-  2     5         visit 2: link 1 <-> 2
- / \              visit 3: link 2 <-> 3
-1   3             and so on
+     4        visit 1:     first = 1
+   /   \      visit 2:     link 1 <-> 2
+  2     5     visit 3:     link 2 <-> 3
+ / \          visit 4, 5:  link 3 <-> 4, then 4 <-> 5
+1   3         at the end:  link 5 <-> 1, which closes the circle
 ```
 
 It is safe to overwrite `left` and `right` during the walk. A node's `left` changes only after its left subtree is finished. Its `right` changes only when the next node in order is visited, and by then the walk has already read that pointer.
@@ -1139,7 +1146,7 @@ int main() {
 
 ### P7. XOR Linked List (Classic, Medium)
 
-**Problem:** Build a list that can walk in both directions, but stores only one link field in each node.
+**Problem:** Build a list with `pushFront`, `pushBack` and walks in both directions, with only one link field in each node.
 
 **Example:** Add 10, 20 and 30 at the back. A forward walk gives `10, 20, 30`, and a backward walk gives `30, 20, 10`.
 
@@ -1197,11 +1204,11 @@ public:
     XorList& operator=(const XorList&) = delete;
 
     ~XorList() {
-        Node* previous = nullptr;
+        uintptr_t previousBits = 0;
         Node* current = head;
         while (current != nullptr) {
-            Node* following = nodeFrom(current->link ^ bitsOf(previous));
-            previous = current;  // only the address is used after the delete below
+            Node* following = nodeFrom(current->link ^ previousBits);
+            previousBits = bitsOf(current);  // save the address while the node still exists
             delete current;
             current = following;
         }
@@ -1242,9 +1249,11 @@ int main() {
 }
 ```
 
-**Complexity:** `pushFront` and `pushBack` are O(1). A walk is O(n). Each node saves one pointer.
+**Complexity:** `pushFront` and `pushBack` are O(1). A walk takes O(n) time, plus O(n) space for the returned values. Each node saves one pointer.
 
-**Why it is rarely used:** You cannot move from a node without knowing its neighbour, so a pointer to one node is not enough to remove it. Debuggers and garbage collectors cannot follow the links. Modern machines have plenty of memory, so the small saving is rarely worth this cost. It is mainly an interview curiosity.
+**Follow-up:** "How do you remove the first node?" Its `link` is the second node's address. XOR the first node's address out of the second node's `link`, move `head`, and delete the old node. With one node, set `head` and `tail` to null.
+
+**Why it is rarely used:** You cannot move from a node without knowing its neighbor, so a pointer to one node is not enough to remove it. Debuggers and garbage collectors cannot follow the links. The small saving is rarely worth this cost.
 
 ## Common pitfalls
 
@@ -1278,7 +1287,7 @@ To remove a node, you must change the node before it. A doubly linked list gives
 <details>
 <summary><strong>Q2. What are sentinel nodes, and why use them?</strong></summary>
 
-They are fake nodes at both ends that hold no data. Every real node then has real neighbours, so insert and delete have one case instead of four, and `prev` and `next` are never null for a real node. The cost is two extra nodes, and you must take care never to return or delete a sentinel.
+They are fake nodes at both ends that hold no data. Every real node then has real neighbors, so insert and delete have one case instead of four, and `prev` and `next` are never null for a real node. The cost is two extra nodes, and you must take care never to return or delete a sentinel.
 
 </details>
 

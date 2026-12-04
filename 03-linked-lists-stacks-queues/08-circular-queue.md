@@ -1697,7 +1697,7 @@ int main() {
 
 **Edge cases:** no 1s at all, which the early return handles. The 1s already grouped across the wrap, as in `[1, 1, 0, 0, 1]`.
 
-**Follow-up:** "What if the array is not circular?" Stop the window at the end of the array, with no modulo. That is [Minimum Swaps to Group All 1's Together](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/) (LeetCode 1151, Medium).
+**Follow-up:** "What if the array is not circular?" Stop the window at the end of the array, with no modulo. That is [Minimum Swaps to Group All 1's Together](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/) (LeetCode 1151, Medium, Premium).
 
 ### P10. Alternating Groups II ([LeetCode 3208](https://leetcode.com/problems/alternating-groups-ii/), Medium)
 

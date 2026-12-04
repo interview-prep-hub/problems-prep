@@ -1,8 +1,8 @@
 # String Parsing and Log Processing
 
-> **Level:** Intermediate · **Priority:** T1 · **Time:** 180 min · **Read first:** [Strings from zero](02-strings-from-zero.md), [Hash tables from zero](03-hash-tables-from-zero.md) · **Next:** [Advanced hashing](08-advanced-hashing.md)
+> **Level:** Intermediate · **Priority:** T1 · **Time:** 240 min · **Read first:** [Strings from zero](02-strings-from-zero.md), [Hash tables from zero](03-hash-tables-from-zero.md) · **Next:** [Advanced hashing](08-advanced-hashing.md)
 
-This chapter teaches you to turn lines of raw text into clean data, and then to answer questions about that data. It is the most common task type in online assessments. These tasks need no clever algorithm, but they punish careless work with dates, bad lines and missing fields.
+This chapter teaches you to turn lines of raw text into clean data, and then to answer questions about that data. It is a very common task type in online assessments. Most of these tasks need no clever algorithm, but they punish careless work with dates, bad lines and missing fields.
 
 ## Quick revision
 
@@ -44,6 +44,8 @@ Ask these four questions. If the answers are all yes, this chapter applies.
 | "version", "1.10.2", "dotted" | Compare number by number, never as text |
 | "comments", "inside quotes", "escaped" | The meaning depends on what came before, so use a state machine |
 | "most common", "highest count" | Count with a map, then scan for the best |
+| "nested tags", "this section is not parsed" | A stack of open names, plus a state for the unparsed section |
+| "minimum steps to make it valid", several rules | Count what each rule lacks, then find steps that repair two rules at once |
 
 **Not this pattern if:**
 
@@ -144,6 +146,7 @@ You have three ways to split, and each one treats empty fields differently:
 | `a,b` | `a`, `b` | `a`, `b` | `a,b` (one word, no spaces) |
 | `a,,b` | `a`, empty, `b` | `a`, empty, `b` | `a,,b` |
 | `a,b,` | `a`, `b`, empty | `a`, `b` | `a,b,` |
+| empty line | one empty field | no fields | no words |
 
 | Input | `stream >> word` gives |
 |---|---|
@@ -253,7 +256,7 @@ int main() {
 
 ## 4. Date arithmetic
 
-**Leap year.** The earth takes about 365.2425 days to go around the sun. So the calendar adds a day to some years. A leap year has 366 days, because February has 29 days.
+**Leap year.** One cycle of the seasons takes about 365.2422 days, which is not a whole number. So the calendar adds a day to some years. With the rule below, an average calendar year has 365.2425 days. A leap year has 366 days, because February has 29 days.
 
 | Year | Divisible by 4? | By 100? | By 400? | Leap? |
 |---|---|---|---|---|
@@ -370,7 +373,8 @@ vector<string> split(const string& line, char separator) {
 }
 
 bool parseAmount(const string& text, long long& value) {
-    if (text.empty() || text.size() > 18) return false;  // 18 digits always fit in a long long
+    // At most 12 digits: even a million such amounts cannot overflow a long long total.
+    if (text.empty() || text.size() > 12) return false;
     value = 0;
     for (char c : text) {
         if (c < '0' || c > '9') return false;
@@ -408,6 +412,121 @@ int main() {
 }
 ```
 
+### Sorting by time before grouping
+
+A log is not always in time order. **Task:** each line is `HH:MM,user,action`, and the action is `in` or `out`. All lines are from one day. Find the total minutes that each user was online, and the user with the most minutes.
+
+```text
+10:00,ann,out
+09:00,ann,in
+09:10,bob,in
+09:40,bob,out
+```
+
+| Line, after sorting by time | Action | Open sessions | Totals |
+|---|---|---|---|
+| `09:00,ann,in` | open a session for ann | ann since 540 | none |
+| `09:10,bob,in` | open a session for bob | ann since 540, bob since 550 | none |
+| `09:40,bob,out` | close it: 580 - 550 = 30 | ann since 540 | bob 30 |
+| `10:00,ann,out` | close it: 600 - 540 = 60 | none | ann 60, bob 30 |
+
+Ann has the most minutes. Without the sort, the first line is an `out` with no open session, and ann gets nothing.
+
+The code needs rules for odd cases. Here, a second `in` keeps the first start time. An `out` with no open session is ignored. A session that never closes counts nothing. In a real task, take these rules from the statement, or ask.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+struct Event {
+    int minute;
+    string user;
+    bool isLogin;
+};
+
+vector<string> split(const string& line, char separator) {  // from section 2
+    vector<string> fields;
+    string current;
+    for (char c : line) {
+        if (c == separator) {
+            fields.push_back(current);
+            current.clear();
+        } else {
+            current += c;
+        }
+    }
+    fields.push_back(current);
+    return fields;
+}
+
+// Returns false for a bad line. The exact shape is HH:MM,user,action.
+bool parseEvent(string line, Event& event) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();  // Windows line ending
+    vector<string> fields = split(line, ',');
+    if (fields.size() != 3) return false;
+    const string &time = fields[0], &user = fields[1], &action = fields[2];
+    if (time.size() != 5 || time[2] != ':' || user.empty()) return false;
+    for (int i : {0, 1, 3, 4}) {
+        if (time[i] < '0' || time[i] > '9') return false;
+    }
+    int hours = (time[0] - '0') * 10 + (time[1] - '0');
+    int minutes = (time[3] - '0') * 10 + (time[4] - '0');
+    if (hours > 23 || minutes > 59) return false;
+    if (action != "in" && action != "out") return false;
+    event = {hours * 60 + minutes, user, action == "in"};
+    return true;
+}
+
+map<string, int> minutesOnline(const vector<string>& lines) {
+    vector<Event> events;
+    for (const string& line : lines) {
+        Event event;
+        if (parseEvent(line, event)) events.push_back(event);  // bad lines are skipped
+    }
+    // stable_sort: events in the same minute keep their order from the file
+    stable_sort(events.begin(), events.end(),
+                [](const Event& a, const Event& b) { return a.minute < b.minute; });
+
+    unordered_map<string, int> openSince;
+    map<string, int> totals;
+    for (const Event& event : events) {
+        if (event.isLogin) {
+            openSince.emplace(event.user, event.minute);  // does nothing if already open
+        } else if (openSince.count(event.user)) {
+            totals[event.user] += event.minute - openSince[event.user];
+            openSince.erase(event.user);
+        }
+    }
+    return totals;
+}
+
+// The user with the largest total. On a tie, the first name in dictionary order. "" if empty.
+string busiestUser(const map<string, int>& totals) {
+    string best;
+    int bestMinutes = -1;
+    for (const auto& [user, minutes] : totals) {
+        if (minutes > bestMinutes) {
+            best = user;
+            bestMinutes = minutes;
+        }
+    }
+    return best;
+}
+
+int main() {
+    map<string, int> totals = minutesOnline({"10:00,ann,out", "09:00,ann,in", "09:10,bob,in", "09:40,bob,out\r"});
+    assert((totals == map<string, int>{{"ann", 60}, {"bob", 30}}));
+    assert(busiestUser(totals) == "ann");
+    assert(minutesOnline({"25:00,ann,in", "09:00,ann", "09:00,,in", "09:00,ann,in,", "9:00,ann,in", "10:00,ann,out"}).empty());
+    assert(minutesOnline({"09:00,cat,in", "09:05,cat,in", "09:30,cat,out"})["cat"] == 30);  // second "in" ignored
+    assert(busiestUser({}).empty());
+    cout << "All tests passed\n";
+}
+```
+
+For n lines of bounded length, the sort costs O(n log n). Each `map` step costs O(log n) at most, and each `unordered_map` step is O(1) on average. So the total is O(n log n) time on average and O(n) space.
+
 ## 6. Validating input
 
 Real data has bad lines, and tests include them on purpose. Check in this order, because each check makes the next one safe.
@@ -421,7 +540,42 @@ Real data has bad lines, and tests include them on purpose. Check in this order,
 
 Read the statement to see what to do with a bad line. It may say to skip it, to report it, or to stop. If it says nothing, ask. In an interview, saying "I will skip bad lines and count them" shows care.
 
-A date needs one more check, because a month's length depends on the year. The day must be between 1 and `daysInMonth(year, month)`, from [section 4](#4-date-arithmetic).
+A date needs extra care at step 4, because a month's length depends on the year. The day must be between 1 and the length of that month in that year. Here are the four steps for a date. It is one field, so step 1 has nothing to count.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+// The exact shape YYYY-MM-DD, with a year from 1 to 9999. Returns false on anything else.
+bool parseDate(const string& text, int& year, int& month, int& day) {
+    if (text.size() != 10 || text[4] != '-' || text[7] != '-') return false;  // shape
+    for (int i : {0, 1, 2, 3, 5, 6, 8, 9}) {
+        if (text[i] < '0' || text[i] > '9') return false;                     // digits
+    }
+    year = stoi(text.substr(0, 4));  // safe now: every character is a checked digit
+    month = stoi(text.substr(5, 2));
+    day = stoi(text.substr(8, 2));
+    if (year < 1 || month < 1 || month > 12) return false;                    // range
+    bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    const vector<int> days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int length = days[month - 1] + (month == 2 && leap ? 1 : 0);
+    return day >= 1 && day <= length;
+}
+
+int main() {
+    int y, m, d;
+    assert(parseDate("2024-02-29", y, m, d) && y == 2024 && m == 2 && d == 29);
+    assert(!parseDate("2023-02-29", y, m, d));  // not a leap year
+    assert(!parseDate("2024-13-01", y, m, d));  // no month 13
+    assert(!parseDate("2024-04-31", y, m, d));  // April has 30 days
+    assert(!parseDate("2024-00-10", y, m, d));
+    assert(!parseDate("2024-3-09", y, m, d));   // wrong shape
+    assert(!parseDate("2024-0a-09", y, m, d));  // not a digit
+    assert(!parseDate("", y, m, d));
+    cout << "All tests passed\n";
+}
+```
 
 ## 7. State machines
 
@@ -473,13 +627,15 @@ int main() {
 }
 ```
 
+This version has two limits. First, it assumes that a field never contains a quote character. CSV files often write one quote inside a quoted field as two quotes, `""`. To support that, add a row: in state inside, if the character is `"` and the next one is also `"`, add one quote, skip both and stay inside. Second, if `insideQuotes` is still true after the loop, a quote was never closed, so treat the line as bad.
+
 [P9](#p9-remove-comments-leetcode-722-medium) uses the same idea, and [Finite automata and regex](../10-string-algorithms/08-finite-automata-and-regex.md) goes further.
 
 ## 8. Solved problems
 
 ### P1. Unique Email Addresses ([LeetCode 929](https://leetcode.com/problems/unique-email-addresses/), Easy)
 
-**Problem:** An email has a local name and a domain, separated by `@`. In the local name, dots are ignored, and everything after a `+` is ignored. Count how many different addresses actually receive mail.
+**Problem:** Each email has a local name and a domain, separated by exactly one `@`. In the local name, dots are ignored, and the first `+` and everything after it are ignored. Count how many different addresses actually receive mail.
 
 **Example:** `"test.email+alex@leetcode.com"` and `"test.e.mail+bob@leetcode.com"` both go to `testemail@leetcode.com`.
 
@@ -487,9 +643,19 @@ int main() {
 
 **How to recognize it:** Several spellings mean the same thing, so turn each one into one clean form, then count the distinct forms with a set.
 
-**Brute force:** Compare every pair with a function that understands the rules. O(n^2) comparisons.
+**Brute force:** Compare every pair with a function that applies the rules. That is O(n^2 * m) time for n emails of length up to m. It repeats the same cleaning work many times.
 
 **Key idea:** Normalize each address, and put the result in a set. The rules apply only to the local name, so split at `@` first. A dot in the domain must stay.
+
+**Dry run:** on `"test.email+alex@leetcode.com"`.
+
+| Characters read | Action | Clean local name |
+|---|---|---|
+| `test` | keep | `test` |
+| `.` | skip | `test` |
+| `email` | keep | `testemail` |
+| `+` | stop | `testemail` |
+| `@leetcode.com` | add the domain unchanged | result `testemail@leetcode.com` |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -529,7 +695,7 @@ int main() {
 
 ### P2. Reformat Date ([LeetCode 1507](https://leetcode.com/problems/reformat-date/), Easy)
 
-**Problem:** Convert a date such as `"20th Oct 2052"` to `"2052-10-20"`. The day has a suffix (`st`, `nd`, `rd` or `th`), and the month is a three-letter name.
+**Problem:** Convert a date such as `"20th Oct 2052"` to `"2052-10-20"`. The day has a suffix (`st`, `nd`, `rd` or `th`), and the month is a three-letter name. The input is always a valid date.
 
 **Example:** `"6th Jun 1933"` gives `"1933-06-06"`.
 
@@ -576,9 +742,9 @@ int main() {
 
 ### P3. Day of the Year ([LeetCode 1154](https://leetcode.com/problems/day-of-the-year/), Easy)
 
-**Problem:** Given a date in the form `YYYY-MM-DD`, return which day of its year it is.
+**Problem:** Given a valid date in the form `YYYY-MM-DD`, return which day of its year it is. 1 January is day 1.
 
-**Example:** `"2019-02-10"` gives `41`.
+**Example:** `"2019-02-10"` gives `41`, because January has 31 days and 31 + 10 = 41.
 
 **Pattern:** Date and time arithmetic
 
@@ -623,7 +789,7 @@ int main() {
 
 ### P4. Day of the Week ([LeetCode 1185](https://leetcode.com/problems/day-of-the-week/), Easy)
 
-**Problem:** Given a day, a month and a year, return the name of the weekday.
+**Problem:** Given a valid date as three numbers (day, month and year), return the name of the weekday.
 
 **Example:** `day = 31, month = 8, year = 2019` gives `"Saturday"`.
 
@@ -674,9 +840,9 @@ int main() {
 
 ### P5. Number of Days Between Two Dates ([LeetCode 1360](https://leetcode.com/problems/number-of-days-between-two-dates/), Easy)
 
-**Problem:** Given two dates as `YYYY-MM-DD`, return the number of days between them. The first date may be later than the second.
+**Problem:** Given two valid dates as `YYYY-MM-DD`, return the number of days between them. The first date may be later than the second.
 
-**Example:** `"2020-01-15"` and `"2019-12-31"` give `15`.
+**Example:** `"2020-01-15"` and `"2019-12-31"` give `15`: 15 days pass from 31 December to 15 January.
 
 **Pattern:** Date and time arithmetic
 
@@ -726,7 +892,7 @@ int main() {
 
 ### P6. Compare Version Numbers ([LeetCode 165](https://leetcode.com/problems/compare-version-numbers/), Medium)
 
-**Problem:** Compare two version strings such as `"1.10"` and `"1.2"`. Each part is a number, leading zeros do not count, and a missing part counts as 0. Return -1, 0 or 1.
+**Problem:** Compare two version strings such as `"1.10"` and `"1.2"`. Each part is a number, leading zeros do not count, and a missing part counts as 0. Return -1 if the first version is smaller, 1 if it is larger, and 0 if they are equal.
 
 **Example:** `"1.2"` is less than `"1.10"`, because 2 is less than 10. `"1.0"` equals `"1.0.0.0"`.
 
@@ -736,13 +902,14 @@ int main() {
 
 **Key idea:** Walk both strings together. At each step read one number from each, using 0 if a string has ended. The first difference decides.
 
-**Dry run:** on `"1.01"` and `"1.001"`.
+**Dry run:** on `"1.2"` and `"1.10"`.
 
 | Step | Number from version1 | Number from version2 | Result |
 |---|---|---|---|
-| 1 | 1 | 1 | equal |
-| 2 | 01 is 1 | 001 is 1 | equal |
-| 3 | both ended | | return 0 |
+| 1 | 1 | 1 | equal, continue |
+| 2 | 2 | 10 | 2 < 10, return -1 |
+
+Leading zeros need no special code: reading `"001"` digit by digit gives 1.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -843,7 +1010,7 @@ int main() {
 }
 ```
 
-**Complexity:** O(L) time on average and O(L) space, where L is the total length of the input.
+**Complexity:** O(L + P) time on average and O(L + P) space. L is the total length of the input, and P is the total length of all the full paths that you build. P can be much larger than L, because a long folder name is copied once for each of its files.
 
 **Follow-up:** "What if the files are huge?" Compare sizes first, because files of different sizes cannot be equal. Then hash each file in chunks, and compare byte by byte only when the hashes match.
 
@@ -935,11 +1102,11 @@ int main() {
 }
 ```
 
-**Complexity:** O(n) time and space, and the input is short.
+**Complexity:** O(n) time and space for a string of length n, because the split and the checks read each character a constant number of times.
 
 ### P9. Remove Comments ([LeetCode 722](https://leetcode.com/problems/remove-comments/), Medium)
 
-**Problem:** Remove all C-style comments from a list of source lines. `//` hides the rest of its line. `/*` hides everything up to the next `*/`, even across lines. Lines that become empty are removed. If a block comment joins two lines, they become one line.
+**Problem:** Remove all C-style comments from a list of source lines. `//` hides the rest of its line. `/*` hides everything up to the next `*/`, even across lines. Lines that become empty are removed. If a block comment spans a line break, the text before it and after it becomes one line. Every opened block comment is closed, and the input has no quote characters.
 
 **Example:** `["a/*comment", "line", "more_comment*/b"]` gives `["ab"]`.
 
@@ -947,7 +1114,7 @@ int main() {
 
 **How to recognize it:** `//` means nothing inside a block comment, and a `*/` means nothing outside one. The meaning of a character depends on what came before it, so you need a state.
 
-**Key idea:** Keep one state, `inBlock`, and a `current` line that survives across input lines. Push `current` only when a line ends outside a block comment. That single rule handles the joined lines.
+**Key idea:** Keep one state, `inBlock`, and a `current` line that survives across input lines. Push `current` only when a line ends outside a block comment. That single rule handles the joined lines. The marker that comes first wins: inside a block, `//` and `/*` mean nothing.
 
 | State | Next two characters | Action |
 |---|---|---|
@@ -956,6 +1123,14 @@ int main() {
 | outside | `/*` | enter the block, skip both |
 | outside | `//` | stop reading this line |
 | outside | anything else | keep the character |
+
+**Dry run:** on the example.
+
+| Input line | State at the start | What happens | `current` after the line | Pushed |
+|---|---|---|---|---|
+| `a/*comment` | outside | keep `a`, enter a block | `a` | nothing, still in a block |
+| `line` | in a block | skip everything | `a` | nothing, still in a block |
+| `more_comment*/b` | in a block | leave at `*/`, keep `b` | empty | `ab` |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1012,9 +1187,9 @@ int main() {
 }
 ```
 
-**Complexity:** O(L) time and space, where L is the total number of characters.
+**Complexity:** O(L + n) time and O(L) extra space, where L is the total number of characters and n is the number of lines.
 
-**Edge cases:** `/*/` opens a block but does not close it, which is why the code skips both characters of a marker. The third test checks this. On the first line, `a` is kept and `/*/` opens a block. The block hides `blank` and `d/`. The `*/` on the last line closes it. Then `e*` is kept, and `//` hides the rest, so the result is `ae*`.
+**Edge cases:** `/*/` opens a block but does not close it, which is why the code skips both characters of a marker. The third test checks this. On the first line, `a` is kept, and the `/*` at the start of `/*/` opens a block. The block hides the rest of that line, then `blank`, then `d/`. The first `*/` on the last line closes it. Then `e*` is kept, and `//` hides the rest, so the result is `ae*`.
 
 ### P10. Invalid Transactions ([LeetCode 1169](https://leetcode.com/problems/invalid-transactions/), Medium)
 
@@ -1101,9 +1276,9 @@ int main() {
 
 **Complexity:** O(n^2) time in the worst case, when all the names are the same. O(n) space for the records and groups, on top of the input.
 
-### P11. Analyze User Website Visit Pattern ([LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/), Medium)
+### P11. Analyze User Website Visit Pattern ([LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/), Medium, Premium)
 
-**Problem:** You get three lists: user, timestamp and website. A **pattern** is three websites in order. A user follows a pattern if they visited those sites in that order, not always one after another. Return the pattern followed by the most users, and on a tie, the one that comes first in dictionary order.
+**Problem:** You get three lists of equal length: user, timestamp and website. A **pattern** is three websites in order, and they may repeat. A user follows a pattern if they visited those sites in that order, not always one after another. Return the pattern followed by the most users, and on a tie, the one that comes first in dictionary order. At least one user has three or more visits.
 
 **Example:** `joe` visits `home, about, career`, and `mary` visits the same three. Both follow that pattern, so it wins with a score of 2.
 
@@ -1177,7 +1352,231 @@ int main() {
 }
 ```
 
-**Complexity:** O(n log n) for the sort. Then a user with k visits has up to k^3 / 6 triples, so the worst case is about O(n^3 log n). This is fine, because n is at most 50 on this problem.
+**Complexity:** O(n log n) time for the sort. Then a user with k visits has up to about k^3 / 6 triples, and each set or map step costs a logarithm. So the worst case is O(n^3 log n) time and O(n^3) space, when one user makes most of the visits. Names are at most 10 characters, so one comparison costs O(1). This is fine, because n is at most 50.
+
+**Edge cases:** If one user has two visits with the same timestamp, "in that order" is not clear for those two. This code assumes it does not happen. Ask the interviewer.
+
+### P12. Tag Validator ([LeetCode 591](https://leetcode.com/problems/tag-validator/), Hard)
+
+**Problem:** Decide whether a string of 1 to 500 characters is valid. All of it must be one **closed tag** `<NAME>content</NAME>`, with the same name twice, made of 1 to 9 uppercase letters. The content may hold plain text, more closed tags, and CDATA sections `<![CDATA[...]]>` (nothing inside is parsed, and the first `]]>` ends them), and every other `<` must start a proper tag.
+
+**Example:** `"<A><B>x</B><![CDATA[</A>]]></A>"` is valid, because the `</A>` inside CDATA is only text. `"<A><B></A></B>"` is not valid, because the two tags cross.
+
+**Pattern:** State machine parsing, Stack simulation
+
+**How to recognize it:** Three clues:
+
+- Tags hold other tags to any depth, and the last one opened must close first. That needs a stack.
+- CDATA content is "not parsed", so `<` loses its meaning until `]]>`. This is the block comment of [P9](#p9-remove-comments-leetcode-722-medium) again.
+- "1 to 9 uppercase letters" is a format check, as in [section 6](#6-validating-input).
+
+It builds on the state machine of [section 7](#7-state-machines). A fixed set of states cannot remember any depth of nesting, so you add a stack.
+
+**Brute force:** Replace each CDATA section with a dot, from left to right. Then find a tag pair whose content has no `<`, replace the pair with a `#`, and repeat. The string is valid if it shrinks to a single `#`. Each round costs O(n) and there are up to O(n) rounds, so O(n^2). That is fast enough for 500 characters, but it reads the same text again and again.
+
+**Key idea:** Read from left to right, one **token** (a tag, a CDATA section or one plain character) at a time. Test the cases in this order, because CDATA also starts with `<`:
+
+| At this position | Action |
+|---|---|
+| `<![CDATA[` | jump past the first `]]>` that follows |
+| `</` | read the name up to `>`. It must equal the top of the stack. Pop it |
+| `<` | read the name up to `>`. Push it |
+| any other character | move on |
+
+Every name must follow the name rule, and every search must find its end. "All of it is one closed tag" means three more rules. Text and CDATA need a non-empty stack. After the stack becomes empty again, nothing may follow. At the end, the stack must be empty.
+
+**Dry run:** on the first example, with positions counted from 0.
+
+| Position | Token | Action | Stack after (bottom to top) |
+|---|---|---|---|
+| 0 | `<A>` | push | A |
+| 3 | `<B>` | push | A, B |
+| 6 | `x` | text inside a tag | A, B |
+| 7 | `</B>` | matches the top, pop | A |
+| 11 | `<![CDATA[</A>]]>` | jump over all of it | A |
+| 27 | `</A>` | matches the top, pop | empty |
+
+The string ends here, at length 31, with an empty stack. So it is valid.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+class Solution {
+    bool isTagName(const string& name) {
+        if (name.empty() || name.size() > 9) return false;
+        for (char c : name) {
+            if (c < 'A' || c > 'Z') return false;
+        }
+        return true;
+    }
+
+public:
+    bool isValid(string code) {
+        const string cdataStart = "<![CDATA[";
+        vector<string> openTags;  // used as a stack
+        size_t i = 0;
+        while (i < code.size()) {
+            if (i > 0 && openTags.empty()) return false;  // something follows the outer tag
+            if (code.compare(i, cdataStart.size(), cdataStart) == 0) {  // test this before '<'
+                if (openTags.empty()) return false;
+                size_t end = code.find("]]>", i + cdataStart.size());
+                if (end == string::npos) return false;
+                i = end + 3;  // nothing in between is parsed
+            } else if (code[i] == '<') {
+                bool isEndTag = i + 1 < code.size() && code[i + 1] == '/';
+                size_t nameStart = i + (isEndTag ? 2 : 1);
+                size_t close = code.find('>', nameStart);
+                if (close == string::npos) return false;
+                string name = code.substr(nameStart, close - nameStart);
+                if (!isTagName(name)) return false;
+                if (!isEndTag) {
+                    openTags.push_back(name);
+                } else if (openTags.empty() || openTags.back() != name) {
+                    return false;
+                } else {
+                    openTags.pop_back();
+                }
+                i = close + 1;
+            } else {
+                if (openTags.empty()) return false;  // plain text needs a tag around it
+                i++;
+            }
+        }
+        return openTags.empty();
+    }
+};
+
+int main() {
+    Solution solution;
+    assert(solution.isValid("<A><B>x</B><![CDATA[</A>]]></A>"));
+    assert(!solution.isValid("<A><B></A></B>"));                  // the tags cross
+    assert(!solution.isValid("x"));                               // no tag at all
+    assert(!solution.isValid("<![CDATA[x]]>"));                   // CDATA with no tag around it
+    assert(!solution.isValid("<A></A><B></B>"));                  // two outer tags
+    assert(!solution.isValid("<A><B></B>"));                      // A is never closed
+    assert(!solution.isValid("<A><</A>"));                        // the name would be "</A"
+    assert(solution.isValid("<A>> ]]> /</A>"));                   // all of this is plain text
+    assert(solution.isValid("<ABCDEFGHI></ABCDEFGHI>"));          // 9 letters
+    assert(!solution.isValid("<ABCDEFGHIJ></ABCDEFGHIJ>"));       // 10 letters
+    assert(solution.isValid("<A><![CDATA[]]]></A>"));             // the CDATA content is "]"
+    assert(!solution.isValid("<A><![CDATA[x]]>]]></A><"));        // text after the outer tag
+    cout << "All tests passed\n";
+}
+```
+
+**Complexity:** O(n) time. After a successful search, the scan continues after what was found, so no part is searched twice. A failed search ends the whole check. O(n) space for the stack.
+
+**Edge cases:** Plain text alone, or CDATA alone, is invalid because no tag wraps it. `"<A></A><B></B>"` has two outer tags. In `"<A><</A>"`, the name after the second `<` runs to the next `>`, so it is `</A`, which is invalid.
+
+**Follow-up:** "What if a start tag could have quoted attributes?" Then the name ends at a space or `>`, and a `>` inside quotes must not end the tag. Add an "inside quotes" state while you read the tag, as in [section 7](#7-state-machines).
+
+### P13. Strong Password Checker ([LeetCode 420](https://leetcode.com/problems/strong-password-checker/), Hard)
+
+**Problem:** A strong password has 6 to 20 characters, at least one lowercase letter, one uppercase letter and one digit, and no three equal characters in a row. One step inserts, deletes or replaces one character. Return the fewest steps that make a password strong (its length is 1 to 50, using letters, digits, `.` and `!`).
+
+**Example:** `"aaa123"` gives 1: replace the third `a` with `B`. `"aaaaaabbbbbbbccccccccXYZXY"` (6 `a`, 7 `b`, 8 `c`, then `XYZXY`) gives 9.
+
+**Pattern:** Greedy, Run-length grouping
+
+**How to recognize it:** "Minimum insert, delete or replace steps" sounds like edit distance, but there is no target string. There are only rules that you can count: the length, the missing kinds of character, and the long **runs** (a run is a longest block of equal neighbours, such as `aaaa`). As in [section 6](#6-validating-input), check each rule separately. Then look for steps that repair two rules at once. This goes past the four questions at the top of the chapter: the rules are easy to check, but choosing the cheapest steps needs a greedy argument.
+
+**Brute force:** Try every string that is 1 step away, then 2 steps, and so on, until one is strong. A string of length 50 has thousands of neighbours, and the answer can be as large as 36. The search is hopeless.
+
+**Key idea:** Let `missing` be the number of missing kinds (0 to 3). A run of length L holds L / 3 separate blocks of three (integer division), and every block must be broken. Now split by the length n.
+
+1. **n < 6:** the answer is `max(6 - n, missing)`. You need at least 6 - n insertions, and one step adds at most one missing kind. That many steps are enough. At most one run can have 3 or more characters, and the same steps can break it: `aaaaa` becomes `aaBaa1` with one replacement and one insertion.
+2. **6 to 20:** the answer is `max(replacements, missing)`, where `replacements` is the sum of L / 3. You cannot do better: the blocks do not overlap, so one step of any type breaks at most one of them. You can reach it: replace every third character of each run (`aaaaaa` becomes `aaBaa1`). Pick new characters that differ from their neighbours and add missing kinds. If a kind is still missing, replace a character that is not the only one of its kind.
+3. **n > 20:** you must delete n - 20 characters. Choose them so that they lower the sum of L / 3.
+
+How many deletions save one replacement depends on L % 3, for runs of length 3 or more:
+
+| L % 3 | Example | Price of one saved replacement |
+|---|---|---|
+| 0 | length 6 to 5 | 1 deletion |
+| 1 | length 7 to 5 | 2 deletions |
+| 2 | length 8 to 5 | 3 deletions |
+
+Buy the cheapest savings first. This is safe, because the next saving in the same run is never cheaper: after the first one, each costs 3. A deletion that saves nothing does no harm: take it from a run of 2 or more, or, if all runs have length 1, delete a character that is not the only one of its kind. The answer is `deletions + max(replacements left, missing)`.
+
+Other steps never help. Instead of a deletion beyond the n - 20, you can replace that character, which breaks a block just as well. An insertion forces one more deletion, and two replacements can do the work of that pair.
+
+**Dry run:** on `"aaaaaabbbbbbbccccccccXYZXY"`. n = 26, so 6 deletions are forced. Only the digit is missing, so `missing` = 1.
+
+| Step | Deletions left | Run lengths of a, b, c | Replacements needed |
+|---|---|---|---|
+| start | 6 | 6, 7, 8 | 2 + 2 + 2 = 6 |
+| price 1: delete 1 from `a` | 5 | 5, 7, 8 | 5 |
+| price 2: delete 2 from `b` | 3 | 5, 5, 8 | 4 |
+| price 3: delete 3 from `a` | 0 | 2, 5, 8 | 3 |
+
+The answer is 6 + max(3, 1) = 9.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+class Solution {
+public:
+    int strongPasswordChecker(string password) {
+        int n = (int)password.size();
+        bool lower = false, upper = false, digit = false;
+        for (char c : password) {
+            if (c >= 'a' && c <= 'z') lower = true;
+            if (c >= 'A' && c <= 'Z') upper = true;
+            if (c >= '0' && c <= '9') digit = true;
+        }
+        int missing = !lower + !upper + !digit;
+        if (n < 6) return max(6 - n, missing);
+
+        int replacements = 0;
+        int priceOne = 0, priceTwo = 0;  // runs where 1 or 2 deletions save a replacement
+        for (int start = 0, end = 0; start < n; start = end) {
+            while (end < n && password[end] == password[start]) end++;
+            int length = end - start;
+            if (length < 3) continue;
+            replacements += length / 3;
+            if (length % 3 == 0) priceOne++;
+            if (length % 3 == 1) priceTwo++;
+        }
+
+        int mustDelete = max(0, n - 20);
+        int budget = mustDelete;
+        int saved = min(priceOne, budget);
+        replacements -= saved;
+        budget -= saved;
+        saved = min(priceTwo, budget / 2);
+        replacements -= saved;
+        budget -= 2 * saved;
+        // If 3 or more deletions are left, every run that is still too long has length 3k + 2.
+        replacements -= min(replacements, budget / 3);
+        return mustDelete + max(replacements, missing);
+    }
+};
+
+int main() {
+    Solution solution;
+    assert(solution.strongPasswordChecker("aaaaaabbbbbbbccccccccXYZXY") == 9);
+    assert(solution.strongPasswordChecker("a") == 5);             // five insertions
+    assert(solution.strongPasswordChecker("aA1") == 3);
+    assert(solution.strongPasswordChecker("1337C0d3") == 0);      // already strong
+    assert(solution.strongPasswordChecker("aaaaa") == 2);         // two missing kinds beat one insertion
+    assert(solution.strongPasswordChecker("......") == 3);        // 2 for the run, 3 for the kinds
+    assert(solution.strongPasswordChecker("aaa123") == 1);        // one replacement fixes both rules
+    assert(solution.strongPasswordChecker("aaaaaaaaB1aaacdefghij") == 3);  // delete from "aaa"
+    assert(solution.strongPasswordChecker(string(21, 'a')) == 7); // 1 deletion + 6 replacements
+    assert(solution.strongPasswordChecker(string(50, 'a')) == 36);  // 30 deletions + 6 replacements
+    cout << "All tests passed\n";
+}
+```
+
+**Complexity:** O(n) time, for one pass over the kinds, one pass over the runs, and a little arithmetic. O(1) extra space, because only counters are kept.
+
+**Edge cases:** `"......"` needs 3: two replacements break the runs, but three kinds are missing. `"aaaaa"` needs 2, although only one character is short. A run of length 1 also has L % 3 = 1, but it saves nothing, so the code skips short runs before it counts.
+
+**Follow-up:** "Why not delete from the longest run first?" `"aaaaaaaaB1aaacdefghij"` has 21 characters, with runs of 8 and 3. Deleting from the 8 leaves 2 + 1 replacements, so 4 steps. Deleting from the 3 leaves 2 + 0, so 3 steps.
 
 ## Common pitfalls
 
@@ -1185,7 +1584,7 @@ int main() {
 2. **Comparing times as unpadded text.** `"9:05" < "10:00"` is false as strings. Convert to numbers.
 3. **Calling `stoi` on unchecked input.** It throws on `"abc"`, and it stops silently at the first bad character of `"12abc"`. Validate first, or parse by hand.
 4. **Writing the leap year rule wrongly.** 1900 was not a leap year, and 2000 was. Test both.
-5. **Comparing versions as strings.** `"1.10"` is greater than `"1.2"` as a version, but less as text.
+5. **Comparing versions as strings.** `"1.10"` is greater than `"1.2"` as a version, but less as text. Compare the parts as numbers, one by one.
 6. **Forgetting the `'\r'` on Windows files.** A line that looks like `"ann"` may be `"ann\r"`, and then it will not match any key. `trim` each line first.
 7. **Grouping before sorting by time.** A group keeps the order in which you added to it. Sort first when order matters.
 8. **Counting a user many times.** "How many users" needs a set per user, not a count of events.
@@ -1196,11 +1595,10 @@ int main() {
 - [ ] [Latest Time by Replacing Hidden Digits](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/) (LeetCode 1736, Easy): fill each digit with the largest legal value.
 - [ ] [Minimum Number of Operations to Convert Time](https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/) (LeetCode 2224, Easy): convert to minutes, then use the largest step first.
 - [ ] [Count Days Spent Together](https://leetcode.com/problems/count-days-spent-together/) (LeetCode 2409, Easy): convert to day numbers, then overlap two ranges.
-- [ ] [Subdomain Visit Count](https://leetcode.com/problems/subdomain-visit-count/) (LeetCode 811, Medium): split on the space, then add the count to each suffix of the domain.
+- [ ] [Subdomain Visit Count](https://leetcode.com/problems/subdomain-visit-count/) (LeetCode 811, Medium): split on the space, then add the count to the full domain and to each part that starts after a dot.
 - [ ] [Alert Using Same Key-Card Three or More Times in a One Hour Period](https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/) (LeetCode 1604, Medium): group by name, sort the times, and check each set of three neighbours.
 - [ ] [Masking Personal Information](https://leetcode.com/problems/masking-personal-information/) (LeetCode 831, Medium): detect the format, then apply its rules.
 - [ ] [HTML Entity Parser](https://leetcode.com/problems/html-entity-parser/) (LeetCode 1410, Medium): scan and match each entity at an `&`.
-- [ ] [Tag Validator](https://leetcode.com/problems/tag-validator/) (LeetCode 591, Hard): a state machine with a stack for open tags.
 
 ## Interview questions
 
@@ -1221,7 +1619,7 @@ I convert each date to a day number: the days in all earlier years, including le
 <details>
 <summary><strong>Q3. What is the leap year rule, and why is it not just "divisible by 4"?</strong></summary>
 
-A year is a leap year if it is divisible by 4 but not by 100, unless it is also divisible by 400. So 2024 and 2000 are leap years, and 1900 is not. The earth takes about 365.2425 days to go around the sun, and the rule keeps the calendar's average close to that number.
+A year is a leap year if it is divisible by 4 but not by 100, unless it is also divisible by 400. So 2024 and 2000 are leap years, and 1900 is not. One cycle of the seasons takes about 365.2422 days. "Divisible by 4" alone gives an average of 365.25, which is too long. The full rule gives 365.2425, which is much closer.
 
 </details>
 

@@ -8,7 +8,7 @@ A string is an array of small numbers that we read as text. This chapter teaches
 
 - A `char` is a small integer. `'a'` is 97, `'A'` is 65 and `'0'` is 48.
 - `c - 'a'` gives a lowercase letter's position, from 0 to 25. `c - '0'` gives a digit's value.
-- `int count[26]` is the fastest letter counter. Use it when the input is only lowercase letters.
+- `int count[26]` is a small, fast letter counter. Use it when the input is only lowercase letters.
 - `s[i]`, `s.size()`, `s.pop_back()` are O(1). `s += c` is amortized O(1), which means O(1) on average over many calls.
 - `s.substr(start, length)` is O(length). The second argument is a length, not an end index.
 - `s = s + c` copies the whole string. In a loop it is O(n^2). Use `s += c`.
@@ -22,19 +22,19 @@ A string is an array of small numbers that we read as text. This chapter teaches
 
 ## How to recognize it
 
-This is a data structure chapter, so recognition means choosing the right tool for the operations you need. Ask these questions.
+This is a data structure chapter, so recognition means choosing the right tool for the operations you need. A string fits when you read by index and add at the end. It is slow for many inserts at the front. Ask these questions.
 
-1. Is the input text, or a number too big for `long long`?
+1. Is the input text, or a number too big for `long long`? If yes, work on it character by character.
 2. Does the input use a small alphabet, such as lowercase letters or digits? If yes, a plain array of counts is enough.
-3. Do you read each character once, from left or right, and build an answer as you go?
+3. Can you read each character once, from the left or the right, and build the answer as you go? If yes, one loop and `+=` are often enough.
 4. Does the output need exact spacing or format? Then careful simulation matters more than a clever idea.
 
 | Words in the problem | What they tell you |
 |---|---|
-| "only lowercase English letters" | Use `int count[26]` and `c - 'a'` |
+| "only lowercase English letters" | If you count letters, use `int count[26]` and `c - 'a'` |
 | "anagram", "same letters" | Compare letter counts |
 | "palindrome", "reads the same backwards" | Two pointers from both ends |
-| "in place", "O(1) extra memory" | Change the string with a read index and a write index |
+| "in place", "O(1) extra memory" | Change it with two indexes: both ends, or read and write |
 | "reverse the words", "multiple spaces" | Scan word by word, and skip extra spaces yourself |
 | "given two numbers as strings" | Digit-by-digit math with a carry |
 | "you must not convert to an integer" | The number may be too big, so work on digits |
@@ -51,7 +51,7 @@ This is a data structure chapter, so recognition means choosing the right tool f
 | Group many strings that are anagrams | [Hashing patterns](04-hashing-patterns.md) | You need a map from a key to a group, not one comparison. |
 | Many words that share prefixes | [Trie](../07-trees/13-trie.md) | A trie stores each shared prefix once. |
 | Longest palindromic substring | [Palindromes and Manacher](../10-string-algorithms/01-palindromes-and-manacher.md) | One palindrome check is easy. Checking every substring is not. |
-| Longest common subsequence of two strings | [LCS and edit distance](../09-dynamic-programming/07-lcs-and-edit-distance.md) | Each character has two choices, keep or skip, so you need DP. |
+| Longest common subsequence of two strings | [LCS and edit distance](../09-dynamic-programming/07-lcs-and-edit-distance.md) | There are too many subsequences to try. DP reuses answers for pairs of prefixes. |
 | Brackets inside brackets | [Stacks for expressions](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md) | A stack remembers what is still open. |
 
 ## 1. The idea in plain English
@@ -66,7 +66,7 @@ letter:  c    a    t
 
 The computer stores only the numbers. It reads them as letters when it prints them. So everything you know about arrays works here: you can jump to any index in O(1), and adding at the end is cheap. Adding at the front is slow, because every locker must move.
 
-Here is a tiny problem: **how many times does `a` appear in `"banana"`?** Walk through the lockers and compare each one with 97. You do not need any special string tool. A string is just an array that you can read as text.
+Here is a tiny problem: **how many times does `a` appear in `"banana"`?** Walk through the lockers and compare each one with 97.
 
 ## 2. Characters are numbers
 
@@ -91,6 +91,8 @@ Because the groups have no gaps, subtraction gives you a position. `'d' - 'a'` i
 | Shift a letter by k, wrapping around | `char((c - 'a' + k) % 26 + 'a')` | `'y'` shifted by 3 is `'b'` |
 
 Why does the shift work? `'y' - 'a'` is 24. Adding 3 gives 27. `27 % 26` is 1, and position 1 is `b`. The `%` wraps the end of the alphabet back to the start.
+
+The shift needs `k >= 0`, because `%` can give a negative result in C++. Also, `'a' + 2` is an `int`, so printing it shows 99. Wrap it in `char(...)` to get the letter.
 
 **The counting table** is the most used trick in this chapter. Each letter has a position, so an array of 26 integers can count them.
 
@@ -181,14 +183,14 @@ Here n is the size of `s`, and m is the size of `t`.
 | `s += t` | O(m) amortized | Copies t to the end. |
 | `s + t` | O(n + m) | Makes a new string and copies both. |
 | `s.substr(i, len)` | O(len) | Makes a new string and copies len characters. |
-| `s.insert(i, t)` | O(n - i + m) | Moves everything after i, then copies t. |
+| `s.insert(i, t)` | O(n - i + m) amortized | Moves everything after i, then copies t. |
 | `s.erase(i, len)` | O(n - i) | Moves everything after the erased part. |
 | `s == t` | O(min(n, m)) | Stops at the first difference. |
 | `s.find(t)` | O(n * m) worst case | Tries each start, and compares up to m characters there. |
 | `reverse` | O(n) | Swaps each pair once. |
 | `sort` | O(n log n) | The usual cost of sorting. |
 
-`substr` is the hidden cost that people miss. It looks like one small step, but it copies. A loop that calls `substr` on every index costs O(n^2) time. The [Big-O chapter](../00-start-here/03-big-o-from-zero.md) explains how to read these costs.
+`substr` is the hidden cost that people miss. It looks like one small step, but it copies. A loop that calls `s.substr(i)` on every index copies n + (n - 1) + ... + 1 characters, which is O(n^2) time. The [Big-O chapter](../00-start-here/03-big-o-from-zero.md) explains how to read these costs.
 
 ## 4. A small string built from zero
 
@@ -378,7 +380,7 @@ The size of these counts is a warning. Trying every substring is about n^2 / 2 p
 - `"ac"` is a subsequence of `"abc"`, but not a substring, because it skips `b`.
 - `"ca"` is not a subsequence of `"abc"`, because the order changed. As a subset, `{c, a}` is fine.
 
-Testing each one is short. A subsequence test walks both strings once, and each match moves forward in `t`.
+Substring and subsequence tests are short. The subsequence test walks `s` once, and each match moves forward in `t`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -458,7 +460,7 @@ int main() {
 }
 ```
 
-Both checks are O(n) time. The palindrome check uses O(1) space. The anagram check uses a table of 26 entries, which is also O(1) space.
+Both checks are O(n) time and O(1) space, because the table always has 26 entries.
 
 ## 7. Building strings efficiently
 
@@ -468,14 +470,14 @@ Three habits keep string building at O(n).
 
 **Habit 2: build backwards, then reverse once.** Adding at the front moves every character, so n such inserts cost O(n^2). Instead, add at the back, and call `reverse` at the end.
 
-**Habit 3: put separators between items, not after them.** Add the separator only if the result is not empty. You then have no extra space to remove at the end.
+**Habit 3: put separators between items, not after them.** Add the separator before every item except the first. You then have nothing to remove at the end.
 
 ```cpp
 #include <bits/stdc++.h>
 #include <cassert>
 using namespace std;
 
-string digitsOf(int value) {
+string digitsOf(int value) {  // value must be 0 or more
     if (value == 0) return "0";
     string result;
     while (value > 0) {
@@ -557,6 +559,15 @@ The same template works in any base. Binary only changes the 10 to a 2, as you c
 **Brute force:** Copy into a new array backwards. That is O(n) time, but O(n) extra space, which the problem forbids.
 
 **Key idea:** Swap the two ends, then move both indexes inward. Stop when they meet.
+
+**Dry run:** on `hello`.
+
+| left | right | Swap | Array after |
+|---|---|---|---|
+| 0 | 4 | `h` and `o` | `oellh` |
+| 1 | 3 | `e` and `l` | `olleh` |
+
+Now `left` and `right` are both 2, so the loop stops.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -642,7 +653,7 @@ int main() {
 
 **Complexity:** O(n) time. O(1) space, because the table always has 26 entries.
 
-**Follow-up:** "What if the input can hold any Unicode character?" A table of 26 no longer works. Use an `unordered_map`, which makes the space O(k), where k is the number of distinct characters.
+**Follow-up:** "What if the input can hold any Unicode character?" A table of 26 no longer works. Use an `unordered_map`, with O(k) space for k distinct characters, and O(n) time on average. One C++ `char` is one byte, not one Unicode character, so first decode the text into code points.
 
 ### P3. First Unique Character in a String ([LeetCode 387](https://leetcode.com/problems/first-unique-character-in-a-string/), Easy)
 
@@ -654,7 +665,7 @@ int main() {
 
 **How to recognize it:** "Appears exactly once" needs counts of the whole string. "First" means you then scan again from the left.
 
-**Brute force:** For each index, scan the rest of the string for a repeat. O(n^2) time.
+**Brute force:** For each index, scan the whole string for another copy of that letter. O(n^2) time.
 
 **Key idea:** Make two passes. The first pass counts, and the second finds the first index with a count of 1. One pass is not enough, because a later letter can repeat an earlier one.
 
@@ -689,7 +700,7 @@ int main() {
 
 ### P4. Longest Common Prefix ([LeetCode 14](https://leetcode.com/problems/longest-common-prefix/), Easy)
 
-**Problem:** Find the longest prefix that all the strings share. Return an empty string if there is none. A **prefix** is a piece that starts at index 0.
+**Problem:** You get at least one string. Find the longest prefix that all the strings share. Return an empty string if there is none. A **prefix** is a piece that starts at index 0.
 
 **Example:** `["flower", "flow", "flight"]` gives `"fl"`.
 
@@ -697,7 +708,7 @@ int main() {
 
 **How to recognize it:** "Common to all" means every string must agree at each position. The first disagreement ends the answer, so you can stop early.
 
-**Brute force:** Try each prefix of the first string and test it against all the others. With m as its length, that is O(n * m^2) time.
+**Brute force:** Try each prefix of the first string and test it against all the others. With n strings, and m as the length of the first, that is O(n * m^2) time.
 
 **Key idea:** Compare column by column. Take each character of the first string, and check that position in every other string. Stop at the first mismatch, or when a string ends.
 
@@ -797,7 +808,7 @@ int main() {
 
 ### P6. Roman to Integer ([LeetCode 13](https://leetcode.com/problems/roman-to-integer/), Easy)
 
-**Problem:** Convert a Roman numeral to an integer. `I` is 1, `V` is 5, `X` is 10, `L` is 50, `C` is 100, `D` is 500 and `M` is 1000. A smaller value before a larger one is subtracted, so `IV` is 4.
+**Problem:** Convert a Roman numeral to an integer. `I` is 1, `V` is 5, `X` is 10, `L` is 50, `C` is 100, `D` is 500 and `M` is 1000. A smaller value before a larger one is subtracted, so `IV` is 4. The input is a valid numeral from 1 to 3999.
 
 **Example:** `"MCMXCIV"` gives `1994`.
 
@@ -1024,7 +1035,7 @@ int main() {
 }
 ```
 
-**Complexity:** O(n) time, because each reverse touches a word once and the total length of all the words is at most n. O(1) extra space inside the function. On LeetCode the string is passed by value, so a copy exists, but the algorithm itself needs no more.
+**Complexity:** O(n) time, because each reverse touches a word once and the total length of all the words is at most n. O(1) extra space inside the function.
 
 ### P10. Integer to Roman ([LeetCode 12](https://leetcode.com/problems/integer-to-roman/), Medium)
 
@@ -1093,9 +1104,9 @@ int main() {
 
 **How to recognize it:** The statement lists exact steps, so this is careful simulation. "Clamp" tells you that overflow must be handled at every step.
 
-**Key idea:** Use three phases, one for each rule. Check for overflow before each multiplication, using the rule from [section 8](#8-parsing-a-number-from-a-string). If the next digit would pass `INT_MAX`, return the limit for that sign.
+**Key idea:** Use three phases: spaces, sign and digits. Check for overflow before each multiplication, using the rule from [section 8](#8-parsing-a-number-from-a-string). If the next digit would pass `INT_MAX`, return the limit for that sign.
 
-The check works for the negative limit too. `INT_MIN` is one further from 0 than `INT_MAX`. Any value that passes `INT_MAX` must clamp to one of the limits, and `"-2147483648"` clamps to exactly the right number.
+One check serves both signs. After a minus sign, digits above `INT_MAX` mean at least 2147483648, so the true value is `INT_MIN` or lower. Returning `INT_MIN` is then correct, including for `"-2147483648"`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1149,7 +1160,7 @@ int main() {
 
 ### P12. Zigzag Conversion ([LeetCode 6](https://leetcode.com/problems/zigzag-conversion/), Medium)
 
-**Problem:** Write a string in a zigzag across `numRows` rows, then read it row by row.
+**Problem:** Write a string in a zigzag: down through `numRows` rows, diagonally up to the top, then down again, and so on. Then read it row by row.
 
 **Example:** `"PAYPALISHIRING"` with 3 rows gives `"PAHNAPLSIIGYIR"`.
 
@@ -1164,6 +1175,17 @@ Y   I   R
 **How to recognize it:** The rule describes a movement, not a calculation. You can follow it step by step: go down, turn, go up, turn.
 
 **Key idea:** Keep one string per row, and a current row. Add each character to the current row. Turn around at the top and at the bottom.
+
+**Dry run:** on the first 6 characters, `PAYPAL`, with 3 rows. A `-` means an empty row.
+
+| Character | Goes to row | Next move | Rows 0, 1, 2 |
+|---|---|---|---|
+| P | 0 | down | `P`, `-`, `-` |
+| A | 1 | down | `P`, `A`, `-` |
+| Y | 2 | up | `P`, `A`, `Y` |
+| P | 1 | up | `P`, `AP`, `Y` |
+| A | 0 | down | `PA`, `AP`, `Y` |
+| L | 1 | down | `PA`, `APL`, `Y` |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1199,13 +1221,13 @@ int main() {
 }
 ```
 
-**Complexity:** O(n) time. O(n) space for the rows.
+**Complexity:** O(n + numRows) time and space, because you create and join `numRows` row strings that hold n characters in total.
 
 **Edge cases:** `numRows == 1`. Without the first line, `row` would run past the last row. More rows than characters is fine, because the turn is never reached.
 
 ### P13. Count and Say ([LeetCode 38](https://leetcode.com/problems/count-and-say/), Medium)
 
-**Problem:** The sequence starts with `"1"`. Each term describes the previous term out loud: `"1"` is "one 1", so the next term is `"11"`. That is "two 1s", so the next is `"21"`. Return the n-th term.
+**Problem:** The sequence starts with `"1"`. Each term describes the previous term out loud: `"1"` is "one 1", so the next term is `"11"`. That is "two 1s", so the next is `"21"`. Return the n-th term, where n is at least 1 and `"1"` is term 1.
 
 **Example:** `n = 4` gives `"1211"`.
 
@@ -1215,9 +1237,9 @@ int main() {
 
 **Key idea:** To build the next term, find each run of equal characters with an inner loop. Write the run's length, then the character.
 
-| n | Term | Read as |
+| n | Term | It describes the term above |
 |---|---|---|
-| 1 | `1` | start |
+| 1 | `1` | (start) |
 | 2 | `11` | one 1 |
 | 3 | `21` | two 1s |
 | 4 | `1211` | one 2, one 1 |
@@ -1386,7 +1408,7 @@ int main() {
 
 ### P16. Integer to English Words ([LeetCode 273](https://leetcode.com/problems/integer-to-english-words/), Hard)
 
-**Problem:** Convert a non-negative integer to its English words.
+**Problem:** Convert an integer from 0 to 2^31 - 1 to its English words.
 
 **Example:** `1234567` gives `"One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"`.
 
@@ -1471,7 +1493,7 @@ int main() {
 
 ### P17. Text Justification ([LeetCode 68](https://leetcode.com/problems/text-justification/), Hard)
 
-**Problem:** Format words into lines of exactly `maxWidth` characters. Pack as many words as fit on each line. Spread the spaces as evenly as possible, and when they cannot be even, the left gaps get the extra spaces. A line with one word, and the last line, are left-justified, with spaces added at the end.
+**Problem:** Format words into lines of exactly `maxWidth` characters. No word is longer than `maxWidth`. Pack as many words as fit on each line. Spread the spaces as evenly as possible, and when they cannot be even, the left gaps get the extra spaces. A line with one word, and the last line, are left-justified, with spaces added at the end.
 
 **Example:** `["This", "is", "an", "example", "of", "text", "justification."]` with `maxWidth = 16` gives:
 
@@ -1505,7 +1527,7 @@ public:
         vector<string> lines;
         int n = (int)words.size(), first = 0;
         while (first < n) {
-            // Step 1: pack. (last + 1 - first) is the number of spaces needed so far.
+            // Step 1: pack. (last + 1 - first) is the fewest spaces needed if the next word joins.
             int last = first, letters = (int)words[first].size();
             while (last + 1 < n && letters + (last + 1 - first) + (int)words[last + 1].size() <= maxWidth) {
                 last++;
@@ -1562,11 +1584,11 @@ int main() {
 1. **Using `s = s + c` in a loop.** It copies the whole string each time, which makes the loop O(n^2). Use `s += c`.
 2. **Calling `substr` in a loop.** Each call copies. Compare with indexes when you can.
 3. **Reading the second argument of `substr` as an end index.** `s.substr(2, 3)` means 3 characters starting at index 2, not indexes 2 to 3.
-4. **Comparing `s.size()` with a negative number.** `size()` is unsigned, so `i < s.size()` with `i = -1` is false. Cast it: `i < (int)s.size()`.
+4. **Comparing `s.size()` with a negative number.** `size()` is unsigned, so `i < s.size()` with `i = -1` is false. For the same reason, `s.size() - 1` on an empty string is a huge number. Cast first: `(int)s.size()`.
 5. **Forgetting the final carry.** `"999" + "1"` needs a new digit. Keep looping while `carry > 0`.
 6. **Leaving leading zeros in a result.** `"0" * "123"` must be `"0"`, not `"000"` or an empty string.
 7. **Checking overflow after it happens.** Signed overflow is undefined behaviour, so `value * 10 + digit` cannot be tested afterwards. Check first, using `value > (INT_MAX - digit) / 10`.
-8. **Assuming a table of 26 fits the input.** Spaces, digits and uppercase letters make `c - 'a'` negative or too large. Read the constraints, and use a table of 128 or 256, or a map.
+8. **Assuming a table of 26 fits the input.** Spaces, digits and uppercase letters make `c - 'a'` negative, which is outside the table. Read the constraints, and use a table of 128 or 256, or a map.
 
 ## Practice list
 
@@ -1578,7 +1600,7 @@ int main() {
 - [ ] [Maximum Number of Balloons](https://leetcode.com/problems/maximum-number-of-balloons/) (LeetCode 1189, Easy): divide the counts by what one word needs.
 - [ ] [Count Binary Substrings](https://leetcode.com/problems/count-binary-substrings/) (LeetCode 696, Easy): compare the lengths of neighbouring runs.
 - [ ] [Minimum Time Difference](https://leetcode.com/problems/minimum-time-difference/) (LeetCode 539, Medium): convert to minutes, sort, and check the wrap past midnight.
-- [ ] [Shifting Letters](https://leetcode.com/problems/shifting-letters/) (LeetCode 848, Medium): add the shifts from right to left, and use `%` to wrap.
+- [ ] [Shifting Letters](https://leetcode.com/problems/shifting-letters/) (LeetCode 848, Medium): add the shifts from right to left, and keep the running total `% 26`.
 - [ ] [Adding Spaces to a String](https://leetcode.com/problems/adding-spaces-to-a-string/) (LeetCode 2109, Medium): build a new string with two pointers instead of inserting.
 
 ## Interview questions
@@ -1593,14 +1615,14 @@ int main() {
 <details>
 <summary><strong>Q2. What is the difference between a substring, a subsequence and a subset?</strong></summary>
 
-A substring is one unbroken piece. A subsequence may skip characters, but it keeps their order. A subset ignores order as well. A string of n characters has about n^2 / 2 substrings but 2^n subsequences, so substring problems are usually solved with a window, and subsequence problems often need DP.
+A substring is one unbroken piece. A subsequence may skip characters, but it keeps their order. A subset ignores order as well. A string of n characters has about n^2 / 2 substrings but 2^n subsequences. Many substring problems can use a window, and many subsequence problems need DP or a greedy scan.
 
 </details>
 
 <details>
 <summary><strong>Q3. How do you check for integer overflow when parsing a number?</strong></summary>
 
-I check before I multiply, because signed overflow is undefined behaviour in C++ and it cannot be detected afterwards. I want to know whether `value * 10 + digit` passes `INT_MAX`, so I rearrange it to `value > (INT_MAX - digit) / 10`, which cannot overflow. Another option is to hold the value in a `long long` while it is small enough.
+I check before I multiply, because signed overflow is undefined behaviour in C++ and it cannot be detected afterwards. I want to know whether `value * 10 + digit` passes `INT_MAX`, so I rearrange it to `value > (INT_MAX - digit) / 10`, which cannot overflow. Another option is to build the value in a `long long`, and stop as soon as it passes `INT_MAX`.
 
 </details>
 
@@ -1614,6 +1636,6 @@ When the alphabet is small and known, such as lowercase letters. The table needs
 <details>
 <summary><strong>Q5. Why does Multiply Strings use an array of n + m digits?</strong></summary>
 
-An n-digit number is less than 10^n, and an m-digit number is less than 10^m, so their product is less than 10^(n + m), which has at most n + m digits. The digit pair at indexes i and j adds to position i + j + 1, and its carry goes to position i + j. Filling this array is O(n * m), and it is simple because each position is handled one digit at a time.
+An n-digit number is less than 10^n, and an m-digit number is less than 10^m, so their product is less than 10^(n + m), which has at most n + m digits. The digit pair at indexes i and j adds to position i + j + 1, and its carry goes to position i + j.
 
 </details>

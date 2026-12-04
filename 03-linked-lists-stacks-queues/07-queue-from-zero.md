@@ -14,8 +14,11 @@ A queue serves items in the order they arrived. It is the tool behind breadth-fi
 - **Queue from two stacks:** push into `in`. Pop from `out`. Refill `out` only when it is empty. Each operation is O(1) amortized.
 - **Stack from one queue:** after each push, rotate the older items to the back. Push is O(n).
 - **Rotate:** `q.push(q.front()); q.pop();` moves the front item to the back.
+- A **steque** (stack-ended queue) adds at both ends, but removes only at the front. A linked list with two pointers does each operation in O(1).
+- A **real-time queue** takes O(1) in the worst case for every operation. Built from lists, it reverses the new items a few steps at a time, before the old ones run out.
 - **The queue signal:** handle things in arrival order, or in rounds, or level by level.
 - BFS uses a queue, because it must finish all the near nodes before the far ones.
+- **Level by level:** save `levelSize = q.size()` first, then pop exactly that many items.
 - **Recent items in a window:** push new items, and pop old ones from the front.
 - **Lazy removal:** leave stale items in the queue, and skip them when they reach the front.
 
@@ -33,7 +36,7 @@ Ask these three questions. If any answer is yes, think of a queue.
 | "goes to the back of the line", "takes turns" | Simulate with a queue, or find a formula |
 | "the last k values", "in the last 3000 ms" | Push new items, pop old ones from the front |
 | "first unique", "first available" in a stream | A queue, with stale items skipped at the front |
-| "level by level", "shortest path", "minimum steps" | [BFS](../08-graphs/02-bfs-and-dfs.md), which runs on a queue |
+| "level by level", or "minimum steps" when every step costs the same | [BFS](../08-graphs/02-bfs-and-dfs.md), which runs on a queue |
 | "using only stacks", "using only queues" | Build one structure from the other |
 | "round robin" | A queue, or a [circular list](03-circular-linked-lists.md) |
 
@@ -217,7 +220,7 @@ enqueue(40)       [40]
 All tests passed
 ```
 
-Every operation here is O(1). The cost is one allocation and one pointer per item.
+`enqueue`, `dequeue`, `front`, `back`, `empty` and `size` are all O(1). The helper `items()` and the destructor visit every node, so they are O(n). The price of a linked queue is one allocation and one pointer per item.
 
 ## 4. `std::queue`
 
@@ -245,6 +248,47 @@ int main() {
 
 `queue` shows only its two ends. You cannot loop over it, and you cannot read the middle. To print one, pop from a copy.
 
+### Level by level: the BFS loop
+
+**Breadth-first search (BFS)** visits the nearest nodes first. Take this small tree. Level 0 is the top node, level 1 holds its children, and so on.
+
+```text
+        0              queue at the start of each level:
+      /   \            level 0:  0
+     1     2           level 1:  1, 2
+    /     / \          level 2:  3, 4, 5
+   3     4   5
+```
+
+The queue holds the rest of the current level in front, and the next level behind it. So read the size before the level starts, and pop exactly that many nodes.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+int main() {
+    vector<vector<int>> children = {{1, 2}, {3}, {4, 5}, {}, {}, {}};  // the tree above
+    vector<vector<int>> levels;
+    queue<int> pending;
+    pending.push(0);
+    while (!pending.empty()) {
+        int levelSize = (int)pending.size();  // read it now: the queue grows inside the loop
+        levels.push_back({});
+        for (int i = 0; i < levelSize; i++) {
+            int node = pending.front();
+            pending.pop();
+            levels.back().push_back(node);
+            for (int child : children[node]) pending.push(child);
+        }
+    }
+    assert(levels == vector<vector<int>>({{0}, {1, 2}, {3, 4, 5}}));
+    cout << "All tests passed\n";
+}
+```
+
+This loop is O(n) for a tree with n nodes, because each node is pushed and popped once. A general graph can reach a node twice, so there you also mark each node when you push it. See [BFS and DFS](../08-graphs/02-bfs-and-dfs.md).
+
 ## 5. Types of queues
 
 Every queue in this table is the same idea with one rule changed.
@@ -254,6 +298,7 @@ Every queue in this table is the same idea with one rule changed.
 | Linear queue | None: items leave in arrival order | BFS, simulations | This chapter |
 | Circular queue | Indexes wrap around a fixed array | Ring buffers, streams | [Circular queue](08-circular-queue.md) |
 | Deque | Add and remove at both ends | Sliding windows, 0-1 BFS | [Deque](09-deque.md) |
+| Steque | Add at both ends, remove only at the front | An urgent item goes first, a normal item goes last | [Below](#steque-a-stack-ended-queue) |
 | Priority queue | The best item leaves first, not the oldest | Dijkstra, top k, scheduling | [Heaps](../07-trees/11-heap-from-zero.md) |
 | Monotonic queue | Items that can never win are dropped | Window maximum | [Monotonic queue](../05-core-patterns/13-monotonic-queue.md) |
 
@@ -263,17 +308,166 @@ Three more types appear in system questions.
 - **Randomized queue:** dequeue removes a random item, not the oldest.
 - **Multilevel feedback queue:** an operating system keeps several queues, one for each priority, and moves a task to a lower queue if it uses too much time.
 
+### Steque: a stack-ended queue
+
+A **steque** is a stack that can also take items at its far end. It has three main operations:
+
+- `push` adds at the front, as in a stack.
+- `pop` removes from the front.
+- `enqueue` adds at the rear, as in a queue.
+
+Think of a help desk line where an urgent case goes to the front, and a normal case goes to the back.
+
+```text
+enqueue(1)    front -> [1]
+enqueue(2)    front -> [1, 2]
+push(3)       front -> [3, 1, 2]
+pop() -> 3    front -> [1, 2]
+```
+
+The linked list from [section 3](#3-a-queue-with-a-linked-list) needs only one new method, `push`, and `dequeue` is now called `pop`. There is no removal at the rear, because a singly linked list cannot find the node before `rear` in O(1). If you need that too, use a [deque](09-deque.md).
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+class Steque {
+    struct Node {
+        int value;
+        Node* next;
+    };
+    Node* front_ = nullptr;
+    Node* rear_ = nullptr;
+    int count = 0;
+
+public:
+    Steque() = default;
+    ~Steque() {
+        while (!empty()) pop();
+    }
+    Steque(const Steque&) = delete;
+    Steque& operator=(const Steque&) = delete;
+
+    bool empty() const { return front_ == nullptr; }
+    int size() const { return count; }
+
+    void push(int value) {  // at the front
+        front_ = new Node{value, front_};
+        if (rear_ == nullptr) rear_ = front_;  // the first item is also the last
+        count++;
+    }
+
+    void enqueue(int value) {  // at the rear
+        Node* node = new Node{value, nullptr};
+        if (rear_ == nullptr) front_ = node;
+        else rear_->next = node;
+        rear_ = node;
+        count++;
+    }
+
+    int front() const {
+        if (empty()) throw underflow_error("steque is empty");
+        return front_->value;
+    }
+
+    int pop() {  // from the front
+        int value = front();
+        Node* target = front_;
+        front_ = target->next;
+        if (front_ == nullptr) rear_ = nullptr;
+        delete target;
+        count--;
+        return value;
+    }
+};
+
+int main() {
+    Steque items;
+    items.enqueue(1);
+    items.enqueue(2);
+    items.push(3);
+    assert(items.pop() == 3 && items.front() == 1 && items.size() == 2);
+    assert(items.pop() == 1 && items.pop() == 2 && items.empty());
+
+    items.push(4);     // a push into an empty steque must set rear too
+    items.enqueue(5);
+    assert(items.pop() == 4 && items.pop() == 5 && items.empty());
+
+    bool threw = false;
+    try {
+        items.pop();
+    } catch (const underflow_error&) {
+        threw = true;
+    }
+    assert(threw);
+
+    // Random steps must match std::deque. The seed is fixed.
+    Steque mine;
+    deque<int> model;
+    mt19937 rng(7);
+    for (int step = 0; step < 5000; step++) {
+        int choice = (int)(rng() % 4);
+        int value = (int)(rng() % 1000);
+        if (choice == 0) {
+            mine.push(value);
+            model.push_front(value);
+        } else if (choice == 1) {
+            mine.enqueue(value);
+            model.push_back(value);
+        } else if (!model.empty()) {
+            assert(mine.pop() == model.front());
+            model.pop_front();
+        }
+        assert(mine.size() == (int)model.size());
+        if (!model.empty()) assert(mine.front() == model.front());
+    }
+    cout << "All tests passed\n";
+}
+```
+
+### A real-time queue made from lists
+
+Some languages, mostly functional ones, give you **immutable lists**: linked lists that never change after they are built. In O(1) you can read the first item, take the list without it, or make a longer list with a new item in front. Adding at the end means copying the whole list.
+
+You can build a queue from two such lists, like the two stacks in [P4](#p4-implement-queue-using-stacks-leetcode-232-easy). `front` holds the older items, oldest first. `rear` holds the newer items, newest first. When `front` runs out, you reverse `rear` and use it as the new `front`. This is O(1) amortized, but the one operation that reverses takes O(n).
+
+A **real-time queue** removes that slow operation: every push and pop takes O(1) in the worst case. The idea is to start the work early, and to do a small piece of it during each operation. Reversing splits well, because one step moves one item.
+
+```text
+front = 1, 2, 3        rear = 7, 6, 5, 4     (rear is now longer than front)
+
+reverse rear           4, 5, 6, 7
+reverse front          3, 2, 1
+move 3 across          3, 4, 5, 6, 7
+move 2 across          2, 3, 4, 5, 6, 7
+move 1 across          1, 2, 3, 4, 5, 6, 7   (the new front)
+```
+
+1. When `rear` becomes longer than `front`, start this job.
+2. New pushes go into a fresh, empty `rear`.
+3. Pops still read the old `front`. It is immutable, so the job can safely read it too.
+4. Each push and pop also runs a fixed number of steps of the job.
+5. The job keeps count of the items popped while it runs, and leaves them out of the new list.
+6. When the job ends, the new list replaces `front`.
+
+**Why it ends in time:** say `front` has m items when the job starts, so `rear` has m + 1. The job needs a number of one-item steps that grows in proportion to m. The old `front` can serve m more pops. So with enough steps in each operation (still a constant), the new list is ready before the old one is empty.
+
+Immutable lists also let you keep old versions of the queue. The amortized bound of the simple two-list version can then fail: take a version whose next pop must reverse n items, and pop that same version again and again. Each of those pops costs O(n). A real-time queue has no such expensive version.
+
+In C++ you rarely need this. The linked queue in [section 3](#3-a-queue-with-a-linked-list) already does a constant amount of work in each operation.
+
 ## 6. Solved problems
 
 ### P1. Time Needed to Buy Tickets ([LeetCode 2073](https://leetcode.com/problems/time-needed-to-buy-tickets/), Easy)
 
-**Problem:** People stand in a line, and `tickets[i]` is how many tickets person i wants. Each person buys one ticket per second, then goes to the back of the line if they want more. Return how long person k takes to finish.
+**Problem:** n people stand in a line, with person 0 at the front. Person i wants `tickets[i]` tickets (at least 1). The front person buys one ticket in one second, then goes to the back if they want more, or leaves. Return the time until person k has bought all their tickets. Both n and each `tickets[i]` are at most 100.
 
 **Example:** `tickets = [2, 3, 2]`, `k = 2` gives `6`.
 
 **Pattern:** Queue simulation
 
-**How to recognize it:** "Goes to the back of the line" describes a queue exactly. The limits are small, so you can simply run it.
+**How to recognize it:** "Goes to the back of the line" describes a queue exactly. There are at most 100 * 100 = 10,000 seconds, so you can run them one by one.
 
 **Key idea:** Keep the people's indexes in a queue. Take the front person, sell one ticket, and add one to the time. If that person is k and has finished, stop. If they still want tickets, they go to the back.
 
@@ -339,13 +533,13 @@ int main() {
 
 **Complexity:** The simulation is O(T) time, where T is the total number of tickets, and O(n) space. The formula is O(n) time and O(1) space.
 
-**Follow-up:** "Can you avoid the simulation?" Yes, as `timeByFormula` shows. A person at or before k buys at most `tickets[k]` tickets before k finishes. A person after k buys at most `tickets[k] - 1`, because k gets its last ticket before they get their turn in that round.
+**Follow-up:** "Can you avoid the simulation?" Yes, as `timeByFormula` shows. A person at or before k buys at most `tickets[k]` tickets before k finishes. A person after k buys at most `tickets[k] - 1`, because person k buys their last ticket before that person's turn in the same round.
 
 ### P2. Number of Students Unable to Eat Lunch ([LeetCode 1700](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/), Easy)
 
-**Problem:** Students stand in a queue, and sandwiches are in a stack. Each student wants type 0 or type 1. The front student takes the top sandwich if it matches. If not, the student goes to the back. This stops when no student wants the top sandwich. Return how many students cannot eat.
+**Problem:** Students stand in a queue, and the same number of sandwiches are in a stack. `students[0]` is at the front, and `sandwiches[0]` is on top. Each value is a type, 0 or 1. The front student takes the top sandwich if the type matches, and otherwise goes to the back. This stops when nobody wants the top sandwich. Return how many students cannot eat.
 
-**Example:** `students = [1, 1, 1, 0, 0, 1]`, `sandwiches = [1, 0, 0, 0, 1, 1]` gives `3`.
+**Example:** `students = [1, 1, 1, 0, 0, 1]`, `sandwiches = [1, 0, 0, 0, 1, 1]` gives `3`. After three sandwiches, the top one is type 0, and the three students left all want type 1.
 
 **Pattern:** Queue simulation
 
@@ -432,7 +626,7 @@ int main() {
 
 ### P4. Implement Queue using Stacks ([LeetCode 232](https://leetcode.com/problems/implement-queue-using-stacks/), Easy)
 
-**Problem:** Build a queue with `push`, `pop`, `peek` and `empty`, using only stack operations.
+**Problem:** Build a queue with `push`, `pop`, `peek` and `empty`, using only two stacks. `peek` returns the front item without removing it. `pop` and `peek` are only called on a queue that is not empty.
 
 **Example:** `push(1)`, `push(2)`, `peek()` gives 1, `pop()` gives 1, `empty()` gives false.
 
@@ -456,7 +650,7 @@ int main() {
 | pop() | 3 | | 2, with no pouring needed |
 | pop() | | | 3, after pouring |
 
-**Why it is O(1) amortized:** one pour can move many items, but each item is moved only once in its life. An item is pushed to `in`, moved to `out`, and popped from `out`: three steps at most. So n operations cost O(n) in total. This is amortized analysis: the total is small, even if one step is big.
+**Why it is O(1) amortized:** one pour can move many items, but each item is moved only once in its life. So an item sees at most four stack operations: push to `in`, pop from `in`, push to `out`, pop from `out`. Therefore n queue operations cost O(n) in total. This is [amortized analysis](../00-start-here/07-amortized-analysis.md): the total is small, even if one operation is big.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -530,7 +724,7 @@ int main() {
 
 ### P5. Implement Stack using Queues ([LeetCode 225](https://leetcode.com/problems/implement-stack-using-queues/), Easy)
 
-**Problem:** Build a stack with `push`, `pop`, `top` and `empty`, using only queue operations.
+**Problem:** Build a stack with `push`, `pop`, `top` and `empty`, using only queue operations. `pop` and `top` are only called on a stack that is not empty.
 
 **Example:** `push(1)`, `push(2)`, `top()` gives 2, `pop()` gives 2, `empty()` gives false.
 
@@ -639,7 +833,7 @@ int main() {
 
 ### P6. Moving Average from Data Stream ([LeetCode 346](https://leetcode.com/problems/moving-average-from-data-stream/), Easy, Premium)
 
-**Problem:** Given a window size, each call to `next(val)` adds a value and returns the average of the last `size` values.
+**Problem:** Given a window size of at least 1, each call to `next(val)` adds a value and returns the average of the last `size` values. While fewer than `size` values have arrived, it averages all of them.
 
 **Example:** With size 3: `next(1)` gives 1.0, `next(10)` gives 5.5, `next(3)` gives 4.66667, and `next(5)` gives 6.0.
 
@@ -801,7 +995,7 @@ int main() {
 
 ### P9. Reverse the First K Elements of a Queue (Classic, Easy)
 
-**Problem:** Reverse the first k items of a queue, and leave the others in order.
+**Problem:** Reverse the first k items of a queue of n items, and leave the others in order. If k is not between 1 and n, change nothing.
 
 **Example:** `[1, 2, 3, 4, 5]` with `k = 3` becomes `[3, 2, 1, 4, 5]`.
 
@@ -813,9 +1007,9 @@ int main() {
 
 **Dry run:** on the example.
 
-| Step | Queue | Stack |
+| Step | Queue (front first) | Stack (bottom to top) |
 |---|---|---|
-| Move 3 to the stack | 4, 5 | 1, 2, 3 |
+| Move 3 items to the stack | 4, 5 | 1, 2, 3 |
 | Empty the stack to the rear | 4, 5, 3, 2, 1 | |
 | Rotate 2 items | 3, 2, 1, 4, 5 | |
 
@@ -891,6 +1085,15 @@ int main() {
 
 **Key idea:** Move the first half to a second queue. The original queue now holds the second half. Then alternate: one from the helper, one from the original, and push both to the rear of the original.
 
+**Dry run:** on the example.
+
+| Step | Helper | Original queue |
+|---|---|---|
+| Move the first half | 1, 2, 3 | 4, 5, 6 |
+| Take 1, then rotate 4 | 2, 3 | 5, 6, 1, 4 |
+| Take 2, then rotate 5 | 3 | 6, 1, 4, 2, 5 |
+| Take 3, then rotate 6 | empty | 1, 4, 2, 5, 3, 6 |
+
 ```cpp
 #include <bits/stdc++.h>
 #include <cassert>
@@ -942,7 +1145,7 @@ int main() {
 
 ### P11. Reveal Cards In Increasing Order ([LeetCode 950](https://leetcode.com/problems/reveal-cards-in-increasing-order/), Medium)
 
-**Problem:** You may order a deck as you like. Then repeat: reveal the top card, and move the next top card to the bottom. Return an order in which the cards are revealed in increasing order.
+**Problem:** A deck has cards with all different numbers, and you may put them in any order. Then repeat until no card is left: reveal the top card and remove it, then move the new top card to the bottom. Return a starting order (top card first) that reveals the numbers in increasing order.
 
 **Example:** `[17, 13, 11, 2, 3, 5, 7]` gives `[2, 13, 3, 11, 5, 17, 7]`.
 
@@ -1008,13 +1211,13 @@ int main() {
 
 ### P12. Dota2 Senate ([LeetCode 649](https://leetcode.com/problems/dota2-senate/), Medium)
 
-**Problem:** Senators from two parties, `R` and `D`, stand in order. In each round, each remaining senator in turn may ban one senator of the other party. This repeats until one party is left. Return `"Radiant"` for `R`, or `"Dire"` for `D`.
+**Problem:** Senators from two parties, `R` and `D`, act in the order of a string. In each round, each senator who is not banned may ban one senator of the other party for good. Rounds repeat until only one party is left. Everyone plays in the best way for their party. Return the winner: `"Radiant"` for `R`, or `"Dire"` for `D`.
 
 **Example:** `"RD"` gives `"Radiant"`. `"RDD"` gives `"Dire"`.
 
 **Pattern:** Queue simulation, Greedy
 
-**How to recognize it:** Turns in order, and survivors act again next round. That is a queue. The best move is greedy: ban the next enemy who would act, because that enemy would otherwise ban one of yours soon.
+**How to recognize it:** Turns in order, and survivors act again next round. That is a queue. The best move is greedy: ban the next enemy who would act, because that enemy is the first one who can hurt your party.
 
 **Brute force:** Simulate on the string, and for each senator scan for the next enemy. O(n^2) time.
 
@@ -1076,7 +1279,7 @@ int main() {
 
 **How to recognize it:** "First" in arrival order over a stream, so the candidates are in a queue. A candidate can stop being unique at any time, and a number that repeated can never become unique again.
 
-**Brute force:** Scan all the numbers on each `show`, which is O(n) per call.
+**Brute force:** Keep the counts in a hash map, and on each `show` scan all the numbers from the start. That is O(n) per call on average.
 
 **Key idea:** Keep a hash map of counts, and a queue of candidates. `add` puts a number in the queue the first time it appears. `show` removes stale numbers from the front, because they can never be unique again. This is called **lazy removal**: you leave bad items in place, and throw them out only when they reach the front.
 
@@ -1124,14 +1327,14 @@ int main() {
 }
 ```
 
-**Complexity:** `add` is O(1) on average. `showFirstUnique` is O(1) amortized, because each number leaves the queue at most once. O(n) space.
+**Complexity:** `add` is O(1) on average. `showFirstUnique` is O(1) amortized on average, because each number leaves the queue at most once, and each check is one hash lookup. The constructor calls `add` once for each starting number. O(n) space.
 
 ## Common pitfalls
 
 1. **Not resetting `rear` when a linked queue becomes empty.** The next enqueue would attach to freed memory.
-2. **Calling `front()` or `pop()` on an empty queue.** It is undefined behaviour. Check `empty()` first.
+2. **Calling `front()` or `pop()` on an empty `std::queue`.** It is undefined behaviour. Check `empty()` first.
 3. **Expecting `pop()` to return a value.** `std::queue::pop()` returns nothing. Read `front()` first.
-4. **Using `size()` in a loop while the queue changes.** In a rotation, save `n = q.size()` first, or the loop may never end.
+4. **Using `q.size()` as the loop limit while the queue grows.** In a [level-by-level loop](#level-by-level-the-bfs-loop), each pop can push new items, so the loop runs into the next level. Save `levelSize = q.size()` before the loop. (A pure rotation is safe, because it does not change the size.)
 5. **Pouring `in` into `out` while `out` has items.** This breaks the order in a queue built from stacks. Pour only when `out` is empty.
 6. **Using a `vector` with `erase(begin())` as a queue.** Each erase is O(n), so the whole thing becomes O(n^2). Use `queue` or `deque`.
 7. **Trying to loop over a `std::queue`.** It has no iterators. Pop from a copy, or use a `deque`.
@@ -1156,7 +1359,7 @@ I push new items to an `in` stack, and pop from an `out` stack. When `out` is em
 <details>
 <summary><strong>Q2. Why does BFS use a queue?</strong></summary>
 
-BFS must visit all the nodes at distance d before any node at distance d + 1. A queue gives this order, because the new neighbours join behind everything already waiting. With a stack, the newest node would go next, which gives depth-first order instead.
+BFS must visit all the nodes at distance d before any node at distance d + 1. A queue gives this order, because the new neighbours join behind everything already waiting. With a stack, the newest node would go next, so the search would run deep along one path first.
 
 </details>
 
@@ -1170,7 +1373,7 @@ BFS must visit all the nodes at distance d before any node at distance d + 1. A 
 <details>
 <summary><strong>Q4. What is the difference between a queue, a deque and a priority queue?</strong></summary>
 
-A queue adds at one end and removes at the other, so items leave in arrival order. A deque adds and removes at both ends. A priority queue ignores arrival order and removes the best item, which it usually finds with a heap, so its operations are O(log n) instead of O(1).
+A queue adds at one end and removes at the other, so items leave in arrival order. A deque adds and removes at both ends. A priority queue removes the best item first, whatever the arrival order. It is usually built on a binary heap, so reading the best item is O(1), but adding and removing cost O(log n).
 
 </details>
 
@@ -1178,5 +1381,12 @@ A queue adds at one end and removes at the other, so items leave in arrival orde
 <summary><strong>Q5. What is lazy removal, and when is it safe?</strong></summary>
 
 I leave a stale item in the structure, and throw it away only when it reaches the front. It is safe when an item that went stale can never become valid again, as in First Unique Number, where a repeated number stays repeated. It keeps the operations cheap, because each item is removed at most once.
+
+</details>
+
+<details>
+<summary><strong>Q6. A queue from two lists is O(1) amortized. How can every operation be O(1) in the worst case?</strong></summary>
+
+I do not wait until the front list is empty. When the rear list becomes longer than the front list, I start building the new front list, and I do a fixed number of one-item steps of that work in every push and pop. Meanwhile pops use the old front list, new items go into a fresh rear list, and the new list is ready before the old one runs out. This is called a real-time queue, and the price is more complex code.
 
 </details>
