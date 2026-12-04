@@ -20,6 +20,7 @@ This chapter has one short card for each pattern in this guide. A card tells you
 - **Choices that overlap, best or count:** dynamic programming (cards [65](#65-1d-dp) to [76](#76-dp-optimization)). A local choice that you can prove safe: greedy ([card 42](#42-greedy)).
 - **Words share prefixes:** trie ([card 49](#49-trie)). Find a pattern inside text: KMP ([card 77](#77-kmp-and-z-algorithm)).
 - **n up to about 20:** bitmask ([card 73](#73-bitmask-dp)) or backtracking. **n up to about 40:** meet in the middle ([card 43](#43-meet-in-the-middle)).
+- **Small techniques:** circle: walk 2n steps ([card 98](#98-circular-array-by-doubling)). Most intervals with no overlap: sort by end ([card 99](#99-interval-scheduling)). More items than boxes: something repeats ([card 104](#104-pigeonhole-principle)).
 
 ## How to use the cards
 
@@ -90,6 +91,13 @@ If no clue fits, go to [When You Do Not Recognize the Problem](12-when-you-do-no
 | "with cooldown", "at most k transactions" | [card 71](#71-state-machine-dp) |
 | Words share prefixes, "starts with" | [card 49](#49-trie) |
 | "get in O(1)", "design a cache" | [card 95](#95-design-hash-map-plus-linked-list) |
+| "circular array", the end joins the start | [card 98](#98-circular-array-by-doubling) |
+| "most meetings in one room", "arrows to burst" | [card 99](#99-interval-scheduling) |
+| Sorted input, "for each item, how many are within distance d" | [card 100](#100-monotonic-pointers) |
+| Special code needed for the first or last item | [card 101](#101-sentinel-value) |
+| "maximum binary tree", split at the smallest or largest item | [card 102](#102-cartesian-tree) |
+| "fewest operations to turn one number or code into another", rules instead of an edge list | [card 103](#103-implicit-graph) |
+| "n + 1 numbers from 1 to n", "show that a repeat exists" | [card 104](#104-pigeonhole-principle) |
 
 ## Arrays, strings and hashing
 
@@ -503,10 +511,10 @@ long long maxSubarraySum(const vector<int>& nums) {
 
 - **Covers:** Merge intervals
 - **When:** The input is a list of `[start, end]` pairs that may overlap.
-- **Giveaway:** "overlapping intervals", "insert interval", "remove the fewest so that none overlap".
-- **Not if:** You need the number of overlaps at each moment: use [card 14](#14-difference-array-and-sweep-line). Intervals arrive one by one, with a question after each: use [card 33](#33-ordered-set).
+- **Giveaway:** "overlapping intervals", "insert interval", "the parts that two interval lists share".
+- **Not if:** You need the number of overlaps at each moment: use [card 14](#14-difference-array-and-sweep-line). Intervals arrive one by one, with a question after each: use [card 33](#33-ordered-set). You must keep the most intervals with no overlap, or remove the fewest: merging does not choose, so use [card 99](#99-interval-scheduling).
 - **Cost:** O(n log n) time for the sort. O(n) space for the output.
-- **Classics:** [Merge Intervals](https://leetcode.com/problems/merge-intervals/) (LeetCode 56, Medium); [Insert Interval](https://leetcode.com/problems/insert-interval/) (LeetCode 57, Medium); [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) (LeetCode 435, Medium)
+- **Classics:** [Merge Intervals](https://leetcode.com/problems/merge-intervals/) (LeetCode 56, Medium); [Insert Interval](https://leetcode.com/problems/insert-interval/) (LeetCode 57, Medium); [Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/) (LeetCode 986, Medium)
 - **Mistake:** Writing `merged.back()[1] = interval[1]`. The new interval may sit inside the old one, so take the `max`.
 - **Chapter:** [Merge Intervals](../05-core-patterns/09-merge-intervals.md)
 
@@ -1775,7 +1783,7 @@ long long cheapestWithinEdges(int n, const vector<array<int, 3>>& edges, int sou
 - **Giveaway:** "connect all cities", "minimum cost to connect", "cheapest network".
 - **Not if:** You want the shortest route between two nodes: a spanning tree does not give that, so use [card 58](#58-dijkstra).
 - **Cost:** O(E log E) time, O(V + E) space.
-- **Classics:** [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) (LeetCode 1584, Medium); [Connecting Cities With Minimum Cost](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) (LeetCode 1135, Medium); [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) (LeetCode 1489, Hard)
+- **Classics:** [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) (LeetCode 1584, Medium); [Connecting Cities With Minimum Cost](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) (LeetCode 1135, Medium, Premium); [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) (LeetCode 1489, Hard)
 - **Mistake:** Forgetting to check that the graph is connected. Count the edges taken: you need `n - 1`.
 - **Chapter:** [Minimum Spanning Trees](../08-graphs/11-minimum-spanning-tree.md)
 
@@ -1889,7 +1897,7 @@ void useAllEdges(vector<vector<int>>& graph, int node, vector<int>& path) {
 - **Giveaway:** "assign workers to jobs", "maximum pairs", "each can take at most", "minimum edges to cut".
 - **Not if:** The input is small enough for a mask: [card 73](#73-bitmask-dp) is simpler to write.
 - **Cost:** Kuhn's matching: O(V * E) time, O(V) space.
-- **Classics:** [Maximum Students Taking Exam](https://leetcode.com/problems/maximum-students-taking-exam/) (LeetCode 1349, Hard); [Maximum Number of Accepted Invitations](https://leetcode.com/problems/maximum-number-of-accepted-invitations/) (LeetCode 1820, Medium, Premium); [Campus Bikes II](https://leetcode.com/problems/campus-bikes-ii/) (LeetCode 1066, Medium)
+- **Classics:** [Maximum Students Taking Exam](https://leetcode.com/problems/maximum-students-taking-exam/) (LeetCode 1349, Hard); [Maximum Number of Accepted Invitations](https://leetcode.com/problems/maximum-number-of-accepted-invitations/) (LeetCode 1820, Medium, Premium); [Campus Bikes II](https://leetcode.com/problems/campus-bikes-ii/) (LeetCode 1066, Medium, Premium)
 - **Mistake:** Clearing `seen` too rarely. It must be fresh for each left node.
 - **Chapter:** [Network Flow](../08-graphs/15-network-flow.md), [Bipartite Matching](../08-graphs/16-bipartite-matching.md), [Cuts, General Matching and Graph Theory](../08-graphs/19-cuts-and-general-matching.md)
 
@@ -2320,7 +2328,7 @@ vector<unsigned long long> windowHashes(const string& s, int len) {
 
 ### 79. Manacher
 
-- **Covers:** Manacher
+- **Covers:** Manacher, Expand around center
 - **When:** You need all palindromes around every center in O(n).
 - **Giveaway:** "longest palindromic substring" with n too large for O(n^2), "count palindromic substrings".
 - **Not if:** n is about 1000: expanding from each center is simpler and fast enough.
@@ -2905,6 +2913,219 @@ struct StepGate {
         changed.notify_all();
     }
 };
+```
+
+## Small techniques inside bigger patterns
+
+### 98. Circular Array by Doubling
+
+- **Covers:** Circular array by doubling
+- **When:** The array is a circle: after the last item comes the first. You want to reuse the method for a straight array.
+- **Giveaway:** "circular array", "arranged in a circle", "the next element may wrap around".
+- **Not if:** The doubled array would let one answer use an item twice. For the best subarray sum on a circle, do not run [card 15](#15-kadanes-algorithm) on the doubled array. Take the larger of two values: the normal best subarray, and the total minus the minimum subarray. If all values are negative, use only the first one. Also, if you pick separate items and the first and last count as neighbours ([House Robber II](https://leetcode.com/problems/house-robber-ii/), LeetCode 213, Medium), do not double. Solve two straight arrays: one without the first item, one without the last. A single item is its own answer.
+- **Cost:** The template takes O(n) time, because it walks 2n steps and each index enters and leaves the stack at most once. It uses O(n) space for the stack and the answer. Reading index `i % n` avoids a second copy of the array.
+- **Classics:** [Defuse the Bomb](https://leetcode.com/problems/defuse-the-bomb/) (LeetCode 1652, Easy); [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) (LeetCode 503, Medium); [Minimum Swaps to Group All 1's Together II](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/) (LeetCode 2134, Medium)
+- **Mistake:** Looping only n times, so that items near the end never see the items at the start.
+- **Chapter:** [Circular Queue and Ring Buffer](../03-linked-lists-stacks-queues/08-circular-queue.md), [Monotonic Stack](../05-core-patterns/12-monotonic-stack.md)
+
+```cpp compile
+// Next strictly greater value, going right and wrapping around. -1 if there is none.
+vector<int> nextGreaterCircular(const vector<int>& nums) {
+    int n = (int)nums.size();
+    vector<int> answer(n, -1), waiting;  // waiting: indexes with no answer yet
+    for (int step = 0; step < 2 * n; step++) {
+        int i = step % n;  // walks the array twice without copying it
+        while (!waiting.empty() && nums[waiting.back()] < nums[i]) {
+            answer[waiting.back()] = nums[i];
+            waiting.pop_back();
+        }
+        if (step < n) waiting.push_back(i);  // the second round only gives answers
+    }
+    return answer;
+}
+```
+
+### 99. Interval Scheduling
+
+- **Covers:** Interval scheduling
+- **When:** You choose the most intervals that do not overlap. Each interval counts the same.
+- **Giveaway:** "maximum number of meetings in one room", "remove the fewest so that none overlap", "minimum number of arrows".
+- **Not if:** Each interval has its own profit and you want the largest total. The one that ends first may be worth very little, so use DP with binary search, as in [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/) (LeetCode 1235, Hard). Or you must hold all the meetings and the question is how many rooms you need: use [card 14](#14-difference-array-and-sweep-line).
+- **Cost:** O(n log n) time for the sort. O(n) space for the copy that the template sorts.
+- **Classics:** [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) (LeetCode 435, Medium); [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) (LeetCode 452, Medium); [Maximum Length of Pair Chain](https://leetcode.com/problems/maximum-length-of-pair-chain/) (LeetCode 646, Medium)
+- **Mistake:** Sorting by start or by length. Sort by end. Then check whether touching ends count as overlap: this changes `>=` to `>`.
+- **Chapter:** [Merge Intervals](../05-core-patterns/09-merge-intervals.md), [Classic Greedy Algorithms](../06-recursion-backtracking-greedy/07-greedy-classics.md)
+
+Why the earliest end is safe: take any best answer. Replace its first interval with the one that ends first of all. The new one ends no later, so nothing starts to overlap. Then repeat the argument on the intervals that are still allowed.
+
+For the arrows problem, balloons that touch can share one arrow, so change `>=` to `>`. The count is then the number of arrows. No two taken balloons touch, so each needs its own arrow. And one arrow at the end of each taken balloon also hits every skipped balloon.
+
+```cpp compile
+// Most intervals with no overlap. Here [1, 2] and [2, 3] only touch, so you may take both.
+// Needs: start < end in every {start, end} pair.
+int maxNonOverlapping(vector<pair<int, int>> intervals) {
+    sort(intervals.begin(), intervals.end(), [](const pair<int, int>& a, const pair<int, int>& b) {
+        return a.second < b.second;  // the one that ends first leaves the most room
+    });
+    int taken = 0;
+    long long lastEnd = LLONG_MIN;
+    for (const auto& interval : intervals) {
+        if (interval.first >= lastEnd) { taken++; lastEnd = interval.second; }
+    }
+    return taken;
+}
+```
+
+### 100. Monotonic Pointers
+
+- **Covers:** Monotonic pointers
+- **When:** For each `i` you need a boundary `j`, and as `i` grows, `j` never moves back. So you continue from the old `j`.
+- **Giveaway:** Sorted input, or two sorted lists. "For each item, how many are within distance d", "the nearest heater for each house".
+- **Not if:** The boundary can move back when `i` grows, for example on unsorted values. A forward pointer then misses answers. Sort first if the order does not matter, or use [card 33](#33-ordered-set).
+- **Cost:** O(n) time, because each pointer moves at most n steps in total. O(1) space. Add the cost of the sort if you need one.
+- **Classics:** [Heaters](https://leetcode.com/problems/heaters/) (LeetCode 475, Medium); [Maximum Distance Between a Pair of Values](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/) (LeetCode 1855, Medium); [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) (LeetCode 719, Hard)
+- **Mistake:** Resetting `j` inside the outer loop. That brings back O(n^2) time.
+- **Chapter:** [Two Pointers: Same Direction](../05-core-patterns/02-two-pointers-same-direction.md), [Sliding Window: Variable Size](../05-core-patterns/05-sliding-window-variable.md)
+
+```cpp compile
+// Count pairs i < j with nums[j] - nums[i] <= limit. Needs: nums is sorted ascending, limit >= 0.
+long long countClosePairs(const vector<int>& nums, int limit) {
+    long long pairs = 0;
+    int n = (int)nums.size();
+    for (int i = 0, end = 0; i < n; i++) {
+        // end never moves back: a larger nums[i] still accepts every later item accepted before.
+        while (end < n && (long long)nums[end] - nums[i] <= limit) end++;
+        pairs += end - i - 1;  // the partners of i are i + 1 .. end - 1
+    }
+    return pairs;
+}
+```
+
+### 101. Sentinel Value
+
+- **Covers:** Sentinel value
+- **When:** The first item, the last item or an empty structure needs special code. A sentinel is a fake item that you add, so that the border acts like the middle.
+- **Giveaway:** "the head may be removed", leftover work after the loop that repeats the loop body, many "is it empty" or "is it outside the grid" checks.
+- **Not if:** Real data can equal the fake value, and the code cannot tell them apart. Then check the index, or keep a separate flag.
+- **Cost:** A sentinel does not change the big-O time. The template takes O(a + b) time for lists of a and b nodes, and O(1) extra space for the dummy node. A padded copy of an array or grid takes space equal to its size.
+- **Classics:** [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) (LeetCode 21, Easy); [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/) (LeetCode 203, Easy); [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) (LeetCode 19, Medium)
+- **Mistake:** Returning the dummy node instead of `dummy.next`. Also adding to `INT_MAX` when it stands for "infinity", which overflows.
+- **Chapter:** [Singly Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md), [Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md)
+
+[Card 21](#21-contribution-technique) also uses a sentinel: one extra small value at the end empties its stack.
+
+```cpp compile
+struct ListNode { int val; ListNode* next; };
+
+// Merges two lists sorted ascending. With a dummy node, the first item needs no special case.
+ListNode* mergeSorted(ListNode* a, ListNode* b) {
+    ListNode dummy{0, nullptr};  // its value is never read
+    ListNode* tail = &dummy;
+    while (a != nullptr && b != nullptr) {
+        ListNode*& smaller = (b->val < a->val) ? b : a;  // a reference, so that this list can advance
+        tail->next = smaller;
+        tail = smaller;
+        smaller = smaller->next;
+    }
+    tail->next = (a != nullptr) ? a : b;  // attach what is left
+    return dummy.next;
+}
+```
+
+### 102. Cartesian Tree
+
+- **Covers:** Cartesian tree
+- **When:** An array splits at its smallest item, and each side splits again in the same way. The tree of these splits is the Cartesian tree. (For the largest item, you get the max version.)
+- **Giveaway:** "build a tree with the maximum as the root", "split at the minimum and recurse", "the best value of min times length".
+- **Not if:** You only need the nearest smaller item on each side: [card 20](#20-monotonic-stack) gives it with no tree. You must search by value: that is [card 48](#48-bst-property).
+- **Cost:** O(n) time, because each index is pushed once and popped at most once. O(n) space.
+- **Classics:** [Maximum Binary Tree](https://leetcode.com/problems/maximum-binary-tree/) (LeetCode 654, Medium); [Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/) (LeetCode 1856, Medium); [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) (LeetCode 84, Hard)
+- **Mistake:** Building it by scanning each range for its minimum. On a sorted array that is O(n^2), and the recursion goes n deep.
+- **Chapter:** [Monotonic Stack](../05-core-patterns/12-monotonic-stack.md), [Tree Construction and Serialization](../07-trees/05-tree-construction-and-serialization.md), [Splay Trees and Treaps](../07-trees/09-splay-tree-and-treap.md)
+
+In `[3, 1, 4, 2]` the root is 1. Its children are 3 and 2, and 4 is the left child of 2. Reading left child, node, right child gives the array back. The minimum of a range is the value at the lowest common ancestor of its two end items.
+
+```cpp compile
+// Parent index of each item in the min Cartesian tree. The root gets -1.
+// Among equal values, the leftmost one is higher in the tree.
+// A child with a smaller index than its parent is a left child. Otherwise it is a right child.
+vector<int> cartesianParents(const vector<int>& nums) {
+    vector<int> parent(nums.size(), -1);
+    vector<int> path;  // the rightmost path of the tree, root at the bottom
+    for (int i = 0; i < (int)nums.size(); i++) {
+        int last = -1;
+        while (!path.empty() && nums[path.back()] > nums[i]) { last = path.back(); path.pop_back(); }
+        if (last != -1) parent[last] = i;            // the popped part becomes the left side of i
+        if (!path.empty()) parent[i] = path.back();  // i hangs on the right of the item below
+        path.push_back(i);
+    }
+    return parent;
+}
+```
+
+### 103. Implicit Graph
+
+- **Covers:** Implicit graph
+- **When:** No list of nodes and edges is given. A rule gives the neighbours of a state, and you build them only when you reach it. When every move costs the same, this is the state-space BFS of [card 53](#53-bfs-shortest-path).
+- **Giveaway:** "change X into Y in the fewest operations", "each move changes one letter or digit", a sliding puzzle.
+- **Not if:** There are far too many reachable states to store. Look for a formula or a greedy rule, or search from both ends ([card 53](#53-bfs-shortest-path)). If moves have different costs, use [card 58](#58-dijkstra). If you insert, delete and replace letters to turn one long string into another, do not search over strings: use [card 69](#69-lcs-dp).
+- **Cost:** For S reachable states, m moves per state and states of length L: O(S * m * L) time on average and O((S + m) * L) space, if each neighbour is built in O(L) time.
+- **Classics:** [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) (LeetCode 433, Medium); [Minimum Operations to Convert Number](https://leetcode.com/problems/minimum-operations-to-convert-number/) (LeetCode 2059, Medium); [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/) (LeetCode 773, Hard)
+- **Mistake:** Building the whole graph first, or allowing states with no bound, so that the search may never end. Set the limits of a state before you code.
+- **Chapter:** [Graph Modeling Tricks](../08-graphs/18-graph-modeling-tricks.md), [BFS Shortest Path Patterns](../08-graphs/04-bfs-shortest-path-patterns.md)
+
+```cpp compile
+// Fewest moves from start to goal, or -1. movesFrom(state) builds the neighbours on demand.
+// Needs: only finitely many states can be reached.
+int fewestMoves(const string& start, const string& goal,
+                const function<vector<string>(const string&)>& movesFrom) {
+    unordered_map<string, int> dist{{start, 0}};
+    queue<string> pending;
+    pending.push(start);
+    while (!pending.empty()) {
+        string state = pending.front();
+        pending.pop();
+        if (state == goal) return dist[state];
+        for (const string& next : movesFrom(state)) {
+            if (dist.count(next)) continue;  // seen before
+            dist[next] = dist[state] + 1;
+            pending.push(next);
+        }
+    }
+    return -1;
+}
+```
+
+### 104. Pigeonhole Principle
+
+- **Covers:** Pigeonhole principle
+- **When:** You must show that a repeat exists. If n items go into k boxes and n > k, some box gets at least two items.
+- **Giveaway:** "n + 1 numbers in the range 1 to n", "at least one value repeats", "a subarray with a sum divisible by k" (there are only k remainders).
+- **Not if:** There are no more items than boxes: then a repeat is not promised. The principle also does not say where the repeat is. You still need a way to find it, such as a hash set, or [card 8](#8-fast-and-slow-pointers) for Find the Duplicate Number. To count all subarrays with a sum divisible by k, use [card 12](#12-prefix-sum-with-a-hash-map).
+- **Cost:** The template is O(min(n, k)) time on average and O(min(n, k)) space, because among k + 1 prefixes two remainders must match.
+- **Classics:** [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) (LeetCode 287, Medium); [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) (LeetCode 523, Medium); [Maximum Gap](https://leetcode.com/problems/maximum-gap/) (LeetCode 164, Medium)
+- **Mistake:** Forgetting the empty prefix with remainder 0, or keeping a negative remainder: in C++, `-1 % 5` is `-1`.
+- **Chapter:** [Combinatorics](../11-math-geometry-games/04-combinatorics.md), [Fast and Slow Pointers](../05-core-patterns/03-fast-and-slow-pointers.md), [Counting, Radix and Bucket Sort](../04-sorting-searching/04-non-comparison-sorts.md)
+
+Two prefix sums have the same remainder exactly when the items between them add up to a multiple of k. With n >= k there are at least k + 1 prefixes, so such a subarray always exists.
+
+Maximum Gap uses a related counting fact. After sorting, n >= 2 numbers have n - 1 gaps that add up to max - min. So the largest gap is at least the average gap. Make the buckets so narrow that two values in one bucket differ by less than that average. Then you only compare values in different buckets.
+
+```cpp compile
+// Returns {first, last} of a non-empty subarray with a sum divisible by k, or {} if there is none.
+// Needs: k >= 1. If nums.size() >= k, there is always one.
+vector<int> divisibleSubarray(const vector<int>& nums, int k) {
+    unordered_map<int, int> lengthAt{{0, 0}};  // remainder -> length of the prefix that gave it
+    long long sum = 0;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        sum += nums[i];
+        int rest = (int)((sum % k + k) % k);  // % can give a negative result in C++
+        auto found = lengthAt.find(rest);
+        if (found != lengthAt.end()) return {found->second, i};
+        lengthAt[rest] = i + 1;
+    }
+    return {};
+}
 ```
 
 ## Where to go next

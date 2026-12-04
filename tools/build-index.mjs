@@ -96,10 +96,13 @@ function buildNumberIndex(problems) {
 }
 
 function buildReadme(parts, stats) {
+  let text = fs.readFileSync(README, 'utf8');
+  // Boxes the reader has ticked stay ticked when the checklist is written again.
+  const ticked = new Set([...text.matchAll(/^- \[[xX]\] \[[^\]]*\]\(([^)]+)\)/gm)].map((m) => m[1]));
   const checklist = parts.map((part) => {
     const items = part.chapters.map((c) => {
       const count = c.problems.length ? ` · ${c.problems.length} problems` : '';
-      return c.written ? `- [ ] [${c.title}](${c.path}) \`${c.tier}\`${count}` : `- [ ] ${c.title} \`${c.tier}\` (not written yet)`;
+      return c.written ? `- [${ticked.has(c.path) ? 'x' : ' '}] [${c.title}](${c.path}) \`${c.tier}\`${count}` : `- [ ] ${c.title} \`${c.tier}\` (not written yet)`;
     });
     return `### ${part.title}\n\n${part.summary}\n\n${items.join('\n')}`;
   }).join('\n\n');
@@ -110,7 +113,6 @@ function buildReadme(parts, stats) {
     return text.replace(pattern, () => section(name, content));
   };
   const summary = `**${stats.chapters} chapters · ${stats.problems} solved problems (${stats.leetcode} from LeetCode, ${stats.classic} classics) · ${stats.programs} tested C++ programs**`;
-  let text = fs.readFileSync(README, 'utf8');
   text = replaceSection(text, 'stats', summary);
   text = replaceSection(text, 'index', checklist);
   fs.writeFileSync(README, text);

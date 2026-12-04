@@ -610,7 +610,7 @@ flowchart TD
 | Sort by one axis | [Sorting With a Custom Order](../04-sorting-searching/05-custom-sorting.md) | [Widest Vertical Area Between Two Points Containing No Points](https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/) | The y values play no part here. Sort by x, and take the largest gap. |
 | Direct formula | [Computational Geometry](../11-math-geometry-games/07-computational-geometry.md) | [Minimum Time Visiting All Points](https://leetcode.com/problems/minimum-time-visiting-all-points/) | A diagonal step changes x and y together, so one leg takes as many steps as the larger of the x gap and the y gap. It looks like BFS, but no search is needed. |
 
-**Trap:** avoid `double` where you can. To compare distances, compare `1LL * x * x + 1LL * y * y`, with no square root. The `1LL` stops `int` overflow. To store a slope, keep `dy / g` and `dx / g` with `g = gcd(dx, dy)`, and fix the sign. Two slopes that are equal as fractions may differ slightly as `double`.
+**Trap:** avoid `double` where you can. To compare distances, compare `1LL * x * x + 1LL * y * y`, with no square root. The `1LL` stops `int` overflow. To store a slope, keep `dy / g` and `dx / g` with `g = gcd(dx, dy)`, and fix the sign. With large coordinates, two different slopes can round to the same `double`, for example 999999999 / 999999998 and 1000000000 / 999999999.
 
 ## 18. A tree given as edges
 

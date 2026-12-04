@@ -119,7 +119,7 @@ function lintFile(rel, text, lines, blocks, problemsByNumber, problemsBySlug, pl
 
   lines.forEach((line, index) => {
     const n = index + 1;
-    if (/[—–]/.test(line)) add(n, 'em or en dash: use a comma, colon, parentheses, period or plain hyphen');
+    if (/[\u2014\u2013]/.test(line)) add(n, 'em or en dash: use a comma, colon, parentheses, period or plain hyphen');
     if (BANNED_WORDS.test(line)) add(n, `banned word: ${line.match(BANNED_WORDS)[0]}`);
     if (LEFTOVER_MARKERS.test(line)) add(n, `leftover marker: ${line.match(LEFTOVER_MARKERS)[0]}`);
   });
@@ -194,8 +194,9 @@ function lintFile(rel, text, lines, blocks, problemsByNumber, problemsBySlug, pl
 
   const chapter = curriculum.byPath.get(rel);
   const budget = chapter && sizeBudgetKB(chapter);
-  if (budget && text.length / 1024 > budget && !text.includes('<!-- lint: no-size-limit -->')) {
-    add(1, `chapter is ${Math.round(text.length / 1024)} KB, its budget is ${budget} KB: shorten it`);
+  const size = text.replaceAll(String.fromCharCode(13), String()).length;
+  if (budget && size / 1024 > budget && !text.includes('<!-- lint: no-size-limit -->')) {
+    add(1, `chapter is ${Math.round(size / 1024)} KB, its budget is ${budget} KB: shorten it`);
   }
 
   const folder = rel.split(/[\\/]/)[0];
@@ -236,6 +237,9 @@ function shortError(message, maxLines = 14) {
   return (important.length ? important : lines).slice(0, maxLines).join('\n    ');
 }
 
+// Numbers the temporary folders, so that two equal blocks built at the same time stay apart.
+let builds = 0;
+
 async function checkBlock(block, rel, compiler) {
   const compileOnly = block.tag === 'compile';
   const needsPrelude = compileOnly && !block.code.includes('#include');
@@ -245,7 +249,7 @@ async function checkBlock(block, rel, compiler) {
   const marker = path.join(PASSED, key);
   if (fs.existsSync(marker)) return { cached: true };
 
-  const dir = path.join(TMP, `${key}-${process.pid}`);
+  const dir = path.join(TMP, `${key}-${process.pid}-${builds++}`);
   fs.mkdirSync(dir, { recursive: true });
   try {
     fs.writeFileSync(path.join(dir, 'main.cpp'), source);

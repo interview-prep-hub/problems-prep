@@ -684,7 +684,7 @@ Each drill is a problem you may not have met. Some hide the real question in a s
 <details>
 <summary>Answer to D13</summary>
 
-**Move 20: what never changes.** The total of fuel minus cost does not depend on the start. If it is negative, no start works. If it is zero or more, a start exists, and one scan finds it. If the tank falls below zero on the way from stop s to stop i, no stop from s to i can be the start, so try i + 1 next. The lookalike is trying each start, which is O(n^2). See [Classic Greedy Algorithms](../06-recursion-backtracking-greedy/07-greedy-classics.md). This is [Gas Station](https://leetcode.com/problems/gas-station/).
+**Move 20: what never changes.** The total of fuel minus cost does not depend on the start. If it is negative, no start works. If it is zero or more, a start exists, and one scan finds it. If the tank falls below zero on the way from stop s to stop i, no stop from s to i can be the start, so try i + 1 next. The lookalike is trying each start, which is O(n^2). See [Greedy Foundations](../06-recursion-backtracking-greedy/06-greedy-foundations.md). This is [Gas Station](https://leetcode.com/problems/gas-station/).
 
 </details>
 

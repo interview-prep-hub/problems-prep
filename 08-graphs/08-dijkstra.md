@@ -20,6 +20,7 @@ Dijkstra's algorithm finds the cheapest path from one start node to every other 
 - **Other costs:** minimax (make the largest edge small) uses `max(d, w)`. Maximin (make the smallest edge large) uses `min(d, w)` with a max-heap. Probability uses `d * p` with a max-heap.
 - **Extra state:** when two arrivals at a node have different futures, use `dist[node][state]`.
 - **A\*:** order the heap by `g + h`, where `g` is the cost so far and `h` is an estimate of the cost left. If `h` never overestimates, the answer is still the cheapest. With `h = 0`, A* is Dijkstra.
+- **Three extras:** bidirectional Dijkstra searches from both ends. It stops when the two heap tops add up to at least the best path seen. **Yen** finds the k cheapest simple paths by banning parts of the graph and running Dijkstra again. **IDA\*** repeats a DFS with a growing limit on `g + h`, to save memory.
 
 ## How to recognize it
 
@@ -44,10 +45,13 @@ Ask these four questions. If all four answers are yes, use Dijkstra.
 | A grid with different costs and moves in four directions | Dijkstra on a grid, with each cell as a node |
 | "the ball rolls until it hits a wall" | Edges are whole rolls with different lengths |
 | "cannot enter before time t", "wait until it opens" | The cost depends on the arrival time. Dijkstra still works if arriving earlier never hurts |
-| "second minimum", "k-th shortest" | Keep more than one value for each node |
+| "second minimum", "k-th shortest", where a route may repeat nodes | Keep more than one value for each node |
 | "reach one destination from two sources" | Several runs, some on the reversed graph |
 | "the nearest hospital", "distance to the closest of several sources" | Push every source at distance 0 |
 | "straight-line distance", "game map", "reach the goal faster" | A*, if you can estimate the remaining cost |
+| one start and one target in a very large graph, with no good estimate | [Bidirectional Dijkstra](#bidirectional-dijkstra) |
+| "the k best routes", where no route may visit a node twice | [Yen's algorithm](#the-k-shortest-simple-paths-yens-algorithm) |
+| "fewest moves" in a huge puzzle, with too little memory to store the states | [IDA*](#iterative-deepening-and-ida), if you have a good estimate |
 
 **Not this pattern if:**
 
@@ -736,6 +740,137 @@ if (candidate < dist[v]) {          // strictly better: all the old ways are use
 
 This is correct when every weight is positive. Then every way to `u` comes through nodes with a smaller distance. Those nodes have already been popped. So `ways[u]` is final when `u` is popped. [P7](#p7-number-of-ways-to-arrive-at-destination-leetcode-1976-medium) does this in full.
 
+### The k shortest simple paths: Yen's algorithm
+
+A **simple path** never visits a node twice. Sometimes you need the 2nd or 3rd cheapest simple path, for example as a backup route. **Yen's algorithm** finds the k cheapest simple paths from a start to a target, when no weight is negative. (If a path may repeat nodes, it is called a walk, and [P14](#p14-second-minimum-time-to-reach-destination-leetcode-2045-hard) shows an easier method for walks.)
+
+The idea: the next path must split off from an accepted path somewhere. So you try the possible places.
+
+1. Find the cheapest path with Dijkstra and accept it.
+2. Take the last accepted path. Make each of its nodes, except the target, the **spur node** in turn: the place where a new path may split off. The part from the start to the spur node is the **root**, and it stays fixed.
+3. Look at all accepted paths with the same root. Ban the edge that each of them takes out of the spur node. Otherwise you would find an accepted path again.
+4. Ban the root nodes before the spur node. Otherwise the new path could visit a node twice.
+5. Run Dijkstra from the spur node to the target. The root plus this result is a **candidate**.
+6. Accept the cheapest waiting candidate. Repeat from step 2 until you have k paths, or no candidate waits.
+
+```mermaid
+graph LR
+    S -->|1| A
+    A -->|1| T
+    S -->|3| B
+    B -->|2| T
+    A -->|1| B
+```
+
+| Last accepted path | Spur node | Root | Banned | Candidate found |
+|---|---|---|---|---|
+| S A T (cost 2) | S | S | edge S->A | S B T, cost 5 |
+| S A T | A | S A | node S, edge A->T | S A B T, cost 4 |
+| S A B T (cost 4) | S | S | edge S->A | S B T, cost 5, already waiting |
+| S A B T | A | S A | node S, edges A->T and A->B | none |
+| S A B T | B | S A B | nodes S and A, edge B->T | none |
+
+After the first two rows, the candidates cost 5 and 4, so S A B T is accepted. After the other three rows only S B T waits, so it is the third path. The three costs are 2, 4 and 5.
+
+**Why nothing is missed.** Take any simple path that is not accepted yet. Find the accepted path that shares the longest beginning with it. That shared beginning is a root. At the node where the two split, your path uses an edge that is not banned. So the last search with this root could have returned your path. It left a candidate that is still waiting and costs no more than your path. This is true for every path that is not accepted. So the cheapest waiting candidate is always a correct next path.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+using Graph = vector<vector<pair<int, int>>>;  // graph[u] holds (neighbor, weight) pairs
+using Path = pair<long long, vector<int>>;     // (cost, nodes in order)
+
+// Cheapest path that avoids the banned nodes, and whose first step does not enter a node
+// marked in bannedNext. The cost is -1 if there is no such path.
+Path shortestAvoiding(const Graph& graph, int start, int target,
+                      const vector<bool>& bannedNode, const vector<bool>& bannedNext) {
+    vector<long long> dist(graph.size(), LLONG_MAX);
+    vector<int> parent(graph.size(), -1);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> heap;
+    dist[start] = 0;
+    heap.push({0, start});
+    while (!heap.empty()) {
+        auto [d, u] = heap.top();
+        heap.pop();
+        if (d > dist[u]) continue;
+        if (u == target) break;
+        for (auto [v, weight] : graph[u]) {
+            if (bannedNode[v] || (u == start && bannedNext[v])) continue;
+            if (d + weight < dist[v]) {
+                dist[v] = d + weight;
+                parent[v] = u;
+                heap.push({dist[v], v});
+            }
+        }
+    }
+    if (dist[target] == LLONG_MAX) return {-1, {}};
+    vector<int> nodes;
+    for (int v = target; v != -1; v = parent[v]) nodes.push_back(v);
+    reverse(nodes.begin(), nodes.end());
+    return {dist[target], nodes};
+}
+
+// Up to k simple paths, cheapest first. Weights must not be negative.
+vector<Path> kShortestPaths(const Graph& graph, int start, int target, int k) {
+    vector<bool> none(graph.size(), false);
+    vector<Path> accepted;
+    Path first = shortestAvoiding(graph, start, target, none, none);
+    if (k <= 0 || first.first < 0) return accepted;
+    accepted.push_back(first);
+    set<Path> candidates;  // sorted by cost, and it stores each path only once
+
+    while ((int)accepted.size() < k) {
+        vector<int> last = accepted.back().second;
+        vector<bool> bannedNode(graph.size(), false);  // the root nodes before the spur node
+        long long rootCost = 0;
+        for (int i = 0; i + 1 < (int)last.size(); i++) {
+            int spur = last[i];
+            vector<bool> bannedNext(graph.size(), false);
+            for (const auto& [cost, nodes] : accepted) {
+                if ((int)nodes.size() > i + 1 && equal(last.begin(), last.begin() + i + 1, nodes.begin())) {
+                    bannedNext[nodes[i + 1]] = true;  // same root, so this exit is already used
+                }
+            }
+            Path rest = shortestAvoiding(graph, spur, target, bannedNode, bannedNext);
+            if (rest.first >= 0) {
+                vector<int> nodes(last.begin(), last.begin() + i);
+                nodes.insert(nodes.end(), rest.second.begin(), rest.second.end());
+                candidates.insert({rootCost + rest.first, nodes});
+            }
+            bannedNode[spur] = true;
+            int step = INT_MAX;  // cheapest edge from the spur node to the next node of the path
+            for (auto [v, weight] : graph[spur]) {
+                if (v == last[i + 1]) step = min(step, weight);
+            }
+            rootCost += step;
+        }
+        if (candidates.empty()) break;  // there are no more simple paths
+        accepted.push_back(*candidates.begin());
+        candidates.erase(candidates.begin());
+    }
+    return accepted;
+}
+
+int main() {
+    // The graph above, with S = 0, A = 1, B = 2, T = 3.
+    Graph graph = {{{1, 1}, {2, 3}}, {{3, 1}, {2, 1}}, {{3, 2}}, {}};
+    vector<Path> expected = {{2, {0, 1, 3}}, {4, {0, 1, 2, 3}}, {5, {0, 2, 3}}};
+    assert(kShortestPaths(graph, 0, 3, 3) == expected);
+    assert(kShortestPaths(graph, 0, 3, 10) == expected);  // only 3 simple paths exist
+    assert(kShortestPaths(graph, 3, 0, 2).empty());       // the edges are one-way
+    assert(kShortestPaths(graph, 0, 0, 2) == vector<Path>({{0, {0}}}));
+
+    Graph line = {{{1, 1}}, {{0, 1}, {2, 1}}, {{1, 1}}};
+    assert(kShortestPaths(line, 0, 2, 2).size() == 1);  // 0 1 0 1 2 is a walk, not a simple path
+
+    cout << "All tests passed\n";
+}
+```
+
+**Complexity:** each accepted path starts at most V - 1 Dijkstra runs, so those take O(k V (V + E) log V) time. Comparing roots adds O(k^2 V^2), and keeping the candidates sorted adds O(k V^2 log(kV)). The waiting candidates take up to O(k V^2) space, next to O(V + E) for the graph.
+
 ## 10. Several starts, and distances to a target
 
 **Several starts.** Some problems have many starts, and ask for each node's distance to the nearest one. For example: which hospital is closest to each town? Push every start with distance 0, and change nothing else.
@@ -798,6 +933,106 @@ int main() {
 - An edge `u -> v` of weight `w` lies on a shortest path when `fromStart[u] + w + toTarget[v] == fromStart[target]`.
 
 [P10](#p10-minimum-weighted-subgraph-with-the-required-paths-leetcode-2203-hard) uses a reversed run.
+
+### Bidirectional Dijkstra
+
+You have one start, one target and a big graph. Run two searches: one from the start on the graph, and one from the target on the reversed graph. Each search then has to cover only a part of the distance.
+
+- Each side has its own `dist` array and heap. Each step pops from the side whose heap top is smaller.
+- `best` is the cheapest complete path seen so far. When a side follows an edge into a node `v` that the other side has reached, add the two distances of `v` and keep the smaller of this sum and `best`.
+- **The stopping rule:** stop when `topStart + topTarget >= best`. Here `topStart` and `topTarget` are the smallest values in the two heaps. Also stop when one heap is empty. That side has then popped every node it can reach, so `best` already holds the answer, if a path exists.
+
+**A tempting rule that is wrong:** "stop when one node has been popped by both sides, and return the total through that node".
+
+```mermaid
+graph LR
+    S ---|3| A
+    A ---|3| B
+    B ---|3| T
+    S ---|5| M
+    M ---|5| T
+```
+
+| Step | Popped | What happens | best | Heap tops: start side, target side |
+|---|---|---|---|---|
+| 1 | (0,S), start side | A gets 3, M gets 5 | inf | 3, 0 |
+| 2 | (0,T), target side | B gets 3, M gets 5. Both sides reached M: 5 + 5 | 10 | 3, 3 |
+| 3 | (3,A), start side | B gets 6. Both sides reached B: 6 + 3 | 9 | 5, 3 |
+| 4 | (3,B), target side | A gets 6. Both sides reached A: 3 + 6 | 9 | 5, 5 |
+| stop | | 5 + 5 >= 9, the answer is 9 | 9 | |
+
+With the wrong rule you go on, and both sides pop M next. M is the first node popped by both, and its total is 10. The cheapest path S, A, B, T costs 9.
+
+**Why the right rule works.** Say the loop stops, but some path costs C, with C below `best`. Then C is also below `topStart + topTarget`. So for each node on that path, its part from the start is shorter than `topStart`, or its part to the target is shorter than `topTarget`. This means that at least one side has already popped it. The very first pop was the start, on the start side. If the start side popped the whole path, it followed an edge into the target, where the distance of the other side is 0. If not, take the first node on the path that the start side did not pop. The target side popped it, and the start side popped the node before it. The later of these two pops followed the edge between them. In both cases `best` became C or less, which is a contradiction.
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+using Graph = vector<vector<pair<int, int>>>;  // graph[u] holds (neighbor, weight) pairs
+
+// Cheapest cost from start to target, or -1 if there is no path.
+long long bidirectionalDijkstra(const Graph& graph, int start, int target) {
+    if (start == target) return 0;
+    int n = graph.size();
+    Graph reversed(n);  // with many queries, build this only once
+    for (int u = 0; u < n; u++) {
+        for (auto [v, weight] : graph[u]) reversed[v].push_back({u, weight});
+    }
+    const Graph* edges[2] = {&graph, &reversed};  // side 0 starts at start, side 1 at target
+    vector<long long> dist[2] = {vector<long long>(n, LLONG_MAX), vector<long long>(n, LLONG_MAX)};
+    using Entry = pair<long long, int>;
+    priority_queue<Entry, vector<Entry>, greater<>> heap[2];
+    dist[0][start] = 0;
+    dist[1][target] = 0;
+    heap[0].push({0, start});
+    heap[1].push({0, target});
+    long long best = LLONG_MAX;
+
+    while (!heap[0].empty() && !heap[1].empty()) {
+        if (heap[0].top().first + heap[1].top().first >= best) break;  // nothing cheaper is left
+        int side = heap[0].top().first <= heap[1].top().first ? 0 : 1;
+        auto [d, u] = heap[side].top();
+        heap[side].pop();
+        if (d > dist[side][u]) continue;
+        for (auto [v, weight] : (*edges[side])[u]) {
+            if (d + weight < dist[side][v]) {
+                dist[side][v] = d + weight;
+                heap[side].push({dist[side][v], v});
+            }
+            if (dist[1 - side][v] != LLONG_MAX) {  // both sides have reached v
+                best = min(best, dist[side][v] + dist[1 - side][v]);
+            }
+        }
+    }
+    return best == LLONG_MAX ? -1 : best;
+}
+
+int main() {
+    // The graph above, with S = 0, A = 1, B = 2, T = 3, M = 4.
+    Graph graph(5);
+    auto addRoad = [&](int a, int b, int weight) {
+        graph[a].push_back({b, weight});
+        graph[b].push_back({a, weight});
+    };
+    addRoad(0, 1, 3);
+    addRoad(1, 2, 3);
+    addRoad(2, 3, 3);
+    addRoad(0, 4, 5);
+    addRoad(4, 3, 5);
+    assert(bidirectionalDijkstra(graph, 0, 3) == 9);  // not 10, the path through M
+    assert(bidirectionalDijkstra(graph, 2, 2) == 0);  // start equals target
+
+    Graph oneWay = {{{1, 5}}, {}};
+    assert(bidirectionalDijkstra(oneWay, 0, 1) == 5);
+    assert(bidirectionalDijkstra(oneWay, 1, 0) == -1);  // the edge cannot be used backwards
+
+    cout << "All tests passed\n";
+}
+```
+
+**Complexity:** the worst case is the same as plain Dijkstra: O((V + E) log V) time and O(V + E) space, here with the reversed graph. In practice it often pops far fewer nodes. It needs one known target, and a way to follow edges backwards.
 
 ## 11. A* search
 
@@ -899,9 +1134,103 @@ Every consistent `h` is admissible, but not the other way around. Manhattan dist
 
 In an interview, A* usually comes up as a follow-up question. It is useful when you search a huge space for one target and a simple estimate exists. Examples are map routing, game path finding and sliding puzzles.
 
+### Iterative deepening and IDA*
+
+A* keeps every node it has reached in memory. In a large puzzle, that can be too many states.
+
+**Iterative deepening** is a DFS with a depth limit. Run it with limit 0, then 1, then 2, until it finds the target. As in BFS, the first success uses the fewest moves. But a DFS only has to remember the current path, so it needs O(d) memory, where d is the number of moves in the answer.
+
+Is repeating the work wasteful? Suppose each state leads to 2 new states. A pass with limit 2 visits 1 + 2 + 4 = 7 states, and a pass with limit 3 visits 15. Each pass is more than twice the one before. So all passes together cost only about twice the last one. This needs growth: if each state leads to just 1 new state, the total is O(d^2).
+
+**IDA\*** (iterative deepening A\*) puts the limit on `f = g + h`, not on the depth. The first limit is `h(start)`. The DFS cuts a branch when `f` is above the limit. The next limit is the smallest `f` that was cut.
+
+**Why it is optimal when `h` never overestimates.** Say the cheapest path costs C. While the limit is below C, the target cannot be reached. So some node on the cheapest path is cut. The first such node has `f <= C`, so the next limit is at most C. The limit never jumps over C, and a success never costs more than the limit. At limit C, no node of that path is cut, so the search succeeds.
+
+Here it is on the small grid of this section, from (0,0) to (0,3), with Manhattan distance:
+
+| Pass | Limit | Cells the DFS enters | Cut (cell: f) | Result |
+|---|---|---|---|---|
+| 1 | 3 | (0,0), (0,1) | (0,2): 7, (1,1): 5, (1,0): 5 | next limit 5 |
+| 2 | 5 | (0,0), (0,1), (1,1), (1,2), (1,3), (0,3) | (0,2): 7 | target found, cost 5 |
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+struct IdaResult {
+    int cost;    // -1 when the target cannot be reached
+    int passes;  // how many limits were tried
+};
+
+class IdaStar {
+    const vector<vector<int>>& grid;  // cost of entering a cell, and 0 means a wall
+    int targetRow, targetCol;
+    int scale;  // 1 uses the Manhattan distance, 0 turns the estimate off
+    vector<vector<bool>> onPath;
+    int limit = 0, nextLimit = 0;
+
+    int heuristic(int r, int c) const { return scale * (abs(r - targetRow) + abs(c - targetCol)); }
+
+    bool dfs(int r, int c, int g) {
+        int f = g + heuristic(r, c);
+        if (f > limit) {
+            nextLimit = min(nextLimit, f);  // the smallest f that was cut is the next limit
+            return false;
+        }
+        if (r == targetRow && c == targetCol) return true;
+        onPath[r][c] = true;  // never walk in a circle
+        bool found = false;
+        const int dr[4] = {0, 1, 0, -1};
+        const int dc[4] = {1, 0, -1, 0};
+        for (int k = 0; k < 4 && !found; k++) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= (int)grid.size() || nc >= (int)grid[0].size()) continue;
+            if (grid[nr][nc] == 0 || onPath[nr][nc]) continue;
+            found = dfs(nr, nc, g + grid[nr][nc]);
+        }
+        onPath[r][c] = false;
+        return found;
+    }
+
+public:
+    IdaStar(const vector<vector<int>>& grid, int targetRow, int targetCol, int scale = 1)
+        : grid(grid), targetRow(targetRow), targetCol(targetCol), scale(scale),
+          onPath(grid.size(), vector<bool>(grid[0].size(), false)) {}
+
+    IdaResult search(int startRow, int startCol) {
+        limit = heuristic(startRow, startCol);
+        for (int passes = 1;; passes++) {
+            nextLimit = INT_MAX;
+            if (dfs(startRow, startCol, 0)) return {limit, passes};  // here the cost equals the limit
+            if (nextLimit == INT_MAX) return {-1, passes};           // nothing was cut: no path
+            limit = nextLimit;
+        }
+    }
+};
+
+int main() {
+    vector<vector<int>> small = {{1, 1, 5, 1}, {1, 1, 1, 1}};
+    IdaResult withEstimate = IdaStar(small, 0, 3).search(0, 0);
+    assert(withEstimate.cost == 5 && withEstimate.passes == 2);
+    IdaResult without = IdaStar(small, 0, 3, 0).search(0, 0);
+    assert(without.cost == 5 && without.passes == 6);  // limits 0, 1, 2, 3, 4, 5
+
+    assert(IdaStar(small, 0, 0).search(0, 0).cost == 0);  // start equals target
+    vector<vector<int>> blocked = {{1, 0, 1}};
+    assert(IdaStar(blocked, 0, 2).search(0, 0).cost == -1);  // the wall cuts the row in two
+
+    cout << "All tests passed\n";
+}
+```
+
+**Complexity:** for plain iterative deepening, say each state leads to b new states, with b at least 2, and the answer is d moves long. Then the time is O(b^d). A good `h` lets IDA* cut many branches early, but its time depends on how many passes it needs and how fast they grow. The current path and the recursion stack take O(d) memory when every move costs 1. To keep it short, the code above also stores one `onPath` flag for every cell, which is O(mn) space on an m by n grid.
+
+**When to use it:** the state space is huge, memory is tight, costs are small integers and a good estimate exists. The sliding 15-puzzle is the classic case. It is a poor choice when many paths lead to the same state, as on a grid, because the DFS explores that state again each time. The grid here is only for tracing. It is also poor when almost every node has a different `f`, because then each pass adds very little.
+
 ## 12. Cheat sheet: what to change in the template
 
-Every problem below is the same template with a small change.
+Most needs below are met by a small change to the same template. The last three rows need more work. Two of them add code around the template, and the very last one uses a different search.
 
 | You need | Change | Shown in |
 |---|---|---|
@@ -917,8 +1246,11 @@ Every problem below is the same template with a small change.
 | To count what is reachable | Run first, then use `dist` in a formula | [P11](#p11-reachable-nodes-in-subdivided-graph-leetcode-882-hard) |
 | A second limit | State `(node, extra)` | [P12](#p12-minimum-cost-to-reach-destination-in-time-leetcode-1928-hard) |
 | Waiting or opening times | Compute the arrival time from `d` | [P13](#p13-minimum-time-to-visit-a-cell-in-a-grid-leetcode-2577-hard) |
-| The second or k-th best | Several values for each node | [P14](#p14-second-minimum-time-to-reach-destination-leetcode-2045-hard) |
+| The second or k-th best walk (nodes may repeat) | Several values for each node | [P14](#p14-second-minimum-time-to-reach-destination-leetcode-2045-hard) |
 | Several starts | Push them all at distance 0 | [Section 10](#10-several-starts-and-distances-to-a-target) |
+| A smaller search between two nodes | Search from both ends | [Section 10](#bidirectional-dijkstra) |
+| The k cheapest simple paths | Run Dijkstra again with banned nodes and edges | [Section 9](#the-k-shortest-simple-paths-yens-algorithm) |
+| One target with very little memory | Not the heap: a DFS with a growing limit on `g + h` | [Section 11](#iterative-deepening-and-ida) |
 
 ## 13. Solved problems
 
@@ -2321,13 +2653,13 @@ int main() {
 - [ ] [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) (LeetCode 3341, Medium): you may wait here, so the arrival time is `max(d, moveTime[nr][nc]) + 1`.
 - [ ] [Find a Safe Walk Through a Grid](https://leetcode.com/problems/find-a-safe-walk-through-a-grid/) (LeetCode 3286, Medium): the cost of a path is its number of unsafe cells, then compare it with the health.
 - [ ] [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) (LeetCode 3112, Medium): refuse an arrival at or after the time the node disappears.
-- [ ] [Path With Maximum Minimum Value](https://leetcode.com/problems/path-with-maximum-minimum-value/) (LeetCode 1102, Medium): maximin on a grid, with a max-heap.
+- [ ] [Path With Maximum Minimum Value](https://leetcode.com/problems/path-with-maximum-minimum-value/) (LeetCode 1102, Medium, Premium): maximin on a grid, with a max-heap.
 - [ ] [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) (LeetCode 3342, Medium): the cost of a move alternates between 1 and 2, so add the parity of the moves to the state.
 - [ ] [Minimum Cost of a Path With Special Roads](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/) (LeetCode 2662, Medium): the nodes are the start, the target and the road ends, and the graph is dense.
 - [ ] [Number of Restricted Paths From First to Last Node](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) (LeetCode 1786, Medium): run Dijkstra from the last node, then count paths in order of distance.
-- [ ] [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) (LeetCode 2642, Hard): store the edges and run a fresh Dijkstra for each query.
+- [ ] [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) (LeetCode 2642, Hard): store the edges and run a fresh Dijkstra for each query. Solved in full in [Graph Modeling Tricks](18-graph-modeling-tricks.md).
 - [ ] [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) (LeetCode 3123, Hard): run from both ends and use the edge rule of section 10.
-- [ ] [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) (LeetCode 407, Hard): start the heap with all border cells. The water level of a cell is its minimax path to the border.
+- [ ] [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) (LeetCode 407, Hard): start the heap with all border cells. The water level of a cell is its minimax path to the border. Solved in full in [Graph Modeling Tricks](18-graph-modeling-tricks.md).
 - [ ] [Modify Graph Edge Weights](https://leetcode.com/problems/modify-graph-edge-weights/) (LeetCode 2699, Hard): run Dijkstra twice, and raise the free edges in the second run.
 
 ## Interview questions

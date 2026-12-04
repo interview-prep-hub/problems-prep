@@ -28,6 +28,14 @@ Each line is the question that separates the lookalikes.
 - **Trie or hash map:** Whole keys, or prefixes?
 - **Segment tree, Fenwick tree, prefix sum, sparse table:** Are there updates? Is the query a sum or a min?
 - **KMP, Z, rolling hash:** Is a pattern given? Do you need one border, or a match length at every position, or many substring comparisons?
+- **Merge intervals or interval scheduling:** Do you join overlapping intervals into blocks, or keep as many separate ones as possible?
+- **Heap or ordered set:** Do you only take from the top, or must you also delete or search in the middle?
+- **Online or offline:** Must you answer each query before you see the next one?
+- **Mo's algorithm or segment tree:** Can two halves be merged cheaply? If not, can you add and remove one item cheaply, with all queries known?
+- **Binary lifting or sparse table:** Are you jumping along parents, or asking about a block of a fixed array?
+- **Euler tour or heavy-light:** Is the query about a subtree, or about the path between any two nodes?
+- **Backtracking, bitmask DP, meet in the middle:** Is n about 10, 20 or 40? Does the future depend only on which items are used?
+- **Trie, Aho-Corasick, suffix automaton:** Prefixes of words, many words inside one text, or many questions about one fixed text?
 
 ## How to use this chapter
 
@@ -45,6 +53,7 @@ The comparisons are grouped by what the problem looks like:
 | [Part 2: Choices and DP](#part-2-choices-and-dp) | 5 to 10 |
 | [Part 3: Graphs](#part-3-graphs) | 11 to 15 |
 | [Part 4: Data structures and strings](#part-4-data-structures-and-strings) | 16 to 20 |
+| [Part 5: More lookalike pairs](#part-5-more-lookalike-pairs) | 21 to 28 |
 | [Mixed drills](#mixed-drills) | Test yourself |
 
 ## Part 1: Arrays and lists
@@ -863,6 +872,213 @@ Z value        -  0  2  0    from index 2, "ab" matches the start for 2 letters
 - [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) (LeetCode 1392) and [Sum of Scores of Built Strings](https://leetcode.com/problems/sum-of-scores-of-built-strings/) (LeetCode 2223). The first wants one "longest" border, which is the last value of the KMP table. The second wants a score for "each" suffix, which is the Z table, plus n for the whole string.
 
 **Why the lookalike fails:** A rolling hash can give a false match, because two different strings can have the same hash. That is called a collision. On a match, compare the real letters, or use two hashes. KMP and Z compare real letters, so they have no such risk. Prefer them when they fit.
+
+## Part 5: More lookalike pairs
+
+These pairs are shorter. Each one has the question to ask, the pair side by side, and one small example.
+
+### 21. Merge intervals vs interval scheduling
+
+**Ask:** Do I join overlapping intervals into bigger blocks, or do I choose some intervals and drop the rest?
+
+| | [Merge intervals](../05-core-patterns/09-merge-intervals.md) | Interval scheduling, also called [activity selection](../06-recursion-backtracking-greedy/07-greedy-classics.md) |
+|---|---|---|
+| The question | "Which stretches of time are covered?" | "What is the most intervals I can keep with no overlap?" |
+| The output | New, bigger blocks | Some of the original intervals, or only their count |
+| Sort by | Start | End |
+| Why that order | The next interval can only join the last block | The interval that ends first leaves the most room |
+
+**One-word pair:** [Merge Intervals](https://leetcode.com/problems/merge-intervals/) (LeetCode 56) and [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) (LeetCode 435). The words are "merge" and "remove". Also read what touching means. In LeetCode 56, `[1, 4]` and `[4, 5]` overlap and are merged. In LeetCode 435, `[1, 2]` and `[2, 3]` do not overlap.
+
+**Why the lookalike fails:** Take `[1, 10]`, `[2, 3]`, `[4, 5]` and use the wrong sort.
+
+- Scheduling sorted by start keeps `[1, 10]` first. It blocks both others, so you keep 1. Sorted by end, you keep `[2, 3]` and `[4, 5]`, which is 2.
+- Merging sorted by end builds the blocks `[2, 3]` and `[4, 5]`. Then `[1, 10]` arrives and covers both, but the usual code compares it only with the last block. The right answer is the single block `[1, 10]`.
+
+A third lookalike asks "how many rooms do I need?". That is the largest number of intervals open at one moment, which is 2 here. Use a [sweep line](../05-core-patterns/07-difference-array-and-sweep-line.md) or a min-heap of end times, as in [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) (LeetCode 253, Premium).
+
+```cpp
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+
+class Solution {
+public:
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {  // LeetCode 56
+        sort(intervals.begin(), intervals.end());  // by start
+        vector<vector<int>> blocks;
+        for (const auto& interval : intervals) {
+            if (blocks.empty() || blocks.back()[1] < interval[0]) {
+                blocks.push_back(interval);  // a gap, so a new block begins
+            } else {
+                blocks.back()[1] = max(blocks.back()[1], interval[1]);
+            }
+        }
+        return blocks;
+    }
+
+    int eraseOverlapIntervals(vector<vector<int>>& intervals) {  // LeetCode 435
+        sort(intervals.begin(), intervals.end(),
+             [](const vector<int>& a, const vector<int>& b) { return a[1] < b[1]; });
+        long long lastEnd = LLONG_MIN;  // end of the last interval that we kept
+        int removed = 0;
+        for (const auto& interval : intervals) {
+            if (interval[0] >= lastEnd) lastEnd = interval[1];  // keep it; touching is allowed
+            else removed++;  // it ends no earlier than the kept one, so drop it
+        }
+        return removed;
+    }
+};
+
+int main() {
+    Solution solution;
+    vector<vector<int>> nested = {{1, 10}, {2, 3}, {4, 5}};
+    vector<vector<int>> touching = {{1, 2}, {2, 3}};
+    vector<vector<int>> single = {{5, 7}};
+    vector<vector<int>> oneBlock = {{1, 10}};
+    vector<vector<int>> joined = {{1, 3}};
+
+    assert(solution.merge(nested) == oneBlock);          // [1, 10] covers everything
+    assert(solution.eraseOverlapIntervals(nested) == 1); // drop only [1, 10]
+    assert(solution.merge(touching) == joined);          // touching intervals merge
+    assert(solution.eraseOverlapIntervals(touching) == 0);  // but they are not an overlap here
+    assert(solution.merge(single) == single);
+    assert(solution.eraseOverlapIntervals(single) == 0);
+    cout << "All tests passed\n";
+}
+```
+
+### 22. Heap vs ordered set
+
+**Ask:** Do I only take from the top, or must I also delete or search anywhere in the order?
+
+An ordered set keeps its values sorted while you add and remove them. In C++ it is `std::set`, or `std::multiset` when equal values may repeat.
+
+| Operation | Heap (`priority_queue`) | `set` or `multiset` |
+|---|---|---|
+| Add a value | O(log n) | O(log n) |
+| Read the best value | One end only (largest or smallest), O(1) | Both ends, O(1) with `begin()` and `rbegin()` |
+| Remove the best value | O(log n) | O(log n) |
+| Remove any chosen value | No direct way. Use lazy deletion. | O(log n) |
+| Smallest value that is at least x | No fast way | O(log n) with `s.lower_bound(x)` |
+| The k-th smallest | No fast way | No fast way. See [order statistics trees](../12-advanced-data-structures/07-order-statistics-and-pbds.md). |
+
+**One-word pair:** [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) (LeetCode 703) and [Stock Price Fluctuation](https://leetcode.com/problems/stock-price-fluctuation/) (LeetCode 2034). In the first, values are only added, so a heap is enough. In the second, an old price can be "corrected", and you still need the maximum and the minimum. A multiset of prices does this directly. Two heaps with lazy deletion also work.
+
+**Why the lookalike fails:** Store 5, 8 and 3, and ask for the smallest value that is at least 4. The multiset answers 5 in O(log n). A min-heap shows only 3. You would have to pop values until you find the answer, then push them back. See [ordered set patterns](../05-core-patterns/19-ordered-set-patterns.md).
+
+**A C++ trap:** `s.erase(value)` on a multiset removes every copy. To remove one copy of a value that is present, write `s.erase(s.find(value))`.
+
+### 23. Online vs offline
+
+**Ask:** Must I answer each query before I see the next one?
+
+**Online** means yes. **Offline** means that you get all the queries first, so you may answer them in any order you like.
+
+| | Online | Offline |
+|---|---|---|
+| Typical shape | A class with a `query` method that is called many times | One function that takes an array `queries` and returns all the answers |
+| Usual tools | A structure that can answer any query at any time | [Sort the queries](../05-core-patterns/20-offline-query-processing.md), process them in reverse, or use [Mo's algorithm](../12-advanced-data-structures/05-sqrt-decomposition-and-mos-algorithm.md) |
+
+**One-word pair:** [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) (LeetCode 1697) and [Checking Existence of Edge Length Limited Paths II](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths-ii/) (LeetCode 1724, Premium). Each query asks if two nodes are connected using only edges shorter than a limit. In the first, all queries are given as an array. Sort them by limit, sort the edges by length, and add edges to [Union-Find](../08-graphs/07-union-find.md) as the limit grows. In the second, you get one `query` call at a time. The structure must handle a small limit after a large one.
+
+**Why the lookalike fails:** Take edges 0-1 of length 2 and 1-2 of length 5. The first query asks about nodes 0 and 2 with limit 6, so you add both edges and answer true. The next asks about the same nodes with limit 3. The answer is false, but plain Union-Find cannot remove the edge of length 5. One online fix is a Union-Find that is built once, from the shortest edge to the longest. Each join makes one group root point to another, and you store the edge length on that link. Use union by rank (the shorter tree goes under the taller one), so each climb takes O(log n) steps. Do not use path compression (moving nodes straight under the root), because it destroys these links. A query climbs from both nodes using only the links with a length below its limit. The answer is true if both climbs stop at the same node.
+
+Offline is not allowed when a query depends on the previous answer, for example when you must decode it with that answer.
+
+### 24. Mo's algorithm vs segment tree
+
+**Ask:** Can the answer for a range be built cheaply from the answers of its two halves?
+
+| | [Segment tree](../12-advanced-data-structures/01-segment-tree.md) | [Mo's algorithm](../12-advanced-data-structures/05-sqrt-decomposition-and-mos-algorithm.md) |
+|---|---|---|
+| Needs | A cheap way to merge two halves | A cheap way to add or remove one item at an end of the range |
+| Queries | Online | Offline only: it reorders them |
+| Updates | Yes | Not in the basic form |
+| Time for n items and q queries | O(n + q log n), when one merge is O(1) | O((n + q) * sqrt(n)) adds and removes, plus sorting the queries |
+
+**One-word pair:** (Classic) For many ranges, "what is the **sum**?" against "how many **pairs of equal values** are inside?". Two sums merge with one addition, so use a segment tree, or prefix sums if nothing changes. Pair counts do not merge so easily.
+
+**Why the lookalike fails:** In `[1, 2, 1, 2, 1]`, the left half `[1, 2]` has 0 equal pairs. The right half `[1, 2, 1]` has 1. The whole array has 4, because 3 pairs cross the middle. To count those, each tree node would need a table of its value counts, and merging tables is slow for long ranges. Mo only adds one item at a time. When a value `x` enters, do `pairs += count[x]`, then `count[x]++`. When it leaves, do `count[x]--`, then `pairs -= count[x]`.
+
+### 25. Binary lifting vs sparse table
+
+**Ask:** Do I jump along parent or next pointers, or do I ask about a block of a fixed array?
+
+Both prepare answers for lengths 1, 2, 4, 8 and so on. For lengths up to n, that takes O(n log n) time and space. That is why they look the same.
+
+| | [Sparse table](../12-advanced-data-structures/04-sparse-table-and-rmq.md) | [Binary lifting](../12-advanced-data-structures/09-lca-and-binary-lifting.md) |
+|---|---|---|
+| Data | A fixed array | A tree with parents, or any "next" pointer |
+| One entry stores | For example, the min of 2^j items from position i | The node reached from v after 2^j steps |
+| One query | Two blocks that may overlap, O(1) for min | One jump for each 1 bit of k, O(log k) |
+
+**One-word pair:** (Classic) "the minimum of positions l to r" against [Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) (LeetCode 1483). The word "ancestor" means that you follow parents.
+
+**Why the lookalike fails:** Take the chain where the parent of node i is i - 1, and find the 5th ancestor of node 5. Since 5 = 4 + 1, jump 4 steps to node 1, then 1 step to node 0. Two overlapping jumps of 4, as in a sparse table, would make 8 steps and go past the root. A min may count an item twice. Steps must add up exactly.
+
+### 26. Euler tour vs heavy-light decomposition
+
+**Ask:** Is the query about a subtree (a node and everything below it), or about the path between any two nodes?
+
+Here, an **Euler tour** means that you number the nodes in the order a DFS first enters them. Each subtree then gets one block of numbers with no gaps. (This is not an Euler path, which uses every edge of a graph once.) **[Heavy-light decomposition](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md)** cuts the tree into chains, so that any path becomes O(log n) such blocks.
+
+```text
+        1
+       / \
+      2   3
+     / \
+    4   5
+
+DFS order       1  2  4  5  3
+position        0  1  2  3  4
+subtree of 2    positions 1 to 3: one block
+path 4 to 3     nodes 4, 2, 1, 3 = positions 0 to 2, and 4: two blocks
+```
+
+| Query, with updates between queries | Tool | Cost per operation |
+|---|---|---|
+| Sum or min over a subtree | Euler tour with a Fenwick tree (sum) or segment tree (min) | O(log n) |
+| Sum from the root to a node | Euler tour: changing one node changes this sum for its whole subtree, so add to that block | O(log n) with a Fenwick tree |
+| Max on the path between any two nodes | Heavy-light with a segment tree | O(log^2 n) |
+
+**One-word pair:** [Shortest Path in a Weighted Tree](https://leetcode.com/problems/shortest-path-in-a-weighted-tree/) (LeetCode 3515) and a Classic change of it. The original changes edge weights and asks for the distance "from the root", so an Euler tour is enough. Ask instead for the "largest edge between any two nodes", and you want heavy-light decomposition.
+
+**Why the lookalike fails:** A plain DFS order keeps subtrees together, not paths. A long path can break into very many pieces. Heavy-light visits the child with the biggest subtree first and keeps it in the same chain. Every move to another child at least halves the subtree size, so a path meets only O(log n) chains. For sums, you may not need it: add two root sums and subtract the shared part, using the [lowest common ancestor](../12-advanced-data-structures/09-lca-and-binary-lifting.md). A max cannot be subtracted.
+
+### 27. Backtracking vs bitmask DP vs meet in the middle
+
+**Ask:** How big is n, and what must the rest of the search remember?
+
+| Tool | Use it when | Rough n | Typical cost |
+|---|---|---|---|
+| [Backtracking](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md) | You must list the solutions, or the rules cut off most branches early | About 10 if you try all orders, about 20 for "take or skip" | O(n!) or O(2^n) choices, times the work for each |
+| [Bitmask DP](../09-dynamic-programming/12-bitmask-dp.md) | You count or optimize, and the future depends on which items are used, not on their order | About 20 | Often O(2^n * n) |
+| [Meet in the middle](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md) | 2^n is too big, and a full answer can be joined quickly from two half answers | About 40 | Often O(2^(n/2) * n) |
+
+**One-word pair:** [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) (LeetCode 698) and [Closest Subsequence Sum](https://leetcode.com/problems/closest-subsequence-sum/) (LeetCode 1755). The deciding part is the limit. The first has at most 16 numbers, so backtracking or bitmask DP works. The second has up to 40.
+
+**Why the lookalike fails:** All subsets of 40 items are 2^40, about a million million. Two halves of 20 give only about 2 million sums in total. A knapsack table is no help in LeetCode 1755, because the values are large: the possible sums can be spread over a range of 400 million.
+
+For `[4, -7, 3, 5]` with goal 1, the left half `[4, -7]` makes the sums 0, 4, -7, -3. The right half `[3, 5]` makes 0, 3, 5, 8. Sort the right sums. For each left sum `x`, binary search for the values nearest to `1 - x`. The pair -7 and 8 hits the goal exactly.
+
+### 28. Trie vs Aho-Corasick vs suffix automaton
+
+**Ask:** What do I know first, the words or the long text? May a match start anywhere?
+
+| Tool | Built from | It answers |
+|---|---|---|
+| [Trie](../07-trees/13-trie.md) | Many words | "Is this a word, or the start of a word?" |
+| [Aho-Corasick](../10-string-algorithms/05-aho-corasick.md): a trie plus failure links | Many patterns, all known first | "Where does any pattern appear inside this text?" in one pass |
+| [Suffix automaton](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md): a compact graph of all substrings | One text | "Is this string inside the text?" and "How many different substrings are there?" |
+
+A **failure link** says where to continue when the next letter does not fit. It points to the longest shorter ending of the letters just matched that is also a path from the root of the trie.
+
+**One-word pair:** [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) (LeetCode 208) and [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) (LeetCode 1032). The first asks about a "prefix". The second asks after each new letter if some "suffix" of the stream is a word, so a match can start anywhere. Use Aho-Corasick, or a trie of the reversed words and read the stream backwards.
+
+**Why the lookalike fails:** Take the patterns `he`, `she`, `hers` and the text `ushers`. A plain trie reads from one start position, so you must restart it at all 6 positions. Aho-Corasick reads the text once and uses the failure links to find `she`, `he` and `hers`. Its time is the text length plus the number of matches, after the build.
+
+Now swap the sides. The text `banana` is fixed, and the words `nan` and `nab` arrive later. Aho-Corasick would have to scan the text again for new words. A suffix automaton of `banana` is built once, in O(n) time for a fixed alphabet. Then it checks each word in time proportional to the word's length: `nan` is inside, `nab` is not. It can also count the 15 different substrings, the task of [Number of Distinct Substrings in a String](https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/) (LeetCode 1698, Premium). For one pattern and one text, [KMP](../10-string-algorithms/02-kmp.md) is enough.
 
 ## Mixed drills
 

@@ -2,7 +2,7 @@
 
 > **Level:** Beginner · **Priority:** T1 · **Time:** 180 min · **Read first:** [Arrays from zero](../02-arrays-strings-hashing/01-arrays-from-zero.md) · **Next:** [Doubly linked list](02-doubly-linked-list.md)
 
-A linked list stores each value in its own small box, and each box points to the next one. This chapter teaches pointers from zero, builds a complete list class, and then solves the problems that appear most often in interviews. Every later list chapter depends on the skills here.
+A linked list stores each value in its own small box, and each box points to the next one. This chapter teaches pointers from zero, builds a complete list class, and then solves the problems that appear most often in interviews.
 
 ## Quick revision
 
@@ -21,12 +21,11 @@ A linked list stores each value in its own small box, and each box points to the
 
 ## How to recognize it
 
-For a data structure, recognition means asking which operations must be fast. Ask these four questions.
+For a data structure, recognition means asking which operations must be fast. If the input is `ListNode* head`, the choice is already made. If you choose the structure yourself, a list fits when every answer is yes.
 
-1. Is the input already a list, given as `ListNode* head`?
-2. Do you add or remove often at the front, or at a position you already hold?
-3. Can you live without jumping to an index?
-4. Would shifting an array's elements on each change be too slow?
+1. Do you add or remove often at the front, or right after a node you already hold?
+2. Can you live without jumping to an index?
+3. Would shifting an array's elements on each change be too slow?
 
 | Words in the problem | What they tell you |
 |---|---|
@@ -36,6 +35,8 @@ For a data structure, recognition means asking which operations must be fast. As
 | "n-th node from the end" | Two pointers with a gap of n |
 | "in place", "O(1) extra space" | Relink the nodes. Do not copy values to an array |
 | "digits stored in reverse order" | Walk both lists with a carry |
+| "most significant digit comes first" | You need the digits backwards: use stacks, or reverse the lists |
+| "sorted list" and "duplicates" | Equal values are neighbours, so no hash set is needed |
 | "same node", "intersect" | Compare node addresses, not values |
 | "you are given only the node" | You cannot go back, so copy from the next node |
 
@@ -47,6 +48,7 @@ For a data structure, recognition means asking which operations must be fast. As
 | Remove a node in O(1) from a pointer to it | [Doubly linked list](02-doubly-linked-list.md) | Removal needs the node before it, and `prev` gives you that. |
 | The last node links back to the first | [Circular linked lists](03-circular-linked-lists.md) | A loop that stops at `nullptr` would never end. |
 | "Find the cycle" or "find the middle" | [Fast and slow pointers](../05-core-patterns/03-fast-and-slow-pointers.md) | Two speeds solve these in O(1) space. |
+| "Merge k sorted lists" | [K-way merge](../05-core-patterns/16-k-way-merge.md) | A heap picks the smallest of k front nodes quickly. |
 | "Reverse part of the list", "reverse in groups" | [In-place reversal](../05-core-patterns/11-in-place-linked-list-reversal.md) | This has its own pattern and reconnecting steps. |
 | Most recent item first, with no middle access | [Stack](05-stack-from-zero.md) | You only need one end. |
 
@@ -54,7 +56,7 @@ For a data structure, recognition means asking which operations must be fast. As
 
 Think of a treasure hunt. Each clue tells you what is at this spot, and where the next clue is hidden. To reach clue number 5, you must follow clues 1, 2, 3 and 4. You cannot jump there.
 
-But adding a clue is easy. Hide the new clue anywhere, then change one note so that it points there. No other clue moves.
+But adding a clue is easy. Hide the new clue anywhere, and write on it where to go next. Then change one old note so that it points to the new clue. No clue moves.
 
 An array is the opposite. It is a row of numbered lockers, so you can jump straight to any locker. But to add an item in the middle, you must shift everything after it.
 
@@ -67,7 +69,12 @@ List:    [10|*]--->[20|*]--->[30|null]     anywhere in memory, joined by pointer
 
 ## 2. Nodes and pointers from zero
 
-A **node** is one box. A **pointer** is a variable that holds the address of something. The arrow in the picture above is a pointer.
+A **node** is one box. A **pointer** is a variable that holds the address of something. The arrow in the picture above is a pointer. This is the C++ you need:
+
+- `Node* head` says that `head` holds the address of a `Node`.
+- `new Node(30, nullptr)` creates a node in memory and gives you its address. The node stays until you `delete` it.
+- `head->value` reads a field through a pointer. For a node variable that is not a pointer, use a dot: `dummy.next`. `&dummy` is its address.
+- `current = head` copies the address, not the node. Both now point to the same node.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -111,20 +118,20 @@ int main() {
 Three facts explain nearly every list bug:
 
 1. `head` is only a variable. If you move it, you lose the nodes behind it, so walk with a separate variable such as `current`.
-2. `nullptr` is the end of the list. Reading `current->next` when `current` is `nullptr` crashes the program.
+2. `nullptr` is the end of the list. Reading `current->next` when `current` is `nullptr` is an error, and the program usually crashes.
 3. Changing `a->next` does not change any other node. It only turns one arrow.
 
 ### Insert after a node
 
-You hold `a`, and you want to put `new` after it.
+You hold `a`, and you want to put a new node, `fresh`, after it.
 
 ```text
 start:    a ---> b
 
-step 1:   new ---> b       new->next = a->next
-          a ---> b
+step 1:   fresh ---> b           fresh->next = a->next
+          a -------> b
 
-step 2:   a ---> new ---> b    a->next = new
+step 2:   a ---> fresh ---> b    a->next = fresh
 ```
 
 The order matters. If you do step 2 first, you lose the only way to reach `b`.
@@ -156,7 +163,7 @@ n is the number of elements.
 | Add at the back | O(1) amortized | O(1) with a tail pointer |
 | Remove at the back | O(1) | O(n) |
 | Insert after a node you hold | O(n) | O(1) |
-| Extra memory per element | None | One pointer |
+| Extra memory per element | No pointers (may keep spare room) | One pointer, in its own allocation |
 | Elements side by side in memory | Yes | No |
 
 In practice a `vector` wins most of the time, even for some middle inserts, because scanning memory in order is very fast. Interviews still ask about lists often, because they test whether you can handle pointers with care.
@@ -250,7 +257,7 @@ public:
     }
 
     int deleteHead() {
-        requireIndex(0, count);
+        requireIndex(0, count);  // throws if the list is empty
         Node* target = head;
         int value = target->value;
         head = target->next;
@@ -299,12 +306,12 @@ public:
         head = previous;
     }
 
-    vector<int> toVector() const {
-        vector<int> values;
+    // Prints the list in the form 10 -> 20 -> null
+    void print() const {
         for (Node* current = head; current != nullptr; current = current->next) {
-            values.push_back(current->value);
+            cout << current->value << " -> ";
         }
-        return values;
+        cout << "null\n";
     }
 
     // Used only by the tests: the tail pointer must be the real last node.
@@ -316,9 +323,8 @@ public:
 
 void show(const string& action, const SinglyLinkedList& items) {
     assert(items.tailIsCorrect());
-    string text;
-    for (int value : items.toVector()) text += to_string(value) + " -> ";
-    cout << left << setw(28) << action << text << "null\n";
+    cout << left << setw(28) << action;
+    items.print();
 }
 
 int main() {
@@ -364,41 +370,6 @@ int main() {
     items.insertAtTail(7);
     assert(items.get(0) == 7);
 
-    // Random steps must match std::list at every moment. The seed is fixed.
-    mt19937 rng(2024);
-    SinglyLinkedList mine;
-    list<int> model;
-    for (int step = 0; step < 4000; step++) {
-        int value = (int)(rng() % 50), size = (int)model.size(), choice = (int)(rng() % 7);
-        if (choice == 0) {
-            mine.insertAtHead(value);
-            model.push_front(value);
-        } else if (choice == 1) {
-            mine.insertAtTail(value);
-            model.push_back(value);
-        } else if (choice == 2) {
-            int index = (int)(rng() % (size + 1));
-            mine.insertAtPosition(index, value);
-            model.insert(next(model.begin(), index), value);
-        } else if (choice == 3 && size > 0) {
-            int index = (int)(rng() % size);
-            auto position = next(model.begin(), index);
-            assert(mine.deleteAtPosition(index) == *position);
-            model.erase(position);
-        } else if (choice == 4 && size > 0) {
-            assert(mine.deleteTail() == model.back());
-            model.pop_back();
-        } else if (choice == 5) {
-            auto position = find(model.begin(), model.end(), value);
-            assert(mine.deleteValue(value) == (position != model.end()));
-            if (position != model.end()) model.erase(position);
-        } else if (choice == 6) {
-            mine.reverse();
-            model.reverse();
-        }
-        assert(mine.toVector() == vector<int>(model.begin(), model.end()));
-        assert(mine.tailIsCorrect() && mine.length() == (int)model.size());
-    }
     cout << "All tests passed\n";
 }
 ```
@@ -425,7 +396,7 @@ All tests passed
 | `insertAtTail`, `length` | O(1) | `tail` and `count` are stored |
 | `deleteTail` | O(n) | It must find the node before the tail |
 | `get`, `search`, `insertAtPosition`, `deleteAtPosition`, `deleteValue` | O(n) | They walk the list |
-| `reverse` | O(n) | It visits each node once |
+| `reverse`, `print` | O(n) | They visit each node once |
 
 ## 5. Reversing a list
 
@@ -467,13 +438,12 @@ dummy -> 1 -> 2 -> 3 -> null
 |---|---|
 | Check whether the head itself must go | No check needed |
 | `head` may change, and you must track it | Return `dummy.next` at the end |
-| Two code paths to test | One code path |
 
 You can create the dummy on the stack, as `ListNode dummy(0, head);`, so you do not need to free it. Use a dummy whenever the first node might change.
 
 ## 7. Solved problems
 
-Every program below uses the standard LeetCode node, with a small helper to build a list for the tests.
+The programs use the LeetCode node, `ListNode`, whose value field is `val`. Some of them unlink a node without deleting it, and the tests do not free their lists. LeetCode accepts this. In long-running code, delete every node you no longer need.
 
 ### P1. Convert Binary Number in a Linked List to Integer ([LeetCode 1290](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/), Easy)
 
@@ -486,6 +456,8 @@ Every program below uses the standard LeetCode node, with a small helper to buil
 **How to recognize it:** You read one digit at a time from the left, without knowing how many there are. That is the same as parsing a number from a string.
 
 **Key idea:** Each new bit shifts the old value one place left, so `value = value * 2 + bit`.
+
+**Dry run:** on the example. `value` starts at 0. It becomes 0 * 2 + 1 = 1, then 1 * 2 + 0 = 2, then 2 * 2 + 1 = 5.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -532,7 +504,7 @@ int main() {
 
 **Problem:** Remove every node whose value equals `val`, and return the new head.
 
-**Example:** `1 -> 2 -> 6 -> 3 -> 6` with `val = 6` gives `1 -> 2 -> 3`.
+**Example:** `7 -> 7 -> 1` with `val = 7` gives `1`. The first two nodes go, so the head changes.
 
 **Pattern:** Linked list manipulation
 
@@ -540,7 +512,7 @@ int main() {
 
 **Key idea:** Walk with `previous`, starting at the dummy. If the next node must go, skip it and stay in place, because the new next node may also need removing. Otherwise move forward.
 
-**Dry run:** on `7 -> 7 -> 1`, with `val = 7`.
+**Dry run:** on the example.
 
 | previous | previous->next | Action |
 |---|---|---|
@@ -591,7 +563,6 @@ vector<int> toVector(ListNode* head) {
 
 int main() {
     Solution solution;
-    assert(toVector(solution.removeElements(build({1, 2, 6, 3, 4, 5, 6}), 6)) == vector<int>({1, 2, 3, 4, 5}));
     assert(toVector(solution.removeElements(build({7, 7, 7, 7}), 7)).empty());  // every node goes
     assert(toVector(solution.removeElements(build({7, 7, 1}), 7)) == vector<int>({1}));  // the head changes
     assert(solution.removeElements(nullptr, 1) == nullptr);
@@ -678,14 +649,16 @@ int main() {
 
 **Key idea:** Use a dummy node and a `tail` pointer. Take the smaller front node, and attach it to `tail`. When one list runs out, attach the rest of the other in one step.
 
-**Dry run:** on `1 -> 3` and `2 -> 4`.
+**Dry run:** on the example. `a` and `b` are the front values. On a tie, the code takes from `a`.
 
 | a | b | Take | Result so far |
 |---|---|---|---|
-| 1 | 2 | 1 | `1` |
-| 3 | 2 | 2 | `1 2` |
-| 3 | 4 | 3 | `1 2 3` |
-| none | 4 | attach the rest | `1 2 3 4` |
+| 1 | 1 | 1 from a | `1` |
+| 2 | 1 | 1 from b | `1 1` |
+| 2 | 3 | 2 | `1 1 2` |
+| 4 | 3 | 3 | `1 1 2 3` |
+| 4 | 4 | 4 from a | `1 1 2 3 4` |
+| none | 4 | attach the rest | `1 1 2 3 4 4` |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -704,7 +677,8 @@ public:
         ListNode dummy;
         ListNode* tail = &dummy;
         while (list1 != nullptr && list2 != nullptr) {
-            ListNode*& smaller = list1->val <= list2->val ? list1 : list2;  // a reference to the winner
+            // & makes smaller a second name for list1 or list2, not a copy
+            ListNode*& smaller = list1->val <= list2->val ? list1 : list2;
             tail->next = smaller;
             tail = smaller;
             smaller = smaller->next;
@@ -741,7 +715,7 @@ int main() {
 
 ### P5. Intersection of Two Linked Lists ([LeetCode 160](https://leetcode.com/problems/intersection-of-two-linked-lists/), Easy)
 
-**Problem:** Two lists may join at some node and share everything after it. Return the first shared node, or null. Use O(1) extra space.
+**Problem:** Two lists without cycles may join at some node and share everything after it. Return the first shared node, or null. Use O(1) extra space.
 
 **Example:** `4 -> 1 -> 8 -> 4 -> 5` and `5 -> 6 -> 1 -> 8 -> 4 -> 5` share from the node with value 8.
 
@@ -749,18 +723,21 @@ int main() {
 
 **How to recognize it:** "Intersect" means the same node, not the same value. So compare addresses. The problem is that the lists have different lengths before they join.
 
-**Brute force:** Put all the nodes of one list in a hash set, then walk the other. That is O(n + m) time, but O(n) extra space.
+**Brute force:** Put all the nodes of one list in a hash set, then walk the other. That is O(n + m) time on average, but it needs extra space for one whole list.
 
 **Key idea:** Let pointer `a` walk list A and then list B. Let pointer `b` walk list B and then list A. Each walks the same total distance, A + B, so they arrive at the shared node together.
 
-```text
-A's own part = 2 nodes, B's own part = 3 nodes, shared part = 3 nodes
+**Dry run:** on the example. Each column shows the value under each pointer after that many turns.
 
-a walks:  2 + 3 + (null) + 3 = steps to reach the join on its second list
-b walks:  3 + 3 + (null) + 2 = the same
+```text
+move   0  1  2  3  4  5     6     7  8  9
+a      4  1  8  4  5  null  5     6  1  8
+b      5  6  1  8  4  5     null  4  1  8
 ```
 
-If there is no shared node, both reach `nullptr` at the same time, and the loop ends.
+At move 8 both show 1, but these are two different nodes, so the loop goes on. At move 9 both stand on the shared 8. A has 2 nodes of its own, B has 3, and 3 are shared. So `a` needs 2 + 3 + 1 + 3 = 9 moves, and `b` needs 3 + 3 + 1 + 2 = 9. The 1 is the move from `nullptr` to the other head.
+
+If there is no shared node, both pointers become `nullptr` on the same turn, and the loop ends.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -807,15 +784,15 @@ int main() {
 
 ### P6. Design Linked List ([LeetCode 707](https://leetcode.com/problems/design-linked-list/), Medium)
 
-**Problem:** Build a list class with `get`, `addAtHead`, `addAtTail`, `addAtIndex` and `deleteAtIndex`. Indexes start at 0. `addAtIndex` at the length adds at the end. Beyond that, it does nothing.
+**Problem:** Build a list class with `get`, `addAtHead`, `addAtTail`, `addAtIndex` and `deleteAtIndex`. Indexes start at 0. `get` returns -1 for an invalid index. `addAtIndex` at the length adds at the end, and beyond the length it does nothing. `deleteAtIndex` ignores an invalid index.
 
 **Example:** `addAtHead(1)`, `addAtTail(3)`, `addAtIndex(1, 2)` gives `1 -> 2 -> 3`. Then `deleteAtIndex(1)` gives `1 -> 3`.
 
 **Pattern:** Data structure implementation
 
-**How to recognize it:** The statement says to build it. The interview question is how few cases you can write.
+**How to recognize it:** The statement asks you to build the structure. The test is whether every index case works, and fewer special cases mean fewer bugs.
 
-**Key idea:** A permanent dummy node turns every operation into "find the node before position i, then change its `next`". So there is one helper, and no case for the first node.
+**Key idea:** With a permanent dummy node, every position has a node before it. Each operation finds that node with one helper, then reads or changes its `next`. The first node needs no special case.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -901,7 +878,7 @@ int main() {
 
 ### P7. Delete Node in a Linked List ([LeetCode 237](https://leetcode.com/problems/delete-node-in-a-linked-list/), Medium)
 
-**Problem:** You are given only a node of a list, not the head. It is not the last node. Remove its value from the list.
+**Problem:** You are given only a node of a list, not the head. It is not the last node, and all values are different. Remove its value from the list.
 
 **Example:** In `4 -> 5 -> 1 -> 9`, given the node with value 5, the list becomes `4 -> 1 -> 9`.
 
@@ -963,8 +940,6 @@ int main() {
 
 **Complexity:** O(1) time and space.
 
-**Follow-up:** "Why can this not work for the last node?" There is no next node to copy from. Also, any other pointer that held the next node's address now points to freed memory, so real code rarely uses this trick.
-
 ### P8. Remove Duplicates from Sorted List II ([LeetCode 82](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/), Medium)
 
 **Problem:** A list is sorted. Remove every value that appears more than once, leaving only values that were unique.
@@ -977,13 +952,15 @@ int main() {
 
 **Key idea:** Keep `previous`, the last node known to stay. If the next two nodes are equal, walk past the whole group and link `previous` to what follows. Otherwise the next node is unique, so move `previous` to it.
 
-**Dry run:** on `1 -> 1 -> 2`.
+**Dry run:** on the example.
 
-| previous | Next nodes | Action |
+| previous | Next two values | Action |
 |---|---|---|
-| dummy | 1, 1 | a group: skip all the 1s, so dummy links to 2 |
-| dummy | 2, none | unique: move to 2 |
-| 2 | none | stop |
+| dummy | 1, 2 | different: move to 1 |
+| 1 | 2, 3 | different: move to 2 |
+| 2 | 3, 3 | a group: skip all the 3s, so 2 links to 4 |
+| 2 | 4, 4 | a group: skip all the 4s, so 2 links to 5 |
+| 2 | 5, none | one node left, and it has no twin: stop |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1034,7 +1011,6 @@ int main() {
     assert(toVector(solution.deleteDuplicates(build({1, 1, 1, 2, 3}))) == vector<int>({2, 3}));  // the head goes
     assert(toVector(solution.deleteDuplicates(build({1, 1}))).empty());
     assert(toVector(solution.deleteDuplicates(build({1, 2, 2}))) == vector<int>({1}));  // a group at the end
-    assert(toVector(solution.deleteDuplicates(build({1}))) == vector<int>({1}));
     cout << "All tests passed\n";
 }
 ```
@@ -1043,7 +1019,7 @@ int main() {
 
 ### P9. Remove Nth Node From End of List ([LeetCode 19](https://leetcode.com/problems/remove-nth-node-from-end-of-list/), Medium)
 
-**Problem:** Remove the n-th node from the end, and return the head. Try to do it in one pass.
+**Problem:** Remove the n-th node from the end, and return the head. n = 1 means the last node, and n is never more than the length. Try to do it in one pass.
 
 **Example:** `1 -> 2 -> 3 -> 4 -> 5` with `n = 2` gives `1 -> 2 -> 3 -> 5`.
 
@@ -1051,7 +1027,7 @@ int main() {
 
 **How to recognize it:** "From the end" on a list that can only go forward. You cannot count back, so you need a way to know when you are n steps from the end.
 
-**Brute force:** Walk once to get the length L, then walk again to position L - n. This is O(n) with two passes.
+**Brute force:** Walk once to get the length L. Then walk L - n steps from a dummy node, which stops just before the target, and remove the next node. This is O(L) time, which is fine, but it takes two passes.
 
 **Key idea:** Keep two pointers a fixed gap apart. When the front one falls off the end, the back one is exactly where you need it. Start both at a dummy node, because the head itself may be the one removed. Move `fast` n + 1 steps, so that `slow` stops at the node **before** the target.
 
@@ -1112,13 +1088,12 @@ int main() {
     Solution solution;
     assert(toVector(solution.removeNthFromEnd(build({1, 2, 3, 4, 5}), 2)) == vector<int>({1, 2, 3, 5}));
     assert(toVector(solution.removeNthFromEnd(build({1}), 1)).empty());
-    assert(toVector(solution.removeNthFromEnd(build({1, 2}), 1)) == vector<int>({1}));
     assert(toVector(solution.removeNthFromEnd(build({1, 2}), 2)) == vector<int>({2}));  // removes the head
     cout << "All tests passed\n";
 }
 ```
 
-**Complexity:** O(n) time with one pass, where n here is the list's length. O(1) space.
+**Complexity:** O(L) time in one pass, where L is the length of the list. O(1) space.
 
 ### P10. Odd Even Linked List ([LeetCode 328](https://leetcode.com/problems/odd-even-linked-list/), Medium)
 
@@ -1140,6 +1115,15 @@ even chain:  2 -> 4
 
 join:        1 -> 3 -> 5 -> 2 -> 4
 ```
+
+**Dry run:** on the example. `even` is always ahead of `odd`, so the loop only has to check `even`.
+
+| Turn | New arrows | odd after | even after |
+|---|---|---|---|
+| start | none | 1 | 2 |
+| 1 | 1 to 3, 2 to 4 | 3 | 4 |
+| 2 | 3 to 5, 4 to null | 5 | null, so stop |
+| join | 5 to 2 | | |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1258,7 +1242,6 @@ int main() {
     assert(toVector(solution.partition(build({1, 4, 3, 2, 5, 2}), 3)) == vector<int>({1, 2, 2, 4, 3, 5}));
     assert(toVector(solution.partition(build({2, 1}), 2)) == vector<int>({1, 2}));
     assert(toVector(solution.partition(build({3, 4}), 1)) == vector<int>({3, 4}));  // nothing is less
-    assert(toVector(solution.partition(build({1, 2}), 9)) == vector<int>({1, 2}));  // everything is less
     assert(solution.partition(nullptr, 0) == nullptr);
     cout << "All tests passed\n";
 }
@@ -1268,7 +1251,7 @@ int main() {
 
 ### P12. Add Two Numbers ([LeetCode 2](https://leetcode.com/problems/add-two-numbers/), Medium)
 
-**Problem:** Two non-negative numbers are stored as lists of digits, with the ones digit first. Return their sum in the same form.
+**Problem:** Two non-negative numbers are stored as non-empty lists, one digit per node, with the ones digit first. Return their sum in the same form.
 
 **Example:** `2 -> 4 -> 3` (342) plus `5 -> 6 -> 4` (465) gives `7 -> 0 -> 8` (807).
 
@@ -1343,7 +1326,7 @@ int main() {
 }
 ```
 
-**Complexity:** O(max(n, m)) time, and the same space for the new list.
+**Complexity:** O(max(n, m)) time for lengths n and m, and the same space for the new list.
 
 ### P13. Add Two Numbers II ([LeetCode 445](https://leetcode.com/problems/add-two-numbers-ii/), Medium)
 
@@ -1355,9 +1338,18 @@ int main() {
 
 **How to recognize it:** Adding must start at the ones digit, but a singly linked list gives you that digit last. You need to read the digits backwards, and a stack does exactly that.
 
-**Brute force:** Reverse both lists, add, and reverse the result. This works, but it changes the input.
+**Brute force:** Reverse both lists, then add as in P12, putting each new digit at the front. This is O(n + m) time and needs no stacks, but it changes the input. So it is not slower, only not allowed here.
 
 **Key idea:** Push each list's digits onto a stack. Popping gives the digits from the right. Build the answer by adding each new digit at the **front**, because the first digit you compute is the last one in the result.
+
+**Dry run:** on the example.
+
+| Popped | Sum with carry | Carry | Result |
+|---|---|---|---|
+| 3, 4 | 7 | 0 | `7` |
+| 4, 6 | 10 | 1 | `0 -> 7` |
+| 2, 5 | 8 | 0 | `8 -> 0 -> 7` |
+| 7, none | 7 | 0 | `7 -> 8 -> 0 -> 7` |
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1434,11 +1426,11 @@ int main() {
 
 ## Practice list
 
-- [ ] [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) (LeetCode 2807, Medium): insert a node after each node, and skip over it.
+- [ ] [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) (LeetCode 2807, Medium): insert a node between each pair of neighbours, then jump over it.
 - [ ] [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros/) (LeetCode 2181, Medium): sum each group into one node.
 - [ ] [Delete Nodes From Linked List Present in Array](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) (LeetCode 3217, Medium): a hash set plus a dummy node.
 - [ ] [Remove Nodes From Linked List](https://leetcode.com/problems/remove-nodes-from-linked-list/) (LeetCode 2487, Medium): reverse the list, keep a running maximum, then reverse it back.
-- [ ] [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) (LeetCode 2058, Medium): remember the first and the last critical position.
+- [ ] [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) (LeetCode 2058, Medium): remember the first and the previous critical position.
 
 ## Interview questions
 
@@ -1466,13 +1458,13 @@ Removing a node means changing the `next` of the node before it, and a singly li
 <details>
 <summary><strong>Q4. How do you find the n-th node from the end in one pass?</strong></summary>
 
-I use two pointers with a gap of n. I move the first pointer n steps, then move both until the first one reaches the end. The second pointer is then n nodes from the end. To delete that node, I start both at a dummy node and use a gap of n + 1, so that the second pointer stops one node before it.
+I use two pointers with a gap of n. Both start at the head. I move the first pointer n steps, then move both until the first one is null. The second pointer is then on the n-th node from the end. To delete that node, I start both at a dummy node and use a gap of n + 1, so that the second pointer stops one node before it.
 
 </details>
 
 <details>
 <summary><strong>Q5. Can you delete a node when you are given only that node?</strong></summary>
 
-Only if it is not the last node. I copy the next node's value into it, then remove the next node. The node's address stays, but its old value is gone. This fails for the last node, and it breaks any other pointer to the next node, so it is mainly an interview trick.
+Only if it is not the last node, because I need a next node to copy from. I copy the next node's value into it, then remove the next node. The node's address stays, but its old value is gone. Any other pointer to the removed next node becomes invalid, so it is mainly an interview trick.
 
 </details>

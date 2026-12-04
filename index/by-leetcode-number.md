@@ -9,133 +9,1011 @@ Use this to check whether a LeetCode problem is solved in this guide.
 | 1 | [Two Sum](../00-start-here/05-how-to-solve-any-problem.md#p1-two-sum-leetcode-1-easy) | Easy | Hash map lookup |
 | 2 | [Add Two Numbers](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p12-add-two-numbers-leetcode-2-medium) | Medium | Linked list manipulation |
 | 3 | [Longest Substring Without Repeating Characters](../05-core-patterns/05-sliding-window-variable.md#p3-longest-substring-without-repeating-characters-leetcode-3-medium) | Medium | Variable sliding window |
+| 4 | [Median of Two Sorted Arrays](../04-sorting-searching/06-binary-search-basics.md#p20-median-of-two-sorted-arrays-leetcode-4-hard) | Hard | Binary search on index |
+| 5 | [Longest Palindromic Substring](../10-string-algorithms/01-palindromes-and-manacher.md#p3-longest-palindromic-substring-leetcode-5-medium) | Medium | Expand around center |
 | 6 | [Zigzag Conversion](../02-arrays-strings-hashing/02-strings-from-zero.md#p12-zigzag-conversion-leetcode-6-medium) | Medium | Simulation |
+| 7 | [Reverse Integer](../11-math-geometry-games/01-number-basics.md#p9-reverse-integer-leetcode-7-medium) | Medium | Number theory |
 | 8 | [String to Integer (atoi)](../02-arrays-strings-hashing/02-strings-from-zero.md#p11-string-to-integer-atoi-leetcode-8-medium) | Medium | String manipulation |
+| 9 | [Palindrome Number](../11-math-geometry-games/01-number-basics.md#p2-palindrome-number-leetcode-9-easy) | Easy | Number theory |
+| 10 | [Regular Expression Matching](../09-dynamic-programming/07-lcs-and-edit-distance.md#p12-regular-expression-matching-leetcode-10-hard) | Hard | LCS DP |
+| 11 | [Container With Most Water](../05-core-patterns/01-two-pointers-opposite-ends.md#p10-container-with-most-water-leetcode-11-medium) | Medium | Two pointers: opposite ends |
 | 12 | [Integer to Roman](../02-arrays-strings-hashing/02-strings-from-zero.md#p10-integer-to-roman-leetcode-12-medium) | Medium | Greedy |
 | 13 | [Roman to Integer](../02-arrays-strings-hashing/02-strings-from-zero.md#p6-roman-to-integer-leetcode-13-easy) | Easy | String manipulation |
 | 14 | [Longest Common Prefix](../02-arrays-strings-hashing/02-strings-from-zero.md#p4-longest-common-prefix-leetcode-14-easy) | Easy | String manipulation |
+| 15 | [3Sum](../05-core-patterns/01-two-pointers-opposite-ends.md#p4-3sum-leetcode-15-medium) | Medium | Two pointers: opposite ends |
+| 16 | [3Sum Closest](../05-core-patterns/01-two-pointers-opposite-ends.md#p5-3sum-closest-leetcode-16-medium) | Medium | Two pointers: opposite ends |
+| 17 | [Letter Combinations of a Phone Number](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p1-letter-combinations-of-a-phone-number-leetcode-17-medium) | Medium | Backtracking: combinations |
+| 18 | [4Sum](../05-core-patterns/01-two-pointers-opposite-ends.md#p8-4sum-leetcode-18-medium) | Medium | Two pointers: opposite ends |
 | 19 | [Remove Nth Node From End of List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p9-remove-nth-node-from-end-of-list-leetcode-19-medium) | Medium | Two pointers: same direction |
 | 20 | [Valid Parentheses](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p1-valid-parentheses-leetcode-20-easy) | Easy | Stack simulation |
 | 21 | [Merge Two Sorted Lists](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p4-merge-two-sorted-lists-leetcode-21-easy) | Easy | Linked list manipulation |
+| 22 | [Generate Parentheses](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p8-generate-parentheses-leetcode-22-medium) | Medium | Backtracking: constraint search |
+| 23 | [Merge k Sorted Lists](../05-core-patterns/16-k-way-merge.md#p1-merge-k-sorted-lists-leetcode-23-hard) | Hard | K-way merge |
+| 24 | [Swap Nodes in Pairs](../05-core-patterns/11-in-place-linked-list-reversal.md#p2-swap-nodes-in-pairs-leetcode-24-medium) | Medium | In-place linked list reversal |
+| 25 | [Reverse Nodes in k-Group](../05-core-patterns/11-in-place-linked-list-reversal.md#p5-reverse-nodes-in-k-group-leetcode-25-hard) | Hard | In-place linked list reversal |
+| 26 | [Remove Duplicates from Sorted Array](../05-core-patterns/02-two-pointers-same-direction.md#p3-remove-duplicates-from-sorted-array-leetcode-26-easy) | Easy | Two pointers: same direction, In-place array manipulation |
+| 27 | [Remove Element](../05-core-patterns/02-two-pointers-same-direction.md#p1-remove-element-leetcode-27-easy) | Easy | Two pointers: same direction, In-place array manipulation |
+| 28 | [Find the Index of the First Occurrence in a String](../10-string-algorithms/02-kmp.md#p1-find-the-index-of-the-first-occurrence-in-a-string-leetcode-28-easy) | Easy | KMP |
+| 29 | [Divide Two Integers](../05-core-patterns/17-bit-manipulation.md#p17-divide-two-integers-leetcode-29-medium) | Medium | Bit manipulation |
+| 30 | [Substring with Concatenation of All Words](../05-core-patterns/04-sliding-window-fixed.md#p13-substring-with-concatenation-of-all-words-leetcode-30-hard) | Hard | Fixed sliding window, Hash map lookup |
+| 31 | [Next Permutation](../02-arrays-strings-hashing/01-arrays-from-zero.md#p10-next-permutation-leetcode-31-medium) | Medium | In-place array manipulation |
+| 32 | [Longest Valid Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p19-longest-valid-parentheses-leetcode-32-hard) | Hard | Stack simulation |
+| 33 | [Search in Rotated Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p13-search-in-rotated-sorted-array-leetcode-33-medium) | Medium | Binary search on index |
+| 34 | [Find First and Last Position of Element in Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p9-find-first-and-last-position-of-element-in-sorted-array-leetcode-34-medium) | Medium | Binary search on index |
+| 35 | [Search Insert Position](../04-sorting-searching/06-binary-search-basics.md#p3-search-insert-position-leetcode-35-easy) | Easy | Binary search on index |
+| 36 | [Valid Sudoku](../02-arrays-strings-hashing/04-hashing-patterns.md#p11-valid-sudoku-leetcode-36-medium) | Medium | Hash map lookup, Matrix traversal |
+| 37 | [Sudoku Solver](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p11-sudoku-solver-leetcode-37-hard) | Hard | Backtracking: constraint search |
 | 38 | [Count and Say](../02-arrays-strings-hashing/02-strings-from-zero.md#p13-count-and-say-leetcode-38-medium) | Medium | Run-length grouping |
+| 39 | [Combination Sum](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p5-combination-sum-leetcode-39-medium) | Medium | Backtracking: combinations |
+| 40 | [Combination Sum II](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p6-combination-sum-ii-leetcode-40-medium) | Medium | Backtracking: combinations |
+| 41 | [First Missing Positive](../05-core-patterns/10-cyclic-sort.md#p7-first-missing-positive-leetcode-41-hard) | Hard | Cyclic sort |
+| 42 | [Trapping Rain Water](../05-core-patterns/01-two-pointers-opposite-ends.md#p13-trapping-rain-water-leetcode-42-hard) | Hard | Two pointers: opposite ends |
 | 43 | [Multiply Strings](../02-arrays-strings-hashing/02-strings-from-zero.md#p15-multiply-strings-leetcode-43-medium) | Medium | String manipulation |
+| 44 | [Wildcard Matching](../09-dynamic-programming/07-lcs-and-edit-distance.md#p11-wildcard-matching-leetcode-44-hard) | Hard | LCS DP |
+| 45 | [Jump Game II](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p7-jump-game-ii-leetcode-45-medium) | Medium | Greedy reach extension |
+| 46 | [Permutations](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p2-permutations-leetcode-46-medium) | Medium | Backtracking: permutations |
+| 47 | [Permutations II](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p7-permutations-ii-leetcode-47-medium) | Medium | Backtracking: permutations |
+| 48 | [Rotate Image](../02-arrays-strings-hashing/05-matrix-problems.md#p7-rotate-image-leetcode-48-medium) | Medium | In-place array manipulation |
+| 49 | [Group Anagrams](../02-arrays-strings-hashing/04-hashing-patterns.md#p9-group-anagrams-leetcode-49-medium) | Medium | Group by key |
+| 50 | [Pow(x, n)](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p8-powx-n-leetcode-50-medium) | Medium | Recursion, Divide and conquer |
+| 51 | [N-Queens](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p9-n-queens-leetcode-51-hard) | Hard | Backtracking: constraint search |
+| 52 | [N-Queens II](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p10-n-queens-ii-leetcode-52-hard) | Hard | Backtracking: constraint search, Bit manipulation |
+| 53 | [Maximum Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p1-maximum-subarray-leetcode-53-medium) | Medium | Kadane |
+| 54 | [Spiral Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p5-spiral-matrix-leetcode-54-medium) | Medium | Matrix traversal |
+| 55 | [Jump Game](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p6-jump-game-leetcode-55-medium) | Medium | Greedy reach extension |
+| 56 | [Merge Intervals](../05-core-patterns/09-merge-intervals.md#p2-merge-intervals-leetcode-56-medium) | Medium | Merge intervals |
+| 57 | [Insert Interval](../05-core-patterns/09-merge-intervals.md#p3-insert-interval-leetcode-57-medium) | Medium | Merge intervals |
 | 58 | [Length of Last Word](../02-arrays-strings-hashing/02-strings-from-zero.md#p5-length-of-last-word-leetcode-58-easy) | Easy | String manipulation |
+| 59 | [Spiral Matrix II](../02-arrays-strings-hashing/05-matrix-problems.md#p6-spiral-matrix-ii-leetcode-59-medium) | Medium | Matrix traversal, Array simulation |
+| 60 | [Permutation Sequence](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p9-permutation-sequence-leetcode-60-hard) | Hard | K-th by counting |
+| 61 | [Rotate List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p7-rotate-list-leetcode-61-medium) | Medium | Linked list manipulation |
+| 62 | [Unique Paths](../09-dynamic-programming/03-grid-dp.md#p1-unique-paths-leetcode-62-medium) | Medium | Grid DP |
+| 63 | [Unique Paths II](../09-dynamic-programming/03-grid-dp.md#p2-unique-paths-ii-leetcode-63-medium) | Medium | Grid DP |
+| 64 | [Minimum Path Sum](../09-dynamic-programming/03-grid-dp.md#p3-minimum-path-sum-leetcode-64-medium) | Medium | Grid DP |
+| 65 | [Valid Number](../10-string-algorithms/08-finite-automata-and-regex.md#p2-valid-number-leetcode-65-hard) | Hard | Finite automaton, State machine parsing |
+| 66 | [Plus One](../02-arrays-strings-hashing/01-arrays-from-zero.md#p2-plus-one-leetcode-66-easy) | Easy | Array simulation |
 | 67 | [Add Binary](../02-arrays-strings-hashing/02-strings-from-zero.md#p7-add-binary-leetcode-67-easy) | Easy | String manipulation |
 | 68 | [Text Justification](../02-arrays-strings-hashing/02-strings-from-zero.md#p17-text-justification-leetcode-68-hard) | Hard | Greedy, Simulation |
+| 69 | [Sqrt(x)](../04-sorting-searching/06-binary-search-basics.md#p6-sqrtx-leetcode-69-easy) | Easy | Binary search on answer |
+| 70 | [Climbing Stairs](../09-dynamic-programming/02-one-dimensional-dp.md#p1-climbing-stairs-leetcode-70-easy) | Easy | 1D DP |
 | 71 | [Simplify Path](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p11-simplify-path-leetcode-71-medium) | Medium | Stack simulation, String parsing |
+| 72 | [Edit Distance](../09-dynamic-programming/07-lcs-and-edit-distance.md#p7-edit-distance-leetcode-72-medium) | Medium | LCS DP |
+| 73 | [Set Matrix Zeroes](../02-arrays-strings-hashing/05-matrix-problems.md#p8-set-matrix-zeroes-leetcode-73-medium) | Medium | In-place array manipulation |
+| 74 | [Search a 2D Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p11-search-a-2d-matrix-leetcode-74-medium) | Medium | Binary search on index |
+| 75 | [Sort Colors](../04-sorting-searching/03-quick-sort-and-quickselect.md#p2-sort-colors-leetcode-75-medium) | Medium | In-place array manipulation |
 | 76 | [Minimum Window Substring](../05-core-patterns/05-sliding-window-variable.md#p7-minimum-window-substring-leetcode-76-hard) | Hard | Variable sliding window |
+| 77 | [Combinations](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p3-combinations-leetcode-77-medium) | Medium | Backtracking: combinations |
+| 78 | [Subsets](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p2-subsets-leetcode-78-medium) | Medium | Backtracking: subsets |
+| 79 | [Word Search](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p2-word-search-leetcode-79-medium) | Medium | Backtracking: constraint search |
+| 80 | [Remove Duplicates from Sorted Array II](../05-core-patterns/02-two-pointers-same-direction.md#p8-remove-duplicates-from-sorted-array-ii-leetcode-80-medium) | Medium | Two pointers: same direction, In-place array manipulation |
+| 81 | [Search in Rotated Sorted Array II](../04-sorting-searching/06-binary-search-basics.md#p16-search-in-rotated-sorted-array-ii-leetcode-81-medium) | Medium | Binary search on index |
 | 82 | [Remove Duplicates from Sorted List II](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p8-remove-duplicates-from-sorted-list-ii-leetcode-82-medium) | Medium | Linked list manipulation |
 | 83 | [Remove Duplicates from Sorted List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p3-remove-duplicates-from-sorted-list-leetcode-83-easy) | Easy | Linked list manipulation |
+| 84 | [Largest Rectangle in Histogram](../05-core-patterns/12-monotonic-stack.md#p15-largest-rectangle-in-histogram-leetcode-84-hard) | Hard | Monotonic stack |
+| 85 | [Maximal Rectangle](../05-core-patterns/12-monotonic-stack.md#p16-maximal-rectangle-leetcode-85-hard) | Hard | Monotonic stack |
 | 86 | [Partition List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p11-partition-list-leetcode-86-medium) | Medium | Linked list manipulation |
+| 87 | [Scramble String](../09-dynamic-programming/09-interval-dp.md#p9-scramble-string-leetcode-87-hard) | Hard | Interval DP |
+| 88 | [Merge Sorted Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p4-merge-sorted-array-leetcode-88-easy) | Easy | In-place array manipulation, Two pointers: same direction |
+| 89 | [Gray Code](../05-core-patterns/17-bit-manipulation.md#p14-gray-code-leetcode-89-medium) | Medium | Bit manipulation |
+| 90 | [Subsets II](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p4-subsets-ii-leetcode-90-medium) | Medium | Backtracking: subsets |
+| 91 | [Decode Ways](../09-dynamic-programming/02-one-dimensional-dp.md#p7-decode-ways-leetcode-91-medium) | Medium | 1D DP |
+| 92 | [Reverse Linked List II](../05-core-patterns/11-in-place-linked-list-reversal.md#p3-reverse-linked-list-ii-leetcode-92-medium) | Medium | In-place linked list reversal |
+| 93 | [Restore IP Addresses](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p4-restore-ip-addresses-leetcode-93-medium) | Medium | Backtracking: constraint search |
+| 94 | [Binary Tree Inorder Traversal](../07-trees/02-tree-traversals.md#p2-binary-tree-inorder-traversal-leetcode-94-easy) | Easy | Tree DFS, Stack simulation |
+| 95 | [Unique Binary Search Trees II](../07-trees/06-bst-from-zero.md#p14-unique-binary-search-trees-ii-leetcode-95-medium) | Medium | Recursion, Tree construction |
+| 96 | [Unique Binary Search Trees](../07-trees/06-bst-from-zero.md#p13-unique-binary-search-trees-leetcode-96-medium) | Medium | Counting DP |
+| 97 | [Interleaving String](../09-dynamic-programming/07-lcs-and-edit-distance.md#p8-interleaving-string-leetcode-97-medium) | Medium | LCS DP, Grid DP |
+| 98 | [Validate Binary Search Tree](../07-trees/06-bst-from-zero.md#p6-validate-binary-search-tree-leetcode-98-medium) | Medium | BST property |
+| 99 | [Recover Binary Search Tree](../07-trees/06-bst-from-zero.md#p12-recover-binary-search-tree-leetcode-99-medium) | Medium | BST property |
+| 100 | [Same Tree](../07-trees/03-tree-dfs-problems.md#p2-same-tree-leetcode-100-easy) | Easy | Tree DFS |
+| 101 | [Symmetric Tree](../07-trees/03-tree-dfs-problems.md#p4-symmetric-tree-leetcode-101-easy) | Easy | Tree DFS |
+| 102 | [Binary Tree Level Order Traversal](../07-trees/04-tree-bfs-problems.md#p2-binary-tree-level-order-traversal-leetcode-102-medium) | Medium | Tree BFS |
+| 103 | [Binary Tree Zigzag Level Order Traversal](../07-trees/04-tree-bfs-problems.md#p7-binary-tree-zigzag-level-order-traversal-leetcode-103-medium) | Medium | Tree BFS |
+| 104 | [Maximum Depth of Binary Tree](../07-trees/03-tree-dfs-problems.md#p1-maximum-depth-of-binary-tree-leetcode-104-easy) | Easy | Tree DFS |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p3-construct-binary-tree-from-preorder-and-inorder-traversal-leetcode-105-medium) | Medium | Tree construction, Divide and conquer |
+| 106 | [Construct Binary Tree from Inorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p4-construct-binary-tree-from-inorder-and-postorder-traversal-leetcode-106-medium) | Medium | Tree construction, Divide and conquer |
+| 107 | [Binary Tree Level Order Traversal II](../07-trees/04-tree-bfs-problems.md#p3-binary-tree-level-order-traversal-ii-leetcode-107-medium) | Medium | Tree BFS |
+| 108 | [Convert Sorted Array to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p1-convert-sorted-array-to-binary-search-tree-leetcode-108-easy) | Easy | Tree construction, Divide and conquer |
+| 109 | [Convert Sorted List to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p5-convert-sorted-list-to-binary-search-tree-leetcode-109-medium) | Medium | Tree construction, Linked list manipulation |
+| 110 | [Balanced Binary Tree](../07-trees/03-tree-dfs-problems.md#p12-balanced-binary-tree-leetcode-110-easy) | Easy | Tree DFS |
+| 111 | [Minimum Depth of Binary Tree](../07-trees/03-tree-dfs-problems.md#p5-minimum-depth-of-binary-tree-leetcode-111-easy) | Easy | Tree DFS |
+| 112 | [Path Sum](../07-trees/03-tree-dfs-problems.md#p7-path-sum-leetcode-112-easy) | Easy | Tree DFS |
+| 113 | [Path Sum II](../07-trees/03-tree-dfs-problems.md#p15-path-sum-ii-leetcode-113-medium) | Medium | Tree DFS |
+| 114 | [Flatten Binary Tree to Linked List](../07-trees/03-tree-dfs-problems.md#p21-flatten-binary-tree-to-linked-list-leetcode-114-medium) | Medium | Tree DFS, Linked list manipulation |
+| 115 | [Distinct Subsequences](../09-dynamic-programming/07-lcs-and-edit-distance.md#p10-distinct-subsequences-leetcode-115-hard) | Hard | LCS DP |
+| 116 | [Populating Next Right Pointers in Each Node](../07-trees/04-tree-bfs-problems.md#p8-populating-next-right-pointers-in-each-node-leetcode-116-medium) | Medium | Tree BFS |
+| 117 | [Populating Next Right Pointers in Each Node II](../07-trees/04-tree-bfs-problems.md#p9-populating-next-right-pointers-in-each-node-ii-leetcode-117-medium) | Medium | Tree BFS |
+| 118 | [Pascal's Triangle](../11-math-geometry-games/04-combinatorics.md#p1-pascals-triangle-leetcode-118-easy) | Easy | Combinatorics |
+| 119 | [Pascal's Triangle II](../11-math-geometry-games/04-combinatorics.md#p2-pascals-triangle-ii-leetcode-119-easy) | Easy | Combinatorics |
+| 120 | [Triangle](../09-dynamic-programming/03-grid-dp.md#p4-triangle-leetcode-120-medium) | Medium | Grid DP |
+| 121 | [Best Time to Buy and Sell Stock](../02-arrays-strings-hashing/01-arrays-from-zero.md#p5-best-time-to-buy-and-sell-stock-leetcode-121-easy) | Easy | Prefix and suffix scan |
+| 122 | [Best Time to Buy and Sell Stock II](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p5-best-time-to-buy-and-sell-stock-ii-leetcode-122-medium) | Medium | Greedy |
+| 123 | [Best Time to Buy and Sell Stock III](../09-dynamic-programming/10-state-machine-dp.md#p5-best-time-to-buy-and-sell-stock-iii-leetcode-123-hard) | Hard | State machine DP |
+| 124 | [Binary Tree Maximum Path Sum](../07-trees/03-tree-dfs-problems.md#p26-binary-tree-maximum-path-sum-leetcode-124-hard) | Hard | Tree DFS |
+| 125 | [Valid Palindrome](../05-core-patterns/01-two-pointers-opposite-ends.md#p1-valid-palindrome-leetcode-125-easy) | Easy | Two pointers: opposite ends |
+| 126 | [Word Ladder II](../08-graphs/04-bfs-shortest-path-patterns.md#p19-word-ladder-ii-leetcode-126-hard) | Hard | BFS shortest path, Graph DFS |
+| 127 | [Word Ladder](../08-graphs/04-bfs-shortest-path-patterns.md#p10-word-ladder-leetcode-127-hard) | Hard | Bidirectional BFS |
+| 128 | [Longest Consecutive Sequence](../02-arrays-strings-hashing/04-hashing-patterns.md#p10-longest-consecutive-sequence-leetcode-128-medium) | Medium | Hash map lookup |
+| 129 | [Sum Root to Leaf Numbers](../07-trees/03-tree-dfs-problems.md#p16-sum-root-to-leaf-numbers-leetcode-129-medium) | Medium | Tree DFS |
+| 130 | [Surrounded Regions](../08-graphs/03-grid-graphs.md#p8-surrounded-regions-leetcode-130-medium) | Medium | Grid DFS or BFS |
+| 131 | [Palindrome Partitioning](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p3-palindrome-partitioning-leetcode-131-medium) | Medium | Backtracking: constraint search |
+| 132 | [Palindrome Partitioning II](../09-dynamic-programming/08-palindrome-dp.md#p3-palindrome-partitioning-ii-leetcode-132-hard) | Hard | Palindrome DP |
+| 133 | [Clone Graph](../08-graphs/02-bfs-and-dfs.md#p5-clone-graph-leetcode-133-medium) | Medium | Graph DFS, Hash map lookup |
+| 134 | [Gas Station](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p8-gas-station-leetcode-134-medium) | Medium | Greedy |
+| 135 | [Candy](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p14-candy-leetcode-135-hard) | Hard | Greedy, Prefix and suffix scan |
+| 136 | [Single Number](../05-core-patterns/17-bit-manipulation.md#p1-single-number-leetcode-136-easy) | Easy | Bit manipulation |
+| 137 | [Single Number II](../05-core-patterns/17-bit-manipulation.md#p11-single-number-ii-leetcode-137-medium) | Medium | Bit manipulation |
+| 138 | [Copy List with Random Pointer](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p9-copy-list-with-random-pointer-leetcode-138-medium) | Medium | Hash map lookup, Linked list manipulation |
+| 139 | [Word Break](../09-dynamic-programming/02-one-dimensional-dp.md#p10-word-break-leetcode-139-medium) | Medium | 1D DP |
+| 140 | [Word Break II](../09-dynamic-programming/02-one-dimensional-dp.md#p17-word-break-ii-leetcode-140-hard) | Hard | 1D DP |
 | 141 | [Linked List Cycle](../05-core-patterns/03-fast-and-slow-pointers.md#p2-linked-list-cycle-leetcode-141-easy) | Easy | Fast and slow pointers |
 | 142 | [Linked List Cycle II](../05-core-patterns/03-fast-and-slow-pointers.md#p6-linked-list-cycle-ii-leetcode-142-medium) | Medium | Fast and slow pointers |
 | 143 | [Reorder List](../05-core-patterns/03-fast-and-slow-pointers.md#p9-reorder-list-leetcode-143-medium) | Medium | Fast and slow pointers, In-place linked list reversal |
+| 144 | [Binary Tree Preorder Traversal](../07-trees/02-tree-traversals.md#p1-binary-tree-preorder-traversal-leetcode-144-easy) | Easy | Tree DFS, Stack simulation |
+| 145 | [Binary Tree Postorder Traversal](../07-trees/02-tree-traversals.md#p3-binary-tree-postorder-traversal-leetcode-145-easy) | Easy | Tree DFS, Stack simulation |
+| 146 | [LRU Cache](../13-design-problems/01-lru-and-lfu-cache.md#p1-lru-cache-leetcode-146-medium) | Medium | Design: hash map plus linked list |
+| 147 | [Insertion Sort List](../04-sorting-searching/01-elementary-sorts.md#p4-insertion-sort-list-leetcode-147-medium) | Medium | Linked list manipulation, Sorting |
+| 148 | [Sort List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p11-sort-list-leetcode-148-medium) | Medium | Divide and conquer, Linked list manipulation |
+| 149 | [Max Points on a Line](../11-math-geometry-games/07-computational-geometry.md#p11-max-points-on-a-line-leetcode-149-hard) | Hard | Geometry, Group by key |
+| 150 | [Evaluate Reverse Polish Notation](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p8-evaluate-reverse-polish-notation-leetcode-150-medium) | Medium | Stack simulation |
 | 151 | [Reverse Words in a String](../02-arrays-strings-hashing/02-strings-from-zero.md#p9-reverse-words-in-a-string-leetcode-151-medium) | Medium | Two pointers: same direction |
+| 152 | [Maximum Product Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p4-maximum-product-subarray-leetcode-152-medium) | Medium | Kadane |
+| 153 | [Find Minimum in Rotated Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p12-find-minimum-in-rotated-sorted-array-leetcode-153-medium) | Medium | Binary search on index |
+| 154 | [Find Minimum in Rotated Sorted Array II](../04-sorting-searching/06-binary-search-basics.md#p18-find-minimum-in-rotated-sorted-array-ii-leetcode-154-hard) | Hard | Binary search on index |
 | 155 | [Min Stack](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p10-min-stack-leetcode-155-medium) | Medium | Design: data structure |
 | 159 | [Longest Substring with At Most Two Distinct Characters](../05-core-patterns/05-sliding-window-variable.md#p11-longest-substring-with-at-most-two-distinct-characters-leetcode-159-medium-premium) | Medium (Premium) | Variable sliding window |
 | 160 | [Intersection of Two Linked Lists](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p5-intersection-of-two-linked-lists-leetcode-160-easy) | Easy | Two pointers: same direction |
+| 162 | [Find Peak Element](../04-sorting-searching/06-binary-search-basics.md#p11-find-peak-element-leetcode-162-medium) | Medium | Binary search on index |
+| 164 | [Maximum Gap](../04-sorting-searching/04-non-comparison-sorts.md#p4-maximum-gap-leetcode-164-medium) | Medium | Counting or bucket sort, Pigeonhole principle |
 | 165 | [Compare Version Numbers](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p6-compare-version-numbers-leetcode-165-medium) | Medium | String parsing |
+| 166 | [Fraction to Recurring Decimal](../11-math-geometry-games/01-number-basics.md#p11-fraction-to-recurring-decimal-leetcode-166-medium) | Medium | Simulation, Hash map lookup |
+| 167 | [Two Sum II - Input Array Is Sorted](../05-core-patterns/01-two-pointers-opposite-ends.md#p3-two-sum-ii---input-array-is-sorted-leetcode-167-medium) | Medium | Two pointers: opposite ends |
+| 168 | [Excel Sheet Column Title](../11-math-geometry-games/01-number-basics.md#p5-excel-sheet-column-title-leetcode-168-easy) | Easy | Number theory |
+| 169 | [Majority Element](../02-arrays-strings-hashing/01-arrays-from-zero.md#p6-majority-element-leetcode-169-easy) | Easy | Boyer-Moore voting |
+| 171 | [Excel Sheet Column Number](../11-math-geometry-games/01-number-basics.md#p4-excel-sheet-column-number-leetcode-171-easy) | Easy | Number theory |
+| 172 | [Factorial Trailing Zeroes](../11-math-geometry-games/01-number-basics.md#p10-factorial-trailing-zeroes-leetcode-172-medium) | Medium | Number theory |
+| 173 | [Binary Search Tree Iterator](../13-design-problems/03-iterators.md#p5-binary-search-tree-iterator-leetcode-173-medium) | Medium | Design: iterator |
+| 174 | [Dungeon Game](../09-dynamic-programming/03-grid-dp.md#p9-dungeon-game-leetcode-174-hard) | Hard | Grid DP |
+| 179 | [Largest Number](../04-sorting-searching/05-custom-sorting.md#p6-largest-number-leetcode-179-medium) | Medium | Sorting with custom order |
+| 187 | [Repeated DNA Sequences](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p1-repeated-dna-sequences-leetcode-187-medium) | Medium | Rolling hash |
+| 188 | [Best Time to Buy and Sell Stock IV](../09-dynamic-programming/10-state-machine-dp.md#p6-best-time-to-buy-and-sell-stock-iv-leetcode-188-hard) | Hard | State machine DP |
+| 189 | [Rotate Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p7-rotate-array-leetcode-189-medium) | Medium | In-place array manipulation |
+| 190 | [Reverse Bits](../05-core-patterns/17-bit-manipulation.md#p6-reverse-bits-leetcode-190-easy) | Easy | Bit manipulation |
+| 191 | [Number of 1 Bits](../05-core-patterns/17-bit-manipulation.md#p2-number-of-1-bits-leetcode-191-easy) | Easy | Bit manipulation |
+| 198 | [House Robber](../09-dynamic-programming/02-one-dimensional-dp.md#p4-house-robber-leetcode-198-medium) | Medium | 1D DP |
+| 199 | [Binary Tree Right Side View](../07-trees/04-tree-bfs-problems.md#p5-binary-tree-right-side-view-leetcode-199-medium) | Medium | Tree BFS |
+| 200 | [Number of Islands](../08-graphs/03-grid-graphs.md#p3-number-of-islands-leetcode-200-medium) | Medium | Grid DFS or BFS |
+| 201 | [Bitwise AND of Numbers Range](../05-core-patterns/17-bit-manipulation.md#p12-bitwise-and-of-numbers-range-leetcode-201-medium) | Medium | Bit manipulation |
 | 202 | [Happy Number](../05-core-patterns/03-fast-and-slow-pointers.md#p3-happy-number-leetcode-202-easy) | Easy | Fast and slow pointers |
 | 203 | [Remove Linked List Elements](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p2-remove-linked-list-elements-leetcode-203-easy) | Easy | Linked list manipulation |
+| 204 | [Count Primes](../11-math-geometry-games/02-primes-and-sieve.md#p1-count-primes-leetcode-204-medium) | Medium | Number theory |
+| 205 | [Isomorphic Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p6-isomorphic-strings-leetcode-205-easy) | Easy | Hash map lookup |
+| 206 | [Reverse Linked List](../05-core-patterns/11-in-place-linked-list-reversal.md#p1-reverse-linked-list-leetcode-206-easy) | Easy | In-place linked list reversal |
+| 207 | [Course Schedule](../08-graphs/06-topological-sort.md#p1-course-schedule-leetcode-207-medium) | Medium | Topological sort |
+| 208 | [Implement Trie (Prefix Tree)](../07-trees/13-trie.md#p1-implement-trie-prefix-tree-leetcode-208-medium) | Medium | Trie, Data structure implementation |
 | 209 | [Minimum Size Subarray Sum](../05-core-patterns/05-sliding-window-variable.md#p2-minimum-size-subarray-sum-leetcode-209-medium) | Medium | Variable sliding window |
+| 210 | [Course Schedule II](../08-graphs/06-topological-sort.md#p2-course-schedule-ii-leetcode-210-medium) | Medium | Topological sort |
+| 211 | [Design Add and Search Words Data Structure](../07-trees/13-trie.md#p5-design-add-and-search-words-data-structure-leetcode-211-medium) | Medium | Trie, Tree DFS |
+| 212 | [Word Search II](../07-trees/13-trie.md#p9-word-search-ii-leetcode-212-hard) | Hard | Trie, Backtracking: constraint search |
+| 213 | [House Robber II](../09-dynamic-programming/02-one-dimensional-dp.md#p5-house-robber-ii-leetcode-213-medium) | Medium | 1D DP |
+| 214 | [Shortest Palindrome](../10-string-algorithms/01-palindromes-and-manacher.md#p6-shortest-palindrome-leetcode-214-hard) | Hard | Manacher |
+| 215 | [Kth Largest Element in an Array](../04-sorting-searching/03-quick-sort-and-quickselect.md#p4-kth-largest-element-in-an-array-leetcode-215-medium) | Medium | Quickselect |
+| 216 | [Combination Sum III](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p4-combination-sum-iii-leetcode-216-medium) | Medium | Backtracking: combinations |
+| 217 | [Contains Duplicate](../02-arrays-strings-hashing/04-hashing-patterns.md#p1-contains-duplicate-leetcode-217-easy) | Easy | Hash map lookup |
+| 218 | [The Skyline Problem](../05-core-patterns/07-difference-array-and-sweep-line.md#p15-the-skyline-problem-leetcode-218-hard) | Hard | Sweep line, Ordered set |
+| 219 | [Contains Duplicate II](../02-arrays-strings-hashing/04-hashing-patterns.md#p2-contains-duplicate-ii-leetcode-219-easy) | Easy | Hash map lookup |
 | 220 | [Contains Duplicate III](../07-trees/07-avl-tree.md#p8-contains-duplicate-iii-leetcode-220-hard) | Hard | Fixed sliding window, Ordered set |
+| 221 | [Maximal Square](../09-dynamic-programming/03-grid-dp.md#p6-maximal-square-leetcode-221-medium) | Medium | Grid DP |
+| 222 | [Count Complete Tree Nodes](../07-trees/01-binary-tree-from-zero.md#p5-count-complete-tree-nodes-leetcode-222-medium) | Medium | Tree DFS |
+| 223 | [Rectangle Area](../11-math-geometry-games/07-computational-geometry.md#p3-rectangle-area-leetcode-223-medium) | Medium | Geometry |
+| 224 | [Basic Calculator](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p16-basic-calculator-leetcode-224-hard) | Hard | Expression parsing |
 | 225 | [Implement Stack using Queues](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p5-implement-stack-using-queues-leetcode-225-easy) | Easy | Design: data structure |
+| 226 | [Invert Binary Tree](../07-trees/03-tree-dfs-problems.md#p3-invert-binary-tree-leetcode-226-easy) | Easy | Tree DFS |
+| 227 | [Basic Calculator II](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p13-basic-calculator-ii-leetcode-227-medium) | Medium | Expression parsing |
+| 228 | [Summary Ranges](../02-arrays-strings-hashing/01-arrays-from-zero.md#p3-summary-ranges-leetcode-228-easy) | Easy | Run-length grouping |
+| 229 | [Majority Element II](../02-arrays-strings-hashing/01-arrays-from-zero.md#p9-majority-element-ii-leetcode-229-medium) | Medium | Boyer-Moore voting |
+| 230 | [Kth Smallest Element in a BST](../07-trees/06-bst-from-zero.md#p7-kth-smallest-element-in-a-bst-leetcode-230-medium) | Medium | BST property, Stack simulation |
+| 231 | [Power of Two](../05-core-patterns/17-bit-manipulation.md#p3-power-of-two-leetcode-231-easy) | Easy | Bit manipulation |
 | 232 | [Implement Queue using Stacks](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p4-implement-queue-using-stacks-leetcode-232-easy) | Easy | Design: data structure |
+| 233 | [Number of Digit One](../09-dynamic-programming/13-digit-dp.md#p5-number-of-digit-one-leetcode-233-hard) | Hard | Digit DP |
 | 234 | [Palindrome Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p4-palindrome-linked-list-leetcode-234-easy) | Easy | Fast and slow pointers, In-place linked list reversal |
+| 235 | [Lowest Common Ancestor of a Binary Search Tree](../07-trees/06-bst-from-zero.md#p9-lowest-common-ancestor-of-a-binary-search-tree-leetcode-235-medium) | Medium | BST property, Lowest common ancestor |
+| 236 | [Lowest Common Ancestor of a Binary Tree](../07-trees/03-tree-dfs-problems.md#p19-lowest-common-ancestor-of-a-binary-tree-leetcode-236-medium) | Medium | Tree DFS, Lowest common ancestor |
 | 237 | [Delete Node in a Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p7-delete-node-in-a-linked-list-leetcode-237-medium) | Medium | Linked list manipulation |
+| 238 | [Product of Array Except Self](../02-arrays-strings-hashing/01-arrays-from-zero.md#p8-product-of-array-except-self-leetcode-238-medium) | Medium | Prefix and suffix scan |
+| 239 | [Sliding Window Maximum](../05-core-patterns/13-monotonic-queue.md#p1-sliding-window-maximum-leetcode-239-hard) | Hard | Monotonic queue, Fixed sliding window |
+| 240 | [Search a 2D Matrix II](../02-arrays-strings-hashing/05-matrix-problems.md#p12-search-a-2d-matrix-ii-leetcode-240-medium) | Medium | Candidate elimination |
+| 241 | [Different Ways to Add Parentheses](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p3-different-ways-to-add-parentheses-leetcode-241-medium) | Medium | Divide and conquer |
 | 242 | [Valid Anagram](../02-arrays-strings-hashing/02-strings-from-zero.md#p2-valid-anagram-leetcode-242-easy) | Easy | Frequency counting |
+| 249 | [Group Shifted Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p14-group-shifted-strings-leetcode-249-medium-premium) | Medium (Premium) | Group by key |
+| 251 | [Flatten 2D Vector](../13-design-problems/03-iterators.md#p2-flatten-2d-vector-leetcode-251-medium-premium) | Medium (Premium) | Design: iterator |
+| 252 | [Meeting Rooms](../05-core-patterns/09-merge-intervals.md#p1-meeting-rooms-leetcode-252-easy-premium) | Easy (Premium) | Merge intervals |
+| 253 | [Meeting Rooms II](../05-core-patterns/07-difference-array-and-sweep-line.md#p8-meeting-rooms-ii-leetcode-253-medium-premium) | Medium (Premium) | Sweep line |
+| 256 | [Paint House](../09-dynamic-programming/10-state-machine-dp.md#p3-paint-house-leetcode-256-medium-premium) | Medium (Premium) | State machine DP |
+| 257 | [Binary Tree Paths](../07-trees/03-tree-dfs-problems.md#p8-binary-tree-paths-leetcode-257-easy) | Easy | Tree DFS |
+| 258 | [Add Digits](../11-math-geometry-games/01-number-basics.md#p3-add-digits-leetcode-258-easy) | Easy | Number theory |
+| 259 | [3Sum Smaller](../05-core-patterns/01-two-pointers-opposite-ends.md#p6-3sum-smaller-leetcode-259-medium-premium) | Medium (Premium) | Two pointers: opposite ends |
+| 260 | [Single Number III](../05-core-patterns/17-bit-manipulation.md#p10-single-number-iii-leetcode-260-medium) | Medium | Bit manipulation |
+| 261 | [Graph Valid Tree](../08-graphs/05-cycle-detection-and-bipartite.md#p2-graph-valid-tree-leetcode-261-medium-premium) | Medium (Premium) | Cycle detection |
+| 263 | [Ugly Number](../11-math-geometry-games/01-number-basics.md#p6-ugly-number-leetcode-263-easy) | Easy | Number theory |
+| 264 | [Ugly Number II](../05-core-patterns/16-k-way-merge.md#p4-ugly-number-ii-leetcode-264-medium) | Medium | K-way merge |
+| 265 | [Paint House II](../09-dynamic-programming/10-state-machine-dp.md#p7-paint-house-ii-leetcode-265-hard-premium) | Hard (Premium) | State machine DP |
+| 268 | [Missing Number](../05-core-patterns/10-cyclic-sort.md#p1-missing-number-leetcode-268-easy) | Easy | Cyclic sort |
+| 269 | [Alien Dictionary](../08-graphs/06-topological-sort.md#p7-alien-dictionary-leetcode-269-hard-premium) | Hard (Premium) | Topological sort |
+| 271 | [Encode and Decode Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p15-encode-and-decode-strings-leetcode-271-medium-premium) | Medium (Premium) | String parsing |
 | 273 | [Integer to English Words](../02-arrays-strings-hashing/02-strings-from-zero.md#p16-integer-to-english-words-leetcode-273-hard) | Hard | String manipulation |
+| 274 | [H-Index](../04-sorting-searching/04-non-comparison-sorts.md#p3-h-index-leetcode-274-medium) | Medium | Counting or bucket sort |
+| 277 | [Find the Celebrity](../05-core-patterns/23-interactive-problems.md#p2-find-the-celebrity-leetcode-277-medium-premium) | Medium (Premium) | Interactive problem, Candidate elimination |
+| 278 | [First Bad Version](../04-sorting-searching/06-binary-search-basics.md#p4-first-bad-version-leetcode-278-easy) | Easy | Binary search on index, Interactive problem |
+| 279 | [Perfect Squares](../09-dynamic-programming/02-one-dimensional-dp.md#p9-perfect-squares-leetcode-279-medium) | Medium | 1D DP |
+| 281 | [Zigzag Iterator](../13-design-problems/03-iterators.md#p3-zigzag-iterator-leetcode-281-medium-premium) | Medium (Premium) | Design: iterator |
+| 282 | [Expression Add Operators](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p13-expression-add-operators-leetcode-282-hard) | Hard | Backtracking: constraint search |
+| 283 | [Move Zeroes](../05-core-patterns/02-two-pointers-same-direction.md#p2-move-zeroes-leetcode-283-easy) | Easy | Two pointers: same direction, In-place array manipulation |
+| 284 | [Peeking Iterator](../13-design-problems/03-iterators.md#p1-peeking-iterator-leetcode-284-medium) | Medium | Design: iterator |
+| 286 | [Walls and Gates](../08-graphs/03-grid-graphs.md#p10-walls-and-gates-leetcode-286-medium-premium) | Medium (Premium) | Multi-source BFS |
 | 287 | [Find the Duplicate Number](../05-core-patterns/03-fast-and-slow-pointers.md#p11-find-the-duplicate-number-leetcode-287-medium) | Medium | Fast and slow pointers |
+| 289 | [Game of Life](../02-arrays-strings-hashing/05-matrix-problems.md#p13-game-of-life-leetcode-289-medium) | Medium | In-place array manipulation, Grid simulation |
+| 290 | [Word Pattern](../02-arrays-strings-hashing/04-hashing-patterns.md#p7-word-pattern-leetcode-290-easy) | Easy | Hash map lookup, String parsing |
+| 292 | [Nim Game](../11-math-geometry-games/08-game-theory.md#p1-nim-game-leetcode-292-easy) | Easy | Game theory |
+| 295 | [Find Median from Data Stream](../05-core-patterns/15-two-heaps.md#p1-find-median-from-data-stream-leetcode-295-hard) | Hard | Two heaps |
+| 297 | [Serialize and Deserialize Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p11-serialize-and-deserialize-binary-tree-leetcode-297-hard) | Hard | Tree construction, Design: data structure |
+| 299 | [Bulls and Cows](../02-arrays-strings-hashing/04-hashing-patterns.md#p8-bulls-and-cows-leetcode-299-medium) | Medium | Frequency counting |
+| 300 | [Longest Increasing Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p1-longest-increasing-subsequence-leetcode-300-medium) | Medium | LIS DP |
+| 301 | [Remove Invalid Parentheses](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p14-remove-invalid-parentheses-leetcode-301-hard) | Hard | Backtracking: constraint search |
+| 303 | [Range Sum Query - Immutable](../05-core-patterns/06-prefix-sums.md#p1-range-sum-query---immutable-leetcode-303-easy) | Easy | Prefix sum |
+| 304 | [Range Sum Query 2D - Immutable](../05-core-patterns/06-prefix-sums.md#p5-range-sum-query-2d---immutable-leetcode-304-medium) | Medium | Prefix sum |
+| 305 | [Number of Islands II](../08-graphs/03-grid-graphs.md#p13-number-of-islands-ii-leetcode-305-hard-premium) | Hard (Premium) | Union-Find |
+| 307 | [Range Sum Query - Mutable](../12-advanced-data-structures/01-segment-tree.md#p1-range-sum-query---mutable-leetcode-307-medium) | Medium | Segment tree |
+| 308 | [Range Sum Query 2D - Mutable](../12-advanced-data-structures/03-fenwick-tree.md#p1-range-sum-query-2d---mutable-leetcode-308-medium-premium) | Medium (Premium) | Fenwick tree, Design: data structure |
+| 309 | [Best Time to Buy and Sell Stock with Cooldown](../09-dynamic-programming/10-state-machine-dp.md#p2-best-time-to-buy-and-sell-stock-with-cooldown-leetcode-309-medium) | Medium | State machine DP |
+| 310 | [Minimum Height Trees](../08-graphs/06-topological-sort.md#p5-minimum-height-trees-leetcode-310-medium) | Medium | Topological sort |
+| 311 | [Sparse Matrix Multiplication](../02-arrays-strings-hashing/05-matrix-problems.md#p14-sparse-matrix-multiplication-leetcode-311-medium-premium) | Medium (Premium) | Matrix traversal |
+| 312 | [Burst Balloons](../09-dynamic-programming/09-interval-dp.md#p7-burst-balloons-leetcode-312-hard) | Hard | Interval DP |
+| 313 | [Super Ugly Number](../05-core-patterns/16-k-way-merge.md#p5-super-ugly-number-leetcode-313-medium) | Medium | K-way merge |
+| 314 | [Binary Tree Vertical Order Traversal](../07-trees/02-tree-traversals.md#p6-binary-tree-vertical-order-traversal-leetcode-314-medium-premium) | Medium (Premium) | Tree BFS |
+| 315 | [Count of Smaller Numbers After Self](../04-sorting-searching/02-merge-sort.md#p5-count-of-smaller-numbers-after-self-leetcode-315-hard) | Hard | Merge sort counting |
+| 316 | [Remove Duplicate Letters](../05-core-patterns/12-monotonic-stack.md#p9-remove-duplicate-letters-leetcode-316-medium) | Medium | Monotonic stack, Greedy |
+| 318 | [Maximum Product of Word Lengths](../05-core-patterns/17-bit-manipulation.md#p13-maximum-product-of-word-lengths-leetcode-318-medium) | Medium | Bit manipulation |
+| 319 | [Bulb Switcher](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p9-bulb-switcher-leetcode-319-medium) | Medium | Invariants and parity |
+| 322 | [Coin Change](../09-dynamic-programming/05-unbounded-knapsack.md#p3-coin-change-leetcode-322-medium) | Medium | Unbounded knapsack |
+| 323 | [Number of Connected Components in an Undirected Graph](../08-graphs/02-bfs-and-dfs.md#p4-number-of-connected-components-in-an-undirected-graph-leetcode-323-medium-premium) | Medium (Premium) | Graph BFS |
+| 324 | [Wiggle Sort II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p6-wiggle-sort-ii-leetcode-324-medium) | Medium | Quickselect, In-place array manipulation |
+| 327 | [Count of Range Sum](../04-sorting-searching/02-merge-sort.md#p7-count-of-range-sum-leetcode-327-hard) | Hard | Merge sort counting, Prefix sum |
 | 328 | [Odd Even Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p10-odd-even-linked-list-leetcode-328-medium) | Medium | Linked list manipulation |
+| 329 | [Longest Increasing Path in a Matrix](../08-graphs/06-topological-sort.md#p9-longest-increasing-path-in-a-matrix-leetcode-329-hard) | Hard | DP on a DAG |
+| 330 | [Patching Array](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p16-patching-array-leetcode-330-hard) | Hard | Greedy reach extension |
+| 332 | [Reconstruct Itinerary](../08-graphs/14-euler-and-hamiltonian-paths.md#p2-reconstruct-itinerary-leetcode-332-hard) | Hard | Euler path |
+| 333 | [Largest BST Subtree](../07-trees/06-bst-from-zero.md#p15-largest-bst-subtree-leetcode-333-medium-premium) | Medium (Premium) | Tree DP, BST property |
+| 334 | [Increasing Triplet Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p2-increasing-triplet-subsequence-leetcode-334-medium) | Medium | Greedy, LIS DP |
+| 336 | [Palindrome Pairs](../07-trees/13-trie.md#p12-palindrome-pairs-leetcode-336-hard) | Hard | Trie, String manipulation |
+| 337 | [House Robber III](../09-dynamic-programming/11-tree-dp.md#p2-house-robber-iii-leetcode-337-medium) | Medium | Tree DP |
+| 338 | [Counting Bits](../05-core-patterns/17-bit-manipulation.md#p5-counting-bits-leetcode-338-easy) | Easy | 1D DP |
+| 339 | [Nested List Weight Sum](../07-trees/14-n-ary-trees.md#p5-nested-list-weight-sum-leetcode-339-medium-premium) | Medium (Premium) | Tree DFS |
 | 340 | [Longest Substring with At Most K Distinct Characters](../05-core-patterns/05-sliding-window-variable.md#p12-longest-substring-with-at-most-k-distinct-characters-leetcode-340-medium-premium) | Medium (Premium) | Variable sliding window |
+| 341 | [Flatten Nested List Iterator](../13-design-problems/03-iterators.md#p6-flatten-nested-list-iterator-leetcode-341-medium) | Medium | Design: iterator |
+| 343 | [Integer Break](../09-dynamic-programming/02-one-dimensional-dp.md#p8-integer-break-leetcode-343-medium) | Medium | 1D DP |
 | 344 | [Reverse String](../02-arrays-strings-hashing/02-strings-from-zero.md#p1-reverse-string-leetcode-344-easy) | Easy | Two pointers: opposite ends |
 | 346 | [Moving Average from Data Stream](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p6-moving-average-from-data-stream-leetcode-346-easy-premium) | Easy (Premium) | Queue simulation |
+| 347 | [Top K Frequent Elements](../05-core-patterns/14-top-k-and-heaps.md#p4-top-k-frequent-elements-leetcode-347-medium) | Medium | Top K with heap, Counting or bucket sort |
+| 348 | [Design Tic-Tac-Toe](../13-design-problems/05-system-style-design.md#p2-design-tic-tac-toe-leetcode-348-medium-premium) | Medium (Premium) | Design: data structure |
+| 349 | [Intersection of Two Arrays](../02-arrays-strings-hashing/04-hashing-patterns.md#p4-intersection-of-two-arrays-leetcode-349-easy) | Easy | Hash map lookup |
+| 350 | [Intersection of Two Arrays II](../02-arrays-strings-hashing/04-hashing-patterns.md#p5-intersection-of-two-arrays-ii-leetcode-350-easy) | Easy | Frequency counting |
+| 352 | [Data Stream as Disjoint Intervals](../05-core-patterns/09-merge-intervals.md#p10-data-stream-as-disjoint-intervals-leetcode-352-hard) | Hard | Ordered set, Design: data structure |
+| 353 | [Design Snake Game](../13-design-problems/05-system-style-design.md#p5-design-snake-game-leetcode-353-medium-premium) | Medium (Premium) | Design: data structure, Deque |
+| 354 | [Russian Doll Envelopes](../09-dynamic-programming/06-longest-increasing-subsequence.md#p12-russian-doll-envelopes-leetcode-354-hard) | Hard | LIS DP, Sorting with custom order |
+| 355 | [Design Twitter](../13-design-problems/05-system-style-design.md#p8-design-twitter-leetcode-355-medium) | Medium | Design: data structure, K-way merge |
+| 357 | [Count Numbers with Unique Digits](../09-dynamic-programming/13-digit-dp.md#p1-count-numbers-with-unique-digits-leetcode-357-medium) | Medium | Combinatorics |
+| 358 | [Rearrange String k Distance Apart](../05-core-patterns/14-top-k-and-heaps.md#p12-rearrange-string-k-distance-apart-leetcode-358-hard-premium) | Hard (Premium) | Greedy, Heap simulation |
+| 359 | [Logger Rate Limiter](../13-design-problems/04-hashing-and-randomized-design.md#p1-logger-rate-limiter-leetcode-359-easy-premium) | Easy (Premium) | Design: data structure, Hash map lookup |
+| 362 | [Design Hit Counter](../13-design-problems/04-hashing-and-randomized-design.md#p5-design-hit-counter-leetcode-362-medium-premium) | Medium (Premium) | Design: data structure, Queue simulation, Circular buffer |
+| 363 | [Max Sum of Rectangle No Larger Than K](../05-core-patterns/06-prefix-sums.md#p15-max-sum-of-rectangle-no-larger-than-k-leetcode-363-hard) | Hard | Ordered set |
+| 365 | [Water and Jug Problem](../11-math-geometry-games/01-number-basics.md#p13-water-and-jug-problem-leetcode-365-medium) | Medium | Number theory |
+| 367 | [Valid Perfect Square](../04-sorting-searching/06-binary-search-basics.md#p7-valid-perfect-square-leetcode-367-easy) | Easy | Binary search on answer |
+| 368 | [Largest Divisible Subset](../09-dynamic-programming/06-longest-increasing-subsequence.md#p7-largest-divisible-subset-leetcode-368-medium) | Medium | LIS DP, Sorting |
+| 369 | [Plus One Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p4-plus-one-linked-list-leetcode-369-medium-premium) | Medium (Premium) | Linked list manipulation |
+| 370 | [Range Addition](../05-core-patterns/07-difference-array-and-sweep-line.md#p3-range-addition-leetcode-370-medium-premium) | Medium (Premium) | Difference array |
+| 371 | [Sum of Two Integers](../05-core-patterns/17-bit-manipulation.md#p16-sum-of-two-integers-leetcode-371-medium) | Medium | Bit manipulation |
+| 372 | [Super Pow](../11-math-geometry-games/03-modular-arithmetic.md#p5-super-pow-leetcode-372-medium) | Medium | Modular arithmetic |
+| 373 | [Find K Pairs with Smallest Sums](../05-core-patterns/16-k-way-merge.md#p3-find-k-pairs-with-smallest-sums-leetcode-373-medium) | Medium | K-way merge |
+| 374 | [Guess Number Higher or Lower](../04-sorting-searching/06-binary-search-basics.md#p2-guess-number-higher-or-lower-leetcode-374-easy) | Easy | Binary search on index, Interactive problem |
+| 375 | [Guess Number Higher or Lower II](../09-dynamic-programming/09-interval-dp.md#p3-guess-number-higher-or-lower-ii-leetcode-375-medium) | Medium | Interval DP |
+| 376 | [Wiggle Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p4-wiggle-subsequence-leetcode-376-medium) | Medium | State machine DP, Greedy |
+| 377 | [Combination Sum IV](../09-dynamic-programming/05-unbounded-knapsack.md#p5-combination-sum-iv-leetcode-377-medium) | Medium | Unbounded knapsack |
+| 378 | [Kth Smallest Element in a Sorted Matrix](../05-core-patterns/16-k-way-merge.md#p2-kth-smallest-element-in-a-sorted-matrix-leetcode-378-medium) | Medium | K-way merge |
+| 380 | [Insert Delete GetRandom O(1)](../13-design-problems/04-hashing-and-randomized-design.md#p7-insert-delete-getrandom-o1-leetcode-380-medium) | Medium | Design: data structure, Randomized algorithm, Hash map lookup |
+| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](../13-design-problems/04-hashing-and-randomized-design.md#p10-insert-delete-getrandom-o1---duplicates-allowed-leetcode-381-hard) | Hard | Design: data structure, Randomized algorithm, Hash map lookup |
+| 382 | [Linked List Random Node](../11-math-geometry-games/06-randomized-algorithms.md#p2-linked-list-random-node-leetcode-382-medium) | Medium | Randomized algorithm, Linked list manipulation |
+| 383 | [Ransom Note](../02-arrays-strings-hashing/04-hashing-patterns.md#p3-ransom-note-leetcode-383-easy) | Easy | Frequency counting |
+| 384 | [Shuffle an Array](../11-math-geometry-games/06-randomized-algorithms.md#p1-shuffle-an-array-leetcode-384-medium) | Medium | Randomized algorithm |
 | 387 | [First Unique Character in a String](../02-arrays-strings-hashing/02-strings-from-zero.md#p3-first-unique-character-in-a-string-leetcode-387-easy) | Easy | Frequency counting |
+| 389 | [Find the Difference](../05-core-patterns/17-bit-manipulation.md#p4-find-the-difference-leetcode-389-easy) | Easy | Bit manipulation |
+| 392 | [Is Subsequence](../05-core-patterns/02-two-pointers-same-direction.md#p4-is-subsequence-leetcode-392-easy) | Easy | Two pointers: same direction |
 | 394 | [Decode String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p14-decode-string-leetcode-394-medium) | Medium | Stack simulation |
+| 395 | [Longest Substring with At Least K Repeating Characters](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p4-longest-substring-with-at-least-k-repeating-characters-leetcode-395-medium) | Medium | Divide and conquer |
+| 398 | [Random Pick Index](../11-math-geometry-games/06-randomized-algorithms.md#p3-random-pick-index-leetcode-398-medium) | Medium | Randomized algorithm |
+| 399 | [Evaluate Division](../08-graphs/07-union-find.md#p8-evaluate-division-leetcode-399-medium) | Medium | Union-Find |
+| 402 | [Remove K Digits](../05-core-patterns/12-monotonic-stack.md#p8-remove-k-digits-leetcode-402-medium) | Medium | Monotonic stack, Greedy |
+| 403 | [Frog Jump](../09-dynamic-programming/01-dp-from-zero.md#p5-frog-jump-leetcode-403-hard) | Hard | 1D DP |
+| 406 | [Queue Reconstruction by Height](../04-sorting-searching/05-custom-sorting.md#p7-queue-reconstruction-by-height-leetcode-406-medium) | Medium | Greedy |
+| 407 | [Trapping Rain Water II](../08-graphs/18-graph-modeling-tricks.md#p2-trapping-rain-water-ii-leetcode-407-hard) | Hard | Dijkstra, Virtual node |
+| 408 | [Valid Word Abbreviation](../05-core-patterns/02-two-pointers-same-direction.md#p6-valid-word-abbreviation-leetcode-408-easy-premium) | Easy (Premium) | Two pointers: same direction, String parsing |
+| 409 | [Longest Palindrome](../10-string-algorithms/01-palindromes-and-manacher.md#p1-longest-palindrome-leetcode-409-easy) | Easy | Frequency counting |
+| 410 | [Split Array Largest Sum](../04-sorting-searching/07-binary-search-on-answer.md#p11-split-array-largest-sum-leetcode-410-hard) | Hard | Binary search on answer, Greedy |
+| 412 | [Fizz Buzz](../11-math-geometry-games/01-number-basics.md#p1-fizz-buzz-leetcode-412-easy) | Easy | Simulation |
 | 415 | [Add Strings](../02-arrays-strings-hashing/02-strings-from-zero.md#p8-add-strings-leetcode-415-easy) | Easy | String manipulation |
 | 416 | [Partition Equal Subset Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p4-partition-equal-subset-sum-leetcode-416-medium) | Medium | 0/1 knapsack |
+| 417 | [Pacific Atlantic Water Flow](../08-graphs/03-grid-graphs.md#p9-pacific-atlantic-water-flow-leetcode-417-medium) | Medium | Grid DFS or BFS, Reverse the process |
+| 420 | [Strong Password Checker](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p13-strong-password-checker-leetcode-420-hard) | Hard | Greedy, Run-length grouping |
+| 421 | [Maximum XOR of Two Numbers in an Array](../07-trees/13-trie.md#p7-maximum-xor-of-two-numbers-in-an-array-leetcode-421-medium) | Medium | Trie, Bit manipulation |
 | 424 | [Longest Repeating Character Replacement](../05-core-patterns/05-sliding-window-variable.md#p6-longest-repeating-character-replacement-leetcode-424-medium) | Medium | Variable sliding window |
 | 426 | [Convert Binary Search Tree to Sorted Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p6-convert-binary-search-tree-to-sorted-doubly-linked-list-leetcode-426-medium-premium) | Medium (Premium) | Tree DFS |
+| 427 | [Construct Quad Tree](../12-advanced-data-structures/12-spatial-data-structures.md#p1-construct-quad-tree-leetcode-427-medium) | Medium | Spatial data structure, Divide and conquer |
+| 429 | [N-ary Tree Level Order Traversal](../07-trees/14-n-ary-trees.md#p4-n-ary-tree-level-order-traversal-leetcode-429-medium) | Medium | Tree BFS |
 | 430 | [Flatten a Multilevel Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p5-flatten-a-multilevel-doubly-linked-list-leetcode-430-medium) | Medium | Linked list manipulation |
+| 431 | [Encode N-ary Tree to Binary Tree](../07-trees/14-n-ary-trees.md#p8-encode-n-ary-tree-to-binary-tree-leetcode-431-hard-premium) | Hard (Premium) | Tree construction |
+| 432 | [All O`one Data Structure](../13-design-problems/01-lru-and-lfu-cache.md#p3-all-oone-data-structure-leetcode-432-hard) | Hard | Design: hash map plus linked list |
+| 433 | [Minimum Genetic Mutation](../08-graphs/04-bfs-shortest-path-patterns.md#p4-minimum-genetic-mutation-leetcode-433-medium) | Medium | BFS shortest path |
+| 435 | [Non-overlapping Intervals](../05-core-patterns/09-merge-intervals.md#p6-non-overlapping-intervals-leetcode-435-medium) | Medium | Interval scheduling |
+| 437 | [Path Sum III](../07-trees/03-tree-dfs-problems.md#p25-path-sum-iii-leetcode-437-medium) | Medium | Tree DFS, Prefix sum with hash map |
+| 438 | [Find All Anagrams in a String](../05-core-patterns/04-sliding-window-fixed.md#p12-find-all-anagrams-in-a-string-leetcode-438-medium) | Medium | Fixed sliding window, Frequency counting |
+| 439 | [Ternary Expression Parser](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p15-ternary-expression-parser-leetcode-439-medium-premium) | Medium (Premium) | Expression parsing |
+| 440 | [K-th Smallest in Lexicographical Order](../07-trees/13-trie.md#p13-k-th-smallest-in-lexicographical-order-leetcode-440-hard) | Hard | Trie, K-th by counting |
+| 442 | [Find All Duplicates in an Array](../05-core-patterns/10-cyclic-sort.md#p4-find-all-duplicates-in-an-array-leetcode-442-medium) | Medium | Cyclic sort, In-place array manipulation |
 | 443 | [String Compression](../02-arrays-strings-hashing/02-strings-from-zero.md#p14-string-compression-leetcode-443-medium) | Medium | Run-length grouping, Two pointers: same direction |
+| 444 | [Sequence Reconstruction](../08-graphs/06-topological-sort.md#p6-sequence-reconstruction-leetcode-444-medium-premium) | Medium (Premium) | Topological sort |
 | 445 | [Add Two Numbers II](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p13-add-two-numbers-ii-leetcode-445-medium) | Medium | Linked list manipulation, Stack simulation |
+| 448 | [Find All Numbers Disappeared in an Array](../05-core-patterns/10-cyclic-sort.md#p2-find-all-numbers-disappeared-in-an-array-leetcode-448-easy) | Easy | Cyclic sort, In-place array manipulation |
+| 449 | [Serialize and Deserialize BST](../07-trees/05-tree-construction-and-serialization.md#p9-serialize-and-deserialize-bst-leetcode-449-medium) | Medium | Tree construction, BST property |
+| 450 | [Delete Node in a BST](../07-trees/06-bst-from-zero.md#p10-delete-node-in-a-bst-leetcode-450-medium) | Medium | BST property, Recursion |
+| 451 | [Sort Characters By Frequency](../04-sorting-searching/04-non-comparison-sorts.md#p2-sort-characters-by-frequency-leetcode-451-medium) | Medium | Counting or bucket sort, Frequency counting |
+| 452 | [Minimum Number of Arrows to Burst Balloons](../05-core-patterns/09-merge-intervals.md#p7-minimum-number-of-arrows-to-burst-balloons-leetcode-452-medium) | Medium | Interval scheduling |
+| 454 | [4Sum II](../02-arrays-strings-hashing/04-hashing-patterns.md#p12-4sum-ii-leetcode-454-medium) | Medium | Frequency counting, Meet in the middle |
+| 455 | [Assign Cookies](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p1-assign-cookies-leetcode-455-easy) | Easy | Greedy, Sorting |
+| 456 | [132 Pattern](../05-core-patterns/12-monotonic-stack.md#p11-132-pattern-leetcode-456-medium) | Medium | Monotonic stack |
 | 457 | [Circular Array Loop](../05-core-patterns/03-fast-and-slow-pointers.md#p12-circular-array-loop-leetcode-457-medium) | Medium | Fast and slow pointers |
+| 459 | [Repeated Substring Pattern](../10-string-algorithms/02-kmp.md#p3-repeated-substring-pattern-leetcode-459-easy) | Easy | KMP |
+| 460 | [LFU Cache](../13-design-problems/01-lru-and-lfu-cache.md#p2-lfu-cache-leetcode-460-hard) | Hard | Design: hash map plus linked list |
+| 462 | [Minimum Moves to Equal Array Elements II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p3-minimum-moves-to-equal-array-elements-ii-leetcode-462-medium) | Medium | Median minimizes distance, Quickselect |
+| 463 | [Island Perimeter](../08-graphs/03-grid-graphs.md#p2-island-perimeter-leetcode-463-easy) | Easy | Matrix traversal |
+| 464 | [Can I Win](../11-math-geometry-games/08-game-theory.md#p10-can-i-win-leetcode-464-medium) | Medium | Game theory, Bitmask DP |
 | 466 | [Count The Repetitions](../05-core-patterns/03-fast-and-slow-pointers.md#p15-count-the-repetitions-leetcode-466-hard) | Hard | Fast and slow pointers, Simulation |
 | 468 | [Validate IP Address](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p8-validate-ip-address-leetcode-468-medium) | Medium | String parsing |
+| 470 | [Implement Rand10() Using Rand7()](../11-math-geometry-games/06-randomized-algorithms.md#p5-implement-rand10-using-rand7-leetcode-470-medium) | Medium | Randomized algorithm |
+| 472 | [Concatenated Words](../07-trees/13-trie.md#p11-concatenated-words-leetcode-472-hard) | Hard | Trie, 1D DP |
+| 473 | [Matchsticks to Square](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p6-matchsticks-to-square-leetcode-473-medium) | Medium | Backtracking: constraint search |
 | 474 | [Ones and Zeroes](../09-dynamic-programming/04-zero-one-knapsack.md#p9-ones-and-zeroes-leetcode-474-medium) | Medium | 0/1 knapsack |
+| 477 | [Total Hamming Distance](../05-core-patterns/17-bit-manipulation.md#p9-total-hamming-distance-leetcode-477-medium) | Medium | Contribution technique |
+| 480 | [Sliding Window Median](../05-core-patterns/15-two-heaps.md#p4-sliding-window-median-leetcode-480-hard) | Hard | Two heaps |
+| 483 | [Smallest Good Base](../11-math-geometry-games/01-number-basics.md#p14-smallest-good-base-leetcode-483-hard) | Hard | Number theory, Binary search on answer |
+| 486 | [Predict the Winner](../11-math-geometry-games/08-game-theory.md#p5-predict-the-winner-leetcode-486-medium) | Medium | Game theory, Interval DP |
+| 489 | [Robot Room Cleaner](../05-core-patterns/23-interactive-problems.md#p4-robot-room-cleaner-leetcode-489-hard-premium) | Hard (Premium) | Interactive problem, Grid DFS or BFS |
+| 493 | [Reverse Pairs](../04-sorting-searching/02-merge-sort.md#p6-reverse-pairs-leetcode-493-hard) | Hard | Merge sort counting |
 | 494 | [Target Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p6-target-sum-leetcode-494-medium) | Medium | 0/1 knapsack, Counting DP |
+| 496 | [Next Greater Element I](../05-core-patterns/12-monotonic-stack.md#p2-next-greater-element-i-leetcode-496-easy) | Easy | Monotonic stack, Hash map lookup |
+| 498 | [Diagonal Traverse](../02-arrays-strings-hashing/05-matrix-problems.md#p9-diagonal-traverse-leetcode-498-medium) | Medium | Matrix traversal |
+| 501 | [Find Mode in Binary Search Tree](../07-trees/06-bst-from-zero.md#p5-find-mode-in-binary-search-tree-leetcode-501-easy) | Easy | BST property, Run-length grouping |
+| 502 | [IPO](../05-core-patterns/15-two-heaps.md#p2-ipo-leetcode-502-hard) | Hard | Two heaps |
+| 503 | [Next Greater Element II](../05-core-patterns/12-monotonic-stack.md#p5-next-greater-element-ii-leetcode-503-medium) | Medium | Monotonic stack, Circular array by doubling |
 | 505 | [The Maze II](../08-graphs/08-dijkstra.md#p4-the-maze-ii-leetcode-505-medium-premium) | Medium (Premium) | Dijkstra |
+| 508 | [Most Frequent Subtree Sum](../07-trees/03-tree-dfs-problems.md#p18-most-frequent-subtree-sum-leetcode-508-medium) | Medium | Tree DFS, Frequency counting |
+| 509 | [Fibonacci Number](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p6-fibonacci-number-leetcode-509-easy) | Easy | Recursion, 1D DP |
+| 515 | [Find Largest Value in Each Tree Row](../07-trees/04-tree-bfs-problems.md#p4-find-largest-value-in-each-tree-row-leetcode-515-medium) | Medium | Tree BFS |
+| 516 | [Longest Palindromic Subsequence](../09-dynamic-programming/08-palindrome-dp.md#p1-longest-palindromic-subsequence-leetcode-516-medium) | Medium | Palindrome DP |
+| 518 | [Coin Change II](../09-dynamic-programming/05-unbounded-knapsack.md#p4-coin-change-ii-leetcode-518-medium) | Medium | Unbounded knapsack |
+| 519 | [Random Flip Matrix](../11-math-geometry-games/06-randomized-algorithms.md#p6-random-flip-matrix-leetcode-519-medium) | Medium | Randomized algorithm, Hash map lookup |
+| 523 | [Continuous Subarray Sum](../05-core-patterns/06-prefix-sums.md#p10-continuous-subarray-sum-leetcode-523-medium) | Medium | Prefix sum with hash map |
+| 525 | [Contiguous Array](../05-core-patterns/06-prefix-sums.md#p8-contiguous-array-leetcode-525-medium) | Medium | Prefix sum with hash map |
+| 526 | [Beautiful Arrangement](../09-dynamic-programming/12-bitmask-dp.md#p2-beautiful-arrangement-leetcode-526-medium) | Medium | Bitmask DP |
+| 528 | [Random Pick with Weight](../11-math-geometry-games/06-randomized-algorithms.md#p4-random-pick-with-weight-leetcode-528-medium) | Medium | Randomized algorithm, Prefix sum, Binary search on index |
+| 530 | [Minimum Absolute Difference in BST](../07-trees/06-bst-from-zero.md#p4-minimum-absolute-difference-in-bst-leetcode-530-easy) | Easy | BST property |
+| 535 | [Encode and Decode TinyURL](../13-design-problems/04-hashing-and-randomized-design.md#p3-encode-and-decode-tinyurl-leetcode-535-medium) | Medium | Design: data structure, Hashing |
+| 538 | [Convert BST to Greater Tree](../07-trees/06-bst-from-zero.md#p8-convert-bst-to-greater-tree-leetcode-538-medium) | Medium | BST property, Tree DFS |
+| 540 | [Single Element in a Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p14-single-element-in-a-sorted-array-leetcode-540-medium) | Medium | Binary search on index |
+| 542 | [01 Matrix](../08-graphs/04-bfs-shortest-path-patterns.md#p3-01-matrix-leetcode-542-medium) | Medium | Multi-source BFS |
+| 543 | [Diameter of Binary Tree](../07-trees/03-tree-dfs-problems.md#p11-diameter-of-binary-tree-leetcode-543-easy) | Easy | Tree DFS |
+| 545 | [Boundary of Binary Tree](../07-trees/02-tree-traversals.md#p8-boundary-of-binary-tree-leetcode-545-medium-premium) | Medium (Premium) | Tree DFS |
+| 546 | [Remove Boxes](../09-dynamic-programming/09-interval-dp.md#p11-remove-boxes-leetcode-546-hard) | Hard | Interval DP |
+| 547 | [Number of Provinces](../08-graphs/02-bfs-and-dfs.md#p3-number-of-provinces-leetcode-547-medium) | Medium | Graph DFS |
+| 552 | [Student Attendance Record II](../09-dynamic-programming/10-state-machine-dp.md#p8-student-attendance-record-ii-leetcode-552-hard) | Hard | State machine DP |
+| 554 | [Brick Wall](../02-arrays-strings-hashing/04-hashing-patterns.md#p13-brick-wall-leetcode-554-medium) | Medium | Frequency counting, Prefix sum |
+| 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](../12-advanced-data-structures/12-spatial-data-structures.md#p2-logical-or-of-two-binary-grids-represented-as-quad-trees-leetcode-558-medium) | Medium | Spatial data structure, Divide and conquer |
+| 559 | [Maximum Depth of N-ary Tree](../07-trees/14-n-ary-trees.md#p3-maximum-depth-of-n-ary-tree-leetcode-559-easy) | Easy | Tree DFS |
 | 560 | [Subarray Sum Equals K](../00-start-here/05-how-to-solve-any-problem.md#p2-subarray-sum-equals-k-leetcode-560-medium) | Medium | Prefix sum with hash map |
+| 564 | [Find the Closest Palindrome](../11-math-geometry-games/01-number-basics.md#p15-find-the-closest-palindrome-leetcode-564-hard) | Hard | Number theory, Enumeration |
+| 566 | [Reshape the Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p2-reshape-the-matrix-leetcode-566-easy) | Easy | Matrix traversal |
+| 567 | [Permutation in String](../05-core-patterns/04-sliding-window-fixed.md#p11-permutation-in-string-leetcode-567-medium) | Medium | Fixed sliding window, Frequency counting |
+| 572 | [Subtree of Another Tree](../07-trees/03-tree-dfs-problems.md#p13-subtree-of-another-tree-leetcode-572-easy) | Easy | Tree DFS |
+| 576 | [Out of Boundary Paths](../09-dynamic-programming/14-counting-and-probability-dp.md#p2-out-of-boundary-paths-leetcode-576-medium) | Medium | Counting DP, Grid DP |
+| 581 | [Shortest Unsorted Continuous Subarray](../02-arrays-strings-hashing/01-arrays-from-zero.md#p11-shortest-unsorted-continuous-subarray-leetcode-581-medium) | Medium | Prefix and suffix scan |
+| 583 | [Delete Operation for Two Strings](../09-dynamic-programming/07-lcs-and-edit-distance.md#p4-delete-operation-for-two-strings-leetcode-583-medium) | Medium | LCS DP |
+| 587 | [Erect the Fence](../11-math-geometry-games/07-computational-geometry.md#p10-erect-the-fence-leetcode-587-hard) | Hard | Geometry |
+| 588 | [Design In-Memory File System](../13-design-problems/05-system-style-design.md#p12-design-in-memory-file-system-leetcode-588-hard-premium) | Hard (Premium) | Design: data structure, Trie |
+| 589 | [N-ary Tree Preorder Traversal](../07-trees/14-n-ary-trees.md#p1-n-ary-tree-preorder-traversal-leetcode-589-easy) | Easy | Tree DFS |
+| 590 | [N-ary Tree Postorder Traversal](../07-trees/14-n-ary-trees.md#p2-n-ary-tree-postorder-traversal-leetcode-590-easy) | Easy | Tree DFS |
+| 591 | [Tag Validator](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p12-tag-validator-leetcode-591-hard) | Hard | State machine parsing, Stack simulation |
+| 593 | [Valid Square](../11-math-geometry-games/07-computational-geometry.md#p4-valid-square-leetcode-593-medium) | Medium | Geometry |
+| 600 | [Non-negative Integers without Consecutive Ones](../09-dynamic-programming/13-digit-dp.md#p4-non-negative-integers-without-consecutive-ones-leetcode-600-hard) | Hard | Digit DP |
 | 609 | [Find Duplicate File in System](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p7-find-duplicate-file-in-system-leetcode-609-medium) | Medium | String parsing, Group by key |
+| 611 | [Valid Triangle Number](../05-core-patterns/01-two-pointers-opposite-ends.md#p7-valid-triangle-number-leetcode-611-medium) | Medium | Two pointers: opposite ends |
+| 617 | [Merge Two Binary Trees](../07-trees/03-tree-dfs-problems.md#p6-merge-two-binary-trees-leetcode-617-easy) | Easy | Tree DFS |
+| 621 | [Task Scheduler](../06-recursion-backtracking-greedy/07-greedy-classics.md#p7-task-scheduler-leetcode-621-medium) | Medium | Greedy, Frequency counting |
 | 622 | [Design Circular Queue](../03-linked-lists-stacks-queues/08-circular-queue.md#p7-design-circular-queue-leetcode-622-medium) | Medium | Circular buffer |
+| 629 | [K Inverse Pairs Array](../09-dynamic-programming/14-counting-and-probability-dp.md#p9-k-inverse-pairs-array-leetcode-629-hard) | Hard | Counting DP, Prefix sum |
+| 630 | [Course Schedule III](../06-recursion-backtracking-greedy/07-greedy-classics.md#p10-course-schedule-iii-leetcode-630-hard) | Hard | Regret greedy |
+| 632 | [Smallest Range Covering Elements from K Lists](../05-core-patterns/16-k-way-merge.md#p7-smallest-range-covering-elements-from-k-lists-leetcode-632-hard) | Hard | K-way merge |
+| 635 | [Design Log Storage System](../13-design-problems/05-system-style-design.md#p6-design-log-storage-system-leetcode-635-medium-premium) | Medium (Premium) | Design: data structure, Ordered set |
 | 636 | [Exclusive Time of Functions](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p16-exclusive-time-of-functions-leetcode-636-medium) | Medium | Stack simulation, String parsing |
+| 637 | [Average of Levels in Binary Tree](../07-trees/04-tree-bfs-problems.md#p1-average-of-levels-in-binary-tree-leetcode-637-easy) | Easy | Tree BFS |
 | 641 | [Design Circular Deque](../03-linked-lists-stacks-queues/09-deque.md#p3-design-circular-deque-leetcode-641-medium) | Medium | Circular buffer |
+| 642 | [Design Search Autocomplete System](../13-design-problems/05-system-style-design.md#p13-design-search-autocomplete-system-leetcode-642-hard-premium) | Hard (Premium) | Design: data structure, Trie |
+| 643 | [Maximum Average Subarray I](../05-core-patterns/04-sliding-window-fixed.md#p1-maximum-average-subarray-i-leetcode-643-easy) | Easy | Fixed sliding window |
+| 645 | [Set Mismatch](../05-core-patterns/10-cyclic-sort.md#p3-set-mismatch-leetcode-645-easy) | Easy | Cyclic sort |
+| 646 | [Maximum Length of Pair Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p5-maximum-length-of-pair-chain-leetcode-646-medium) | Medium | Interval scheduling, LIS DP |
+| 647 | [Palindromic Substrings](../10-string-algorithms/01-palindromes-and-manacher.md#p4-palindromic-substrings-leetcode-647-medium) | Medium | Expand around center |
+| 648 | [Replace Words](../07-trees/13-trie.md#p3-replace-words-leetcode-648-medium) | Medium | Trie, String manipulation |
 | 649 | [Dota2 Senate](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p12-dota2-senate-leetcode-649-medium) | Medium | Queue simulation, Greedy |
+| 652 | [Find Duplicate Subtrees](../07-trees/05-tree-construction-and-serialization.md#p10-find-duplicate-subtrees-leetcode-652-medium) | Medium | Tree DFS, Hashing |
+| 653 | [Two Sum IV - Input is a BST](../13-design-problems/03-iterators.md#p7-two-sum-iv---input-is-a-bst-leetcode-653-easy) | Easy | Design: iterator |
+| 654 | [Maximum Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p2-maximum-binary-tree-leetcode-654-medium) | Medium | Tree construction, Monotonic stack |
+| 658 | [Find K Closest Elements](../04-sorting-searching/06-binary-search-basics.md#p15-find-k-closest-elements-leetcode-658-medium) | Medium | Binary search on index |
+| 659 | [Split Array into Consecutive Subsequences](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p13-split-array-into-consecutive-subsequences-leetcode-659-medium) | Medium | Greedy, Frequency counting |
+| 662 | [Maximum Width of Binary Tree](../07-trees/04-tree-bfs-problems.md#p12-maximum-width-of-binary-tree-leetcode-662-medium) | Medium | Tree BFS |
+| 664 | [Strange Printer](../09-dynamic-programming/09-interval-dp.md#p8-strange-printer-leetcode-664-hard) | Hard | Interval DP |
+| 668 | [Kth Smallest Number in Multiplication Table](../04-sorting-searching/07-binary-search-on-answer.md#p13-kth-smallest-number-in-multiplication-table-leetcode-668-hard) | Hard | Binary search on answer, K-th by counting |
+| 669 | [Trim a Binary Search Tree](../07-trees/06-bst-from-zero.md#p11-trim-a-binary-search-tree-leetcode-669-medium) | Medium | BST property, Recursion |
+| 670 | [Maximum Swap](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p11-maximum-swap-leetcode-670-medium) | Medium | Greedy |
+| 673 | [Number of Longest Increasing Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p9-number-of-longest-increasing-subsequence-leetcode-673-medium) | Medium | LIS DP, Counting DP |
+| 677 | [Map Sum Pairs](../07-trees/13-trie.md#p4-map-sum-pairs-leetcode-677-medium) | Medium | Trie, Hash map lookup |
+| 678 | [Valid Parenthesis String](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p14-valid-parenthesis-string-leetcode-678-medium) | Medium | Greedy |
+| 680 | [Valid Palindrome II](../10-string-algorithms/01-palindromes-and-manacher.md#p2-valid-palindrome-ii-leetcode-680-easy) | Easy | Two pointers: opposite ends |
 | 682 | [Baseball Game](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p2-baseball-game-leetcode-682-easy) | Easy | Stack simulation |
+| 684 | [Redundant Connection](../08-graphs/05-cycle-detection-and-bipartite.md#p3-redundant-connection-leetcode-684-medium) | Medium | Union-Find |
+| 685 | [Redundant Connection II](../08-graphs/07-union-find.md#p11-redundant-connection-ii-leetcode-685-hard) | Hard | Union-Find |
+| 686 | [Repeated String Match](../10-string-algorithms/02-kmp.md#p4-repeated-string-match-leetcode-686-medium) | Medium | KMP |
+| 687 | [Longest Univalue Path](../07-trees/03-tree-dfs-problems.md#p22-longest-univalue-path-leetcode-687-medium) | Medium | Tree DFS |
+| 688 | [Knight Probability in Chessboard](../09-dynamic-programming/14-counting-and-probability-dp.md#p5-knight-probability-in-chessboard-leetcode-688-medium) | Medium | Probability DP |
+| 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](../05-core-patterns/22-left-and-right-scans.md#p5-maximum-sum-of-3-non-overlapping-subarrays-leetcode-689-hard) | Hard | Prefix and suffix scan, Fixed sliding window |
+| 691 | [Stickers to Spell Word](../09-dynamic-programming/12-bitmask-dp.md#p7-stickers-to-spell-word-leetcode-691-hard) | Hard | Bitmask DP |
+| 692 | [Top K Frequent Words](../05-core-patterns/14-top-k-and-heaps.md#p6-top-k-frequent-words-leetcode-692-medium) | Medium | Top K with heap |
+| 694 | [Number of Distinct Islands](../08-graphs/03-grid-graphs.md#p11-number-of-distinct-islands-leetcode-694-medium-premium) | Medium (Premium) | Grid DFS or BFS, Hashing |
+| 695 | [Max Area of Island](../08-graphs/03-grid-graphs.md#p4-max-area-of-island-leetcode-695-medium) | Medium | Grid DFS or BFS |
+| 698 | [Partition to K Equal Sum Subsets](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p7-partition-to-k-equal-sum-subsets-leetcode-698-medium) | Medium | Backtracking: constraint search, Bitmask DP |
+| 699 | [Falling Squares](../12-advanced-data-structures/01-segment-tree.md#p4-falling-squares-leetcode-699-hard) | Hard | Segment tree |
+| 700 | [Search in a Binary Search Tree](../07-trees/06-bst-from-zero.md#p1-search-in-a-binary-search-tree-leetcode-700-easy) | Easy | BST property |
+| 701 | [Insert into a Binary Search Tree](../07-trees/06-bst-from-zero.md#p2-insert-into-a-binary-search-tree-leetcode-701-medium) | Medium | BST property |
+| 702 | [Search in a Sorted Array of Unknown Size](../04-sorting-searching/08-other-searches.md#p3-search-in-a-sorted-array-of-unknown-size-leetcode-702-medium-premium) | Medium (Premium) | Binary search on index, Interactive problem |
+| 703 | [Kth Largest Element in a Stream](../05-core-patterns/14-top-k-and-heaps.md#p1-kth-largest-element-in-a-stream-leetcode-703-easy) | Easy | Top K with heap |
+| 704 | [Binary Search](../04-sorting-searching/06-binary-search-basics.md#p1-binary-search-leetcode-704-easy) | Easy | Binary search on index |
+| 705 | [Design HashSet](../02-arrays-strings-hashing/03-hash-tables-from-zero.md#p1-design-hashset-leetcode-705-easy) | Easy | Data structure implementation |
+| 706 | [Design HashMap](../02-arrays-strings-hashing/03-hash-tables-from-zero.md#p2-design-hashmap-leetcode-706-easy) | Easy | Data structure implementation |
 | 707 | [Design Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p6-design-linked-list-leetcode-707-medium) | Medium | Data structure implementation |
+| 708 | [Insert into a Sorted Circular Linked List](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p6-insert-into-a-sorted-circular-linked-list-leetcode-708-medium-premium) | Medium (Premium) | Linked list manipulation |
+| 710 | [Random Pick with Blacklist](../11-math-geometry-games/06-randomized-algorithms.md#p7-random-pick-with-blacklist-leetcode-710-hard) | Hard | Randomized algorithm, Hash map lookup |
+| 712 | [Minimum ASCII Delete Sum for Two Strings](../09-dynamic-programming/07-lcs-and-edit-distance.md#p6-minimum-ascii-delete-sum-for-two-strings-leetcode-712-medium) | Medium | LCS DP |
 | 713 | [Subarray Product Less Than K](../05-core-patterns/05-sliding-window-variable.md#p8-subarray-product-less-than-k-leetcode-713-medium) | Medium | Variable sliding window |
+| 714 | [Best Time to Buy and Sell Stock with Transaction Fee](../09-dynamic-programming/10-state-machine-dp.md#p1-best-time-to-buy-and-sell-stock-with-transaction-fee-leetcode-714-medium) | Medium | State machine DP |
+| 715 | [Range Module](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p5-range-module-leetcode-715-hard) | Hard | Lazy segment tree, Design: data structure |
+| 716 | [Max Stack](../13-design-problems/02-stack-and-queue-design.md#p4-max-stack-leetcode-716-hard-premium) | Hard (Premium) | Design: data structure, Ordered set, Lazy deletion |
+| 718 | [Maximum Length of Repeated Subarray](../09-dynamic-programming/07-lcs-and-edit-distance.md#p2-maximum-length-of-repeated-subarray-leetcode-718-medium) | Medium | LCS DP |
+| 719 | [Find K-th Smallest Pair Distance](../04-sorting-searching/07-binary-search-on-answer.md#p14-find-k-th-smallest-pair-distance-leetcode-719-hard) | Hard | Binary search on answer, K-th by counting, Two pointers: same direction |
+| 720 | [Longest Word in Dictionary](../07-trees/13-trie.md#p2-longest-word-in-dictionary-leetcode-720-medium) | Medium | Trie, Sorting |
+| 721 | [Accounts Merge](../08-graphs/07-union-find.md#p5-accounts-merge-leetcode-721-medium) | Medium | Union-Find |
 | 722 | [Remove Comments](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p9-remove-comments-leetcode-722-medium) | Medium | State machine parsing |
+| 723 | [Candy Crush](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p12-candy-crush-leetcode-723-medium-premium) | Medium (Premium) | Grid simulation |
+| 724 | [Find Pivot Index](../05-core-patterns/06-prefix-sums.md#p3-find-pivot-index-leetcode-724-easy) | Easy | Prefix sum |
+| 725 | [Split Linked List in Parts](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p6-split-linked-list-in-parts-leetcode-725-medium) | Medium | Linked list manipulation |
+| 726 | [Number of Atoms](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p18-number-of-atoms-leetcode-726-hard) | Hard | String parsing, Stack simulation |
+| 727 | [Minimum Window Subsequence](../05-core-patterns/02-two-pointers-same-direction.md#p12-minimum-window-subsequence-leetcode-727-hard-premium) | Hard (Premium) | Two pointers: same direction |
+| 729 | [My Calendar I](../05-core-patterns/09-merge-intervals.md#p8-my-calendar-i-leetcode-729-medium) | Medium | Ordered set, Design: data structure |
+| 730 | [Count Different Palindromic Subsequences](../09-dynamic-programming/08-palindrome-dp.md#p5-count-different-palindromic-subsequences-leetcode-730-hard) | Hard | Palindrome DP |
+| 731 | [My Calendar II](../05-core-patterns/07-difference-array-and-sweep-line.md#p11-my-calendar-ii-leetcode-731-medium) | Medium | Sweep line, Design: data structure |
+| 732 | [My Calendar III](../05-core-patterns/07-difference-array-and-sweep-line.md#p12-my-calendar-iii-leetcode-732-hard) | Hard | Sweep line, Design: data structure |
+| 733 | [Flood Fill](../08-graphs/03-grid-graphs.md#p1-flood-fill-leetcode-733-easy) | Easy | Grid DFS or BFS |
 | 735 | [Asteroid Collision](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p13-asteroid-collision-leetcode-735-medium) | Medium | Stack simulation |
+| 739 | [Daily Temperatures](../05-core-patterns/12-monotonic-stack.md#p3-daily-temperatures-leetcode-739-medium) | Medium | Monotonic stack |
+| 740 | [Delete and Earn](../09-dynamic-programming/02-one-dimensional-dp.md#p6-delete-and-earn-leetcode-740-medium) | Medium | 1D DP |
+| 741 | [Cherry Pickup](../09-dynamic-programming/03-grid-dp.md#p11-cherry-pickup-leetcode-741-hard) | Hard | Grid DP |
 | 743 | [Network Delay Time](../08-graphs/08-dijkstra.md#p1-network-delay-time-leetcode-743-medium) | Medium | Dijkstra |
+| 744 | [Find Smallest Letter Greater Than Target](../04-sorting-searching/06-binary-search-basics.md#p5-find-smallest-letter-greater-than-target-leetcode-744-easy) | Easy | Binary search on index |
+| 745 | [Prefix and Suffix Search](../07-trees/13-trie.md#p10-prefix-and-suffix-search-leetcode-745-hard) | Hard | Trie, Design: data structure |
+| 746 | [Min Cost Climbing Stairs](../09-dynamic-programming/02-one-dimensional-dp.md#p3-min-cost-climbing-stairs-leetcode-746-easy) | Easy | 1D DP |
+| 752 | [Open the Lock](../08-graphs/04-bfs-shortest-path-patterns.md#p6-open-the-lock-leetcode-752-medium) | Medium | State-space BFS, Implicit graph |
+| 753 | [Cracking the Safe](../08-graphs/14-euler-and-hamiltonian-paths.md#p4-cracking-the-safe-leetcode-753-hard) | Hard | Euler path |
+| 757 | [Set Intersection Size At Least Two](../04-sorting-searching/05-custom-sorting.md#p9-set-intersection-size-at-least-two-leetcode-757-hard) | Hard | Interval scheduling |
+| 759 | [Employee Free Time](../05-core-patterns/09-merge-intervals.md#p9-employee-free-time-leetcode-759-hard-premium) | Hard (Premium) | Merge intervals |
+| 763 | [Partition Labels](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p9-partition-labels-leetcode-763-medium) | Medium | Greedy |
+| 765 | [Couples Holding Hands](../05-core-patterns/10-cyclic-sort.md#p8-couples-holding-hands-leetcode-765-hard) | Hard | Permutation cycles, Greedy |
+| 766 | [Toeplitz Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p4-toeplitz-matrix-leetcode-766-easy) | Easy | Matrix traversal |
+| 767 | [Reorganize String](../05-core-patterns/14-top-k-and-heaps.md#p8-reorganize-string-leetcode-767-medium) | Medium | Greedy, Heap simulation |
+| 772 | [Basic Calculator III](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p17-basic-calculator-iii-leetcode-772-hard-premium) | Hard (Premium) | Expression parsing |
+| 773 | [Sliding Puzzle](../08-graphs/04-bfs-shortest-path-patterns.md#p11-sliding-puzzle-leetcode-773-hard) | Hard | State-space BFS |
+| 774 | [Minimize Max Distance to Gas Station](../04-sorting-searching/07-binary-search-on-answer.md#p16-minimize-max-distance-to-gas-station-leetcode-774-hard-premium) | Hard (Premium) | Binary search on answer |
 | 778 | [Swim in Rising Water](../08-graphs/08-dijkstra.md#p9-swim-in-rising-water-leetcode-778-hard) | Hard | Dijkstra |
+| 779 | [K-th Symbol in Grammar](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p9-k-th-symbol-in-grammar-leetcode-779-medium) | Medium | Recursion |
+| 780 | [Reaching Points](../05-core-patterns/21-transform-the-input.md#p5-reaching-points-leetcode-780-hard) | Hard | Reverse the process |
+| 782 | [Transform to Chessboard](../02-arrays-strings-hashing/05-matrix-problems.md#p16-transform-to-chessboard-leetcode-782-hard) | Hard | Invariants and parity |
+| 784 | [Letter Case Permutation](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p3-letter-case-permutation-leetcode-784-medium) | Medium | Backtracking: subsets |
+| 785 | [Is Graph Bipartite](../08-graphs/05-cycle-detection-and-bipartite.md#p4-is-graph-bipartite-leetcode-785-medium) | Medium | Bipartite check |
+| 786 | [K-th Smallest Prime Fraction](../05-core-patterns/16-k-way-merge.md#p6-k-th-smallest-prime-fraction-leetcode-786-medium) | Medium | K-way merge |
+| 787 | [Cheapest Flights Within K Stops](../08-graphs/09-bellman-ford-and-spfa.md#p2-cheapest-flights-within-k-stops-leetcode-787-medium) | Medium | Bellman-Ford |
+| 790 | [Domino and Tromino Tiling](../09-dynamic-programming/02-one-dimensional-dp.md#p14-domino-and-tromino-tiling-leetcode-790-medium) | Medium | 1D DP |
+| 791 | [Custom Sort String](../04-sorting-searching/05-custom-sorting.md#p2-custom-sort-string-leetcode-791-medium) | Medium | Sorting with custom order |
+| 792 | [Number of Matching Subsequences](../05-core-patterns/02-two-pointers-same-direction.md#p10-number-of-matching-subsequences-leetcode-792-medium) | Medium | Two pointers: same direction, Group by key |
 | 796 | [Rotate String](../03-linked-lists-stacks-queues/08-circular-queue.md#p4-rotate-string-leetcode-796-easy) | Easy | String manipulation |
+| 799 | [Champagne Tower](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p5-champagne-tower-leetcode-799-medium) | Medium | Simulation |
+| 802 | [Find Eventual Safe States](../08-graphs/05-cycle-detection-and-bipartite.md#p6-find-eventual-safe-states-leetcode-802-medium) | Medium | Cycle detection |
+| 803 | [Bricks Falling When Hit](../08-graphs/07-union-find.md#p13-bricks-falling-when-hit-leetcode-803-hard) | Hard | Union-Find |
+| 805 | [Split Array With Same Average](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p5-split-array-with-same-average-leetcode-805-hard) | Hard | Meet in the middle |
+| 808 | [Soup Servings](../09-dynamic-programming/14-counting-and-probability-dp.md#p7-soup-servings-leetcode-808-medium) | Medium | Probability DP |
+| 815 | [Bus Routes](../08-graphs/04-bfs-shortest-path-patterns.md#p13-bus-routes-leetcode-815-hard) | Hard | BFS shortest path, Implicit graph |
+| 817 | [Linked List Components](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p3-linked-list-components-leetcode-817-medium) | Medium | Hash map lookup, Linked list manipulation |
+| 827 | [Making A Large Island](../08-graphs/03-grid-graphs.md#p12-making-a-large-island-leetcode-827-hard) | Hard | Grid DFS or BFS |
+| 828 | [Count Unique Characters of All Substrings of a Given String](../05-core-patterns/18-contribution-technique.md#p5-count-unique-characters-of-all-substrings-of-a-given-string-leetcode-828-hard) | Hard | Contribution technique |
+| 834 | [Sum of Distances in Tree](../09-dynamic-programming/11-tree-dp.md#p5-sum-of-distances-in-tree-leetcode-834-hard) | Hard | Rerooting DP |
+| 836 | [Rectangle Overlap](../11-math-geometry-games/07-computational-geometry.md#p1-rectangle-overlap-leetcode-836-easy) | Easy | Geometry |
+| 837 | [New 21 Game](../09-dynamic-programming/14-counting-and-probability-dp.md#p6-new-21-game-leetcode-837-medium) | Medium | Probability DP, Fixed sliding window |
+| 838 | [Push Dominoes](../05-core-patterns/22-left-and-right-scans.md#p4-push-dominoes-leetcode-838-medium) | Medium | Prefix and suffix scan |
+| 839 | [Similar String Groups](../08-graphs/07-union-find.md#p7-similar-string-groups-leetcode-839-hard) | Hard | Union-Find |
+| 841 | [Keys and Rooms](../08-graphs/02-bfs-and-dfs.md#p2-keys-and-rooms-leetcode-841-medium) | Medium | Graph DFS |
+| 843 | [Guess the Word](../05-core-patterns/23-interactive-problems.md#p3-guess-the-word-leetcode-843-hard) | Hard | Interactive problem, Candidate elimination |
 | 844 | [Backspace String Compare](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p3-backspace-string-compare-leetcode-844-easy) | Easy | Stack simulation |
+| 846 | [Hand of Straights](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p12-hand-of-straights-leetcode-846-medium) | Medium | Greedy, Sorting |
+| 847 | [Shortest Path Visiting All Nodes](../08-graphs/04-bfs-shortest-path-patterns.md#p17-shortest-path-visiting-all-nodes-leetcode-847-hard) | Hard | State-space BFS, Multi-source BFS |
+| 850 | [Rectangle Area II](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p6-rectangle-area-ii-leetcode-850-hard) | Hard | Sweep line, Segment tree, Coordinate compression |
+| 852 | [Peak Index in a Mountain Array](../04-sorting-searching/06-binary-search-basics.md#p10-peak-index-in-a-mountain-array-leetcode-852-medium) | Medium | Binary search on index |
+| 853 | [Car Fleet](../04-sorting-searching/05-custom-sorting.md#p5-car-fleet-leetcode-853-medium) | Medium | Sorting |
+| 855 | [Exam Room](../13-design-problems/05-system-style-design.md#p10-exam-room-leetcode-855-medium) | Medium | Design: data structure, Ordered set |
+| 856 | [Score of Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p10-score-of-parentheses-leetcode-856-medium) | Medium | Stack simulation |
+| 860 | [Lemonade Change](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p2-lemonade-change-leetcode-860-easy) | Easy | Greedy, Simulation |
+| 862 | [Shortest Subarray with Sum at Least K](../05-core-patterns/13-monotonic-queue.md#p6-shortest-subarray-with-sum-at-least-k-leetcode-862-hard) | Hard | Monotonic queue, Prefix sum |
+| 863 | [All Nodes Distance K in Binary Tree](../07-trees/04-tree-bfs-problems.md#p13-all-nodes-distance-k-in-binary-tree-leetcode-863-medium) | Medium | Tree BFS, Graph BFS |
+| 864 | [Shortest Path to Get All Keys](../08-graphs/04-bfs-shortest-path-patterns.md#p18-shortest-path-to-get-all-keys-leetcode-864-hard) | Hard | State-space BFS |
+| 867 | [Transpose Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p1-transpose-matrix-leetcode-867-easy) | Easy | Matrix traversal |
+| 871 | [Minimum Number of Refueling Stops](../06-recursion-backtracking-greedy/07-greedy-classics.md#p11-minimum-number-of-refueling-stops-leetcode-871-hard) | Hard | Regret greedy |
+| 874 | [Walking Robot Simulation](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p3-walking-robot-simulation-leetcode-874-medium) | Medium | Grid simulation |
+| 875 | [Koko Eating Bananas](../04-sorting-searching/07-binary-search-on-answer.md#p1-koko-eating-bananas-leetcode-875-medium) | Medium | Binary search on answer |
 | 876 | [Middle of the Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p1-middle-of-the-linked-list-leetcode-876-easy) | Easy | Fast and slow pointers |
+| 877 | [Stone Game](../11-math-geometry-games/08-game-theory.md#p6-stone-game-leetcode-877-medium) | Medium | Game theory, Invariants and parity |
+| 878 | [Nth Magical Number](../04-sorting-searching/07-binary-search-on-answer.md#p15-nth-magical-number-leetcode-878-hard) | Hard | Binary search on answer, K-th by counting, Inclusion-exclusion |
 | 879 | [Profitable Schemes](../09-dynamic-programming/04-zero-one-knapsack.md#p12-profitable-schemes-leetcode-879-hard) | Hard | 0/1 knapsack, Counting DP |
+| 881 | [Boats to Save People](../05-core-patterns/01-two-pointers-opposite-ends.md#p9-boats-to-save-people-leetcode-881-medium) | Medium | Two pointers: opposite ends |
 | 882 | [Reachable Nodes In Subdivided Graph](../08-graphs/08-dijkstra.md#p11-reachable-nodes-in-subdivided-graph-leetcode-882-hard) | Hard | Dijkstra |
+| 886 | [Possible Bipartition](../08-graphs/05-cycle-detection-and-bipartite.md#p5-possible-bipartition-leetcode-886-medium) | Medium | Bipartite check |
+| 887 | [Super Egg Drop](../09-dynamic-programming/16-dp-state-design-tricks.md#p4-super-egg-drop-leetcode-887-hard) | Hard | DP optimization |
+| 889 | [Construct Binary Tree from Preorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p6-construct-binary-tree-from-preorder-and-postorder-traversal-leetcode-889-medium) | Medium | Tree construction, Divide and conquer |
+| 891 | [Sum of Subsequence Widths](../05-core-patterns/18-contribution-technique.md#p6-sum-of-subsequence-widths-leetcode-891-hard) | Hard | Contribution technique, Sorting |
+| 895 | [Maximum Frequency Stack](../13-design-problems/02-stack-and-queue-design.md#p3-maximum-frequency-stack-leetcode-895-hard) | Hard | Design: data structure, Frequency counting |
+| 898 | [Bitwise ORs of Subarrays](../05-core-patterns/17-bit-manipulation.md#p18-bitwise-ors-of-subarrays-leetcode-898-medium) | Medium | Subarray bitwise states |
+| 900 | [RLE Iterator](../13-design-problems/03-iterators.md#p4-rle-iterator-leetcode-900-medium) | Medium | Design: iterator |
+| 901 | [Online Stock Span](../05-core-patterns/12-monotonic-stack.md#p7-online-stock-span-leetcode-901-medium) | Medium | Monotonic stack, Design: data structure |
+| 902 | [Numbers At Most N Given Digit Set](../09-dynamic-programming/13-digit-dp.md#p3-numbers-at-most-n-given-digit-set-leetcode-902-hard) | Hard | Digit DP |
+| 903 | [Valid Permutations for DI Sequence](../09-dynamic-programming/14-counting-and-probability-dp.md#p10-valid-permutations-for-di-sequence-leetcode-903-hard) | Hard | Counting DP, Prefix sum |
 | 904 | [Fruit Into Baskets](../05-core-patterns/05-sliding-window-variable.md#p5-fruit-into-baskets-leetcode-904-medium) | Medium | Variable sliding window |
+| 905 | [Sort Array By Parity](../04-sorting-searching/01-elementary-sorts.md#p1-sort-array-by-parity-leetcode-905-easy) | Easy | Two pointers: opposite ends |
+| 906 | [Super Palindromes](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p15-super-palindromes-leetcode-906-hard) | Hard | Enumeration |
+| 907 | [Sum of Subarray Minimums](../05-core-patterns/12-monotonic-stack.md#p12-sum-of-subarray-minimums-leetcode-907-medium) | Medium | Contribution technique, Monotonic stack |
+| 909 | [Snakes and Ladders](../08-graphs/04-bfs-shortest-path-patterns.md#p5-snakes-and-ladders-leetcode-909-medium) | Medium | BFS shortest path |
+| 912 | [Sort an Array](../04-sorting-searching/02-merge-sort.md#p1-sort-an-array-leetcode-912-medium) | Medium | Sorting, Divide and conquer |
+| 913 | [Cat and Mouse](../11-math-geometry-games/08-game-theory.md#p11-cat-and-mouse-leetcode-913-hard) | Hard | Retrograde game analysis |
+| 918 | [Maximum Sum Circular Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p5-maximum-sum-circular-subarray-leetcode-918-medium) | Medium | Kadane |
+| 921 | [Minimum Add to Make Parentheses Valid](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p7-minimum-add-to-make-parentheses-valid-leetcode-921-medium) | Medium | Greedy |
+| 923 | [3Sum With Multiplicity](../05-core-patterns/01-two-pointers-opposite-ends.md#p12-3sum-with-multiplicity-leetcode-923-medium) | Medium | Two pointers: opposite ends |
+| 924 | [Minimize Malware Spread](../08-graphs/02-bfs-and-dfs.md#p8-minimize-malware-spread-leetcode-924-hard) | Hard | Graph DFS |
+| 925 | [Long Pressed Name](../05-core-patterns/02-two-pointers-same-direction.md#p5-long-pressed-name-leetcode-925-easy) | Easy | Run-length grouping, Two pointers: same direction |
 | 929 | [Unique Email Addresses](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p1-unique-email-addresses-leetcode-929-easy) | Easy | String parsing, Hash map lookup |
 | 930 | [Binary Subarrays With Sum](../05-core-patterns/05-sliding-window-variable.md#p14-binary-subarrays-with-sum-leetcode-930-medium) | Medium | Variable sliding window |
+| 931 | [Minimum Falling Path Sum](../09-dynamic-programming/03-grid-dp.md#p5-minimum-falling-path-sum-leetcode-931-medium) | Medium | Grid DP |
+| 932 | [Beautiful Array](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p5-beautiful-array-leetcode-932-medium) | Medium | Divide and conquer, Constructive |
 | 933 | [Number of Recent Calls](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p3-number-of-recent-calls-leetcode-933-easy) | Easy | Queue simulation |
+| 934 | [Shortest Bridge](../08-graphs/04-bfs-shortest-path-patterns.md#p8-shortest-bridge-leetcode-934-medium) | Medium | Grid DFS or BFS, Multi-source BFS |
+| 935 | [Knight Dialer](../11-math-geometry-games/05-matrix-exponentiation.md#p3-knight-dialer-leetcode-935-medium) | Medium | Matrix exponentiation, Counting DP |
+| 937 | [Reorder Data in Log Files](../04-sorting-searching/05-custom-sorting.md#p3-reorder-data-in-log-files-leetcode-937-medium) | Medium | Sorting with custom order |
+| 938 | [Range Sum of BST](../07-trees/06-bst-from-zero.md#p3-range-sum-of-bst-leetcode-938-easy) | Easy | BST property, Tree DFS |
+| 940 | [Distinct Subsequences II](../09-dynamic-programming/14-counting-and-probability-dp.md#p8-distinct-subsequences-ii-leetcode-940-hard) | Hard | Counting DP |
+| 943 | [Find the Shortest Superstring](../08-graphs/14-euler-and-hamiltonian-paths.md#p6-find-the-shortest-superstring-leetcode-943-hard) | Hard | Bitmask DP |
 | 946 | [Validate Stack Sequences](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p12-validate-stack-sequences-leetcode-946-medium) | Medium | Stack simulation |
+| 947 | [Most Stones Removed with Same Row or Column](../08-graphs/07-union-find.md#p3-most-stones-removed-with-same-row-or-column-leetcode-947-medium) | Medium | Union-Find |
 | 950 | [Reveal Cards In Increasing Order](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p11-reveal-cards-in-increasing-order-leetcode-950-medium) | Medium | Queue simulation |
+| 952 | [Largest Component Size by Common Factor](../11-math-geometry-games/02-primes-and-sieve.md#p7-largest-component-size-by-common-factor-leetcode-952-hard) | Hard | Number theory, Union-Find |
 | 956 | [Tallest Billboard](../09-dynamic-programming/04-zero-one-knapsack.md#p15-tallest-billboard-leetcode-956-hard) | Hard | 0/1 knapsack |
+| 957 | [Prison Cells After N Days](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p11-prison-cells-after-n-days-leetcode-957-medium) | Medium | Cycle detection |
+| 958 | [Check Completeness of a Binary Tree](../07-trees/04-tree-bfs-problems.md#p11-check-completeness-of-a-binary-tree-leetcode-958-medium) | Medium | Tree BFS |
+| 959 | [Regions Cut By Slashes](../08-graphs/07-union-find.md#p6-regions-cut-by-slashes-leetcode-959-medium) | Medium | Union-Find |
+| 962 | [Maximum Width Ramp](../05-core-patterns/12-monotonic-stack.md#p10-maximum-width-ramp-leetcode-962-medium) | Medium | Monotonic stack |
+| 963 | [Minimum Area Rectangle II](../11-math-geometry-games/07-computational-geometry.md#p8-minimum-area-rectangle-ii-leetcode-963-medium) | Medium | Geometry, Group by key |
+| 968 | [Binary Tree Cameras](../09-dynamic-programming/11-tree-dp.md#p4-binary-tree-cameras-leetcode-968-hard) | Hard | Tree DP |
+| 969 | [Pancake Sorting](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p2-pancake-sorting-leetcode-969-medium) | Medium | Sorting, In-place array manipulation |
+| 973 | [K Closest Points to Origin](../05-core-patterns/14-top-k-and-heaps.md#p5-k-closest-points-to-origin-leetcode-973-medium) | Medium | Top K with heap |
+| 974 | [Subarray Sums Divisible by K](../05-core-patterns/06-prefix-sums.md#p9-subarray-sums-divisible-by-k-leetcode-974-medium) | Medium | Prefix sum with hash map |
+| 975 | [Odd Even Jump](../05-core-patterns/19-ordered-set-patterns.md#p4-odd-even-jump-leetcode-975-hard) | Hard | Ordered set |
+| 977 | [Squares of a Sorted Array](../05-core-patterns/01-two-pointers-opposite-ends.md#p2-squares-of-a-sorted-array-leetcode-977-easy) | Easy | Two pointers: opposite ends |
+| 978 | [Longest Turbulent Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p3-longest-turbulent-subarray-leetcode-978-medium) | Medium | Kadane |
+| 979 | [Distribute Coins in Binary Tree](../07-trees/03-tree-dfs-problems.md#p23-distribute-coins-in-binary-tree-leetcode-979-medium) | Medium | Tree DFS |
+| 980 | [Unique Paths III](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p12-unique-paths-iii-leetcode-980-hard) | Hard | Backtracking: constraint search |
+| 981 | [Time Based Key-Value Store](../13-design-problems/04-hashing-and-randomized-design.md#p6-time-based-key-value-store-leetcode-981-medium) | Medium | Design: data structure, Binary search on index |
+| 983 | [Minimum Cost For Tickets](../09-dynamic-programming/05-unbounded-knapsack.md#p6-minimum-cost-for-tickets-leetcode-983-medium) | Medium | Unbounded knapsack |
+| 986 | [Interval List Intersections](../05-core-patterns/09-merge-intervals.md#p4-interval-list-intersections-leetcode-986-medium) | Medium | Merge intervals, Monotonic pointers |
+| 987 | [Vertical Order Traversal of a Binary Tree](../07-trees/02-tree-traversals.md#p11-vertical-order-traversal-of-a-binary-tree-leetcode-987-hard) | Hard | Tree DFS, Sorting with custom order |
+| 990 | [Satisfiability of Equality Equations](../08-graphs/07-union-find.md#p1-satisfiability-of-equality-equations-leetcode-990-medium) | Medium | Union-Find |
+| 991 | [Broken Calculator](../05-core-patterns/21-transform-the-input.md#p3-broken-calculator-leetcode-991-medium) | Medium | Reverse the process, Greedy |
 | 992 | [Subarrays with K Different Integers](../05-core-patterns/05-sliding-window-variable.md#p9-subarrays-with-k-different-integers-leetcode-992-hard) | Hard | Variable sliding window |
+| 994 | [Rotting Oranges](../08-graphs/04-bfs-shortest-path-patterns.md#p2-rotting-oranges-leetcode-994-medium) | Medium | Multi-source BFS |
+| 995 | [Minimum Number of K Consecutive Bit Flips](../05-core-patterns/07-difference-array-and-sweep-line.md#p14-minimum-number-of-k-consecutive-bit-flips-leetcode-995-hard) | Hard | Greedy, Difference array |
+| 996 | [Number of Squareful Arrays](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p10-number-of-squareful-arrays-leetcode-996-hard) | Hard | Backtracking: permutations |
+| 997 | [Find the Town Judge](../08-graphs/01-graph-from-zero.md#p2-find-the-town-judge-leetcode-997-easy) | Easy | Frequency counting |
+| 1000 | [Minimum Cost to Merge Stones](../09-dynamic-programming/09-interval-dp.md#p10-minimum-cost-to-merge-stones-leetcode-1000-hard) | Hard | Interval DP |
+| 1001 | [Grid Illumination](../02-arrays-strings-hashing/05-matrix-problems.md#p15-grid-illumination-leetcode-1001-hard) | Hard | Hash map lookup, Frequency counting |
 | 1004 | [Max Consecutive Ones III](../05-core-patterns/05-sliding-window-variable.md#p4-max-consecutive-ones-iii-leetcode-1004-medium) | Medium | Variable sliding window |
+| 1005 | [Maximize Sum Of Array After K Negations](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p3-maximize-sum-of-array-after-k-negations-leetcode-1005-easy) | Easy | Greedy, Sorting |
+| 1008 | [Construct Binary Search Tree from Preorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p7-construct-binary-search-tree-from-preorder-traversal-leetcode-1008-medium) | Medium | Tree construction, BST property |
+| 1011 | [Capacity To Ship Packages Within D Days](../04-sorting-searching/07-binary-search-on-answer.md#p8-capacity-to-ship-packages-within-d-days-leetcode-1011-medium) | Medium | Binary search on answer, Greedy |
+| 1012 | [Numbers With Repeated Digits](../09-dynamic-programming/13-digit-dp.md#p7-numbers-with-repeated-digits-leetcode-1012-hard) | Hard | Digit DP |
+| 1014 | [Best Sightseeing Pair](../05-core-patterns/22-left-and-right-scans.md#p2-best-sightseeing-pair-leetcode-1014-medium) | Medium | Prefix and suffix scan |
+| 1015 | [Smallest Integer Divisible by K](../11-math-geometry-games/03-modular-arithmetic.md#p4-smallest-integer-divisible-by-k-leetcode-1015-medium) | Medium | Modular arithmetic, Pigeonhole principle |
+| 1019 | [Next Greater Node In Linked List](../05-core-patterns/12-monotonic-stack.md#p4-next-greater-node-in-linked-list-leetcode-1019-medium) | Medium | Monotonic stack, Linked list manipulation |
+| 1020 | [Number of Enclaves](../08-graphs/03-grid-graphs.md#p5-number-of-enclaves-leetcode-1020-medium) | Medium | Grid DFS or BFS |
+| 1025 | [Divisor Game](../11-math-geometry-games/08-game-theory.md#p2-divisor-game-leetcode-1025-easy) | Easy | Game theory, Invariants and parity |
+| 1026 | [Maximum Difference Between Node and Ancestor](../07-trees/03-tree-dfs-problems.md#p17-maximum-difference-between-node-and-ancestor-leetcode-1026-medium) | Medium | Tree DFS |
+| 1027 | [Longest Arithmetic Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p8-longest-arithmetic-subsequence-leetcode-1027-medium) | Medium | LIS DP |
+| 1028 | [Recover a Tree From Preorder Traversal](../07-trees/02-tree-traversals.md#p12-recover-a-tree-from-preorder-traversal-leetcode-1028-hard) | Hard | Tree construction, Stack simulation |
+| 1029 | [Two City Scheduling](../04-sorting-searching/05-custom-sorting.md#p4-two-city-scheduling-leetcode-1029-medium) | Medium | Greedy |
+| 1032 | [Stream of Characters](../10-string-algorithms/05-aho-corasick.md#p3-stream-of-characters-leetcode-1032-hard) | Hard | Aho-Corasick |
+| 1033 | [Moving Stones Until Consecutive](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p10-moving-stones-until-consecutive-leetcode-1033-medium) | Medium | Constructive |
+| 1035 | [Uncrossed Lines](../09-dynamic-programming/07-lcs-and-edit-distance.md#p3-uncrossed-lines-leetcode-1035-medium) | Medium | LCS DP |
+| 1039 | [Minimum Score Triangulation of Polygon](../09-dynamic-programming/09-interval-dp.md#p2-minimum-score-triangulation-of-polygon-leetcode-1039-medium) | Medium | Interval DP |
+| 1041 | [Robot Bounded In Circle](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p2-robot-bounded-in-circle-leetcode-1041-medium) | Medium | Simulation |
+| 1042 | [Flower Planting With No Adjacent](../08-graphs/05-cycle-detection-and-bipartite.md#p1-flower-planting-with-no-adjacent-leetcode-1042-medium) | Medium | Graph coloring |
+| 1043 | [Partition Array for Maximum Sum](../09-dynamic-programming/02-one-dimensional-dp.md#p11-partition-array-for-maximum-sum-leetcode-1043-medium) | Medium | 1D DP |
+| 1044 | [Longest Duplicate Substring](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p4-longest-duplicate-substring-leetcode-1044-hard) | Hard | Rolling hash, Binary search on answer |
+| 1046 | [Last Stone Weight](../05-core-patterns/14-top-k-and-heaps.md#p2-last-stone-weight-leetcode-1046-easy) | Easy | Heap simulation |
 | 1047 | [Remove All Adjacent Duplicates In String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p4-remove-all-adjacent-duplicates-in-string-leetcode-1047-easy) | Easy | Stack simulation |
+| 1048 | [Longest String Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p6-longest-string-chain-leetcode-1048-medium) | Medium | LIS DP, Hash map lookup |
 | 1049 | [Last Stone Weight II](../09-dynamic-programming/04-zero-one-knapsack.md#p5-last-stone-weight-ii-leetcode-1049-medium) | Medium | 0/1 knapsack |
-| 1152 | [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium) | Medium | Group by key, Enumeration |
+| 1051 | [Height Checker](../04-sorting-searching/01-elementary-sorts.md#p2-height-checker-leetcode-1051-easy) | Easy | Sorting |
+| 1052 | [Grumpy Bookstore Owner](../05-core-patterns/04-sliding-window-fixed.md#p7-grumpy-bookstore-owner-leetcode-1052-medium) | Medium | Fixed sliding window |
+| 1059 | [All Paths from Source Lead to Destination](../08-graphs/05-cycle-detection-and-bipartite.md#p7-all-paths-from-source-lead-to-destination-leetcode-1059-medium-premium) | Medium (Premium) | Cycle detection |
+| 1066 | [Campus Bikes II](../08-graphs/16-bipartite-matching.md#p4-campus-bikes-ii-leetcode-1066-medium-premium) | Medium (Premium) | Bitmask DP |
+| 1071 | [Greatest Common Divisor of Strings](../11-math-geometry-games/01-number-basics.md#p7-greatest-common-divisor-of-strings-leetcode-1071-easy) | Easy | Number theory, String manipulation |
+| 1074 | [Number of Submatrices That Sum to Target](../05-core-patterns/06-prefix-sums.md#p14-number-of-submatrices-that-sum-to-target-leetcode-1074-hard) | Hard | Prefix sum with hash map |
+| 1089 | [Duplicate Zeros](../05-core-patterns/02-two-pointers-same-direction.md#p7-duplicate-zeros-leetcode-1089-easy) | Easy | Two pointers: same direction, In-place array manipulation |
+| 1091 | [Shortest Path in Binary Matrix](../08-graphs/04-bfs-shortest-path-patterns.md#p1-shortest-path-in-binary-matrix-leetcode-1091-medium) | Medium | BFS shortest path |
+| 1092 | [Shortest Common Supersequence](../09-dynamic-programming/07-lcs-and-edit-distance.md#p9-shortest-common-supersequence-leetcode-1092-hard) | Hard | LCS DP |
+| 1094 | [Car Pooling](../05-core-patterns/07-difference-array-and-sweep-line.md#p5-car-pooling-leetcode-1094-medium) | Medium | Difference array, Sweep line |
+| 1095 | [Find in Mountain Array](../04-sorting-searching/08-other-searches.md#p7-find-in-mountain-array-leetcode-1095-hard) | Hard | Binary search on index, Interactive problem |
+| 1109 | [Corporate Flight Bookings](../05-core-patterns/07-difference-array-and-sweep-line.md#p4-corporate-flight-bookings-leetcode-1109-medium) | Medium | Difference array |
+| 1114 | [Print in Order](../13-design-problems/06-concurrency-basics.md#p1-print-in-order-leetcode-1114-easy) | Easy | Concurrency |
+| 1115 | [Print FooBar Alternately](../13-design-problems/06-concurrency-basics.md#p3-print-foobar-alternately-leetcode-1115-medium) | Medium | Concurrency |
+| 1116 | [Print Zero Even Odd](../13-design-problems/06-concurrency-basics.md#p4-print-zero-even-odd-leetcode-1116-medium) | Medium | Concurrency |
+| 1117 | [Building H2O](../13-design-problems/06-concurrency-basics.md#p8-building-h2o-leetcode-1117-medium) | Medium | Concurrency |
+| 1122 | [Relative Sort Array](../04-sorting-searching/04-non-comparison-sorts.md#p1-relative-sort-array-leetcode-1122-easy) | Easy | Counting or bucket sort |
+| 1125 | [Smallest Sufficient Team](../09-dynamic-programming/12-bitmask-dp.md#p6-smallest-sufficient-team-leetcode-1125-hard) | Hard | Bitmask DP |
+| 1129 | [Shortest Path with Alternating Colors](../08-graphs/04-bfs-shortest-path-patterns.md#p7-shortest-path-with-alternating-colors-leetcode-1129-medium) | Medium | State-space BFS |
+| 1131 | [Maximum of Absolute Value Expression](../05-core-patterns/21-transform-the-input.md#p4-maximum-of-absolute-value-expression-leetcode-1131-medium) | Medium | Removing absolute values |
+| 1135 | [Connecting Cities With Minimum Cost](../08-graphs/11-minimum-spanning-tree.md#p3-connecting-cities-with-minimum-cost-leetcode-1135-medium-premium) | Medium (Premium) | Minimum spanning tree, Union-Find |
+| 1136 | [Parallel Courses](../08-graphs/06-topological-sort.md#p3-parallel-courses-leetcode-1136-medium-premium) | Medium (Premium) | Topological sort |
+| 1137 | [N-th Tribonacci Number](../09-dynamic-programming/02-one-dimensional-dp.md#p2-n-th-tribonacci-number-leetcode-1137-easy) | Easy | 1D DP |
+| 1140 | [Stone Game II](../11-math-geometry-games/08-game-theory.md#p9-stone-game-ii-leetcode-1140-medium) | Medium | Game theory, Prefix sum |
+| 1143 | [Longest Common Subsequence](../09-dynamic-programming/07-lcs-and-edit-distance.md#p1-longest-common-subsequence-leetcode-1143-medium) | Medium | LCS DP |
+| 1146 | [Snapshot Array](../12-advanced-data-structures/06-persistent-data-structures.md#p2-snapshot-array-leetcode-1146-medium) | Medium | Design: data structure, Binary search on index |
+| 1152 | [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium-premium) | Medium (Premium) | Group by key, Enumeration |
 | 1154 | [Day of the Year](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p3-day-of-the-year-leetcode-1154-easy) | Easy | Date and time arithmetic |
+| 1155 | [Number of Dice Rolls With Target Sum](../09-dynamic-programming/14-counting-and-probability-dp.md#p1-number-of-dice-rolls-with-target-sum-leetcode-1155-medium) | Medium | Counting DP |
+| 1157 | [Online Majority Element In Subarray](../12-advanced-data-structures/01-segment-tree.md#p5-online-majority-element-in-subarray-leetcode-1157-hard) | Hard | Segment tree |
+| 1161 | [Maximum Level Sum of a Binary Tree](../07-trees/04-tree-bfs-problems.md#p6-maximum-level-sum-of-a-binary-tree-leetcode-1161-medium) | Medium | Tree BFS |
+| 1163 | [Last Substring in Lexicographical Order](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p7-last-substring-in-lexicographical-order-leetcode-1163-hard) | Hard | Two pointers: same direction, Suffix array |
+| 1167 | [Minimum Cost to Connect Sticks](../06-recursion-backtracking-greedy/07-greedy-classics.md#p4-minimum-cost-to-connect-sticks-leetcode-1167-medium-premium) | Medium (Premium) | Greedy, Heap simulation |
+| 1168 | [Optimize Water Distribution in a Village](../08-graphs/11-minimum-spanning-tree.md#p5-optimize-water-distribution-in-a-village-leetcode-1168-hard-premium) | Hard (Premium) | Minimum spanning tree, Virtual node |
 | 1169 | [Invalid Transactions](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p10-invalid-transactions-leetcode-1169-medium) | Medium | String parsing, Group by key |
+| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p10-remove-zero-sum-consecutive-nodes-from-linked-list-leetcode-1171-medium) | Medium | Prefix sum with hash map |
+| 1172 | [Dinner Plate Stacks](../13-design-problems/02-stack-and-queue-design.md#p5-dinner-plate-stacks-leetcode-1172-hard) | Hard | Design: data structure, Ordered set |
+| 1178 | [Number of Valid Words for Each Puzzle](../09-dynamic-programming/12-bitmask-dp.md#p5-number-of-valid-words-for-each-puzzle-leetcode-1178-hard) | Hard | Bit manipulation, Hash map lookup |
 | 1185 | [Day of the Week](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p4-day-of-the-week-leetcode-1185-easy) | Easy | Date and time arithmetic |
+| 1186 | [Maximum Subarray Sum with One Deletion](../05-core-patterns/08-kadane-and-subarray-dp.md#p6-maximum-subarray-sum-with-one-deletion-leetcode-1186-medium) | Medium | Kadane |
+| 1188 | [Design Bounded Blocking Queue](../13-design-problems/06-concurrency-basics.md#p6-design-bounded-blocking-queue-leetcode-1188-medium-premium) | Medium (Premium) | Concurrency |
+| 1191 | [K-Concatenation Maximum Sum](../05-core-patterns/08-kadane-and-subarray-dp.md#p7-k-concatenation-maximum-sum-leetcode-1191-medium) | Medium | Kadane |
+| 1192 | [Critical Connections in a Network](../08-graphs/13-bridges-and-articulation-points.md#p1-critical-connections-in-a-network-leetcode-1192-hard) | Hard | Bridges and articulation points |
+| 1195 | [Fizz Buzz Multithreaded](../13-design-problems/06-concurrency-basics.md#p5-fizz-buzz-multithreaded-leetcode-1195-medium) | Medium | Concurrency |
+| 1197 | [Minimum Knight Moves](../08-graphs/04-bfs-shortest-path-patterns.md#p9-minimum-knight-moves-leetcode-1197-medium-premium) | Medium (Premium) | BFS shortest path, Implicit graph |
+| 1202 | [Smallest String With Swaps](../08-graphs/07-union-find.md#p4-smallest-string-with-swaps-leetcode-1202-medium) | Medium | Union-Find |
+| 1203 | [Sort Items by Groups Respecting Dependencies](../08-graphs/06-topological-sort.md#p11-sort-items-by-groups-respecting-dependencies-leetcode-1203-hard) | Hard | Topological sort |
+| 1206 | [Design Skiplist](../12-advanced-data-structures/08-skip-list.md#p1-design-skiplist-leetcode-1206-hard) | Hard | Skip list |
 | 1209 | [Remove All Adjacent Duplicates in String II](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p15-remove-all-adjacent-duplicates-in-string-ii-leetcode-1209-medium) | Medium | Stack simulation |
+| 1218 | [Longest Arithmetic Subsequence of Given Difference](../09-dynamic-programming/06-longest-increasing-subsequence.md#p3-longest-arithmetic-subsequence-of-given-difference-leetcode-1218-medium) | Medium | LIS DP, Hash map lookup |
+| 1220 | [Count Vowels Permutation](../09-dynamic-programming/14-counting-and-probability-dp.md#p4-count-vowels-permutation-leetcode-1220-hard) | Hard | Counting DP, State machine DP |
+| 1223 | [Dice Roll Simulation](../09-dynamic-programming/16-dp-state-design-tricks.md#p2-dice-roll-simulation-leetcode-1223-hard) | Hard | Counting DP |
+| 1224 | [Maximum Equal Frequency](../02-arrays-strings-hashing/04-hashing-patterns.md#p17-maximum-equal-frequency-leetcode-1224-hard) | Hard | Frequency counting |
+| 1226 | [The Dining Philosophers](../13-design-problems/06-concurrency-basics.md#p7-the-dining-philosophers-leetcode-1226-medium) | Medium | Concurrency |
+| 1231 | [Divide Chocolate](../04-sorting-searching/07-binary-search-on-answer.md#p12-divide-chocolate-leetcode-1231-hard-premium) | Hard (Premium) | Binary search on answer, Greedy |
 | 1234 | [Replace the Substring for Balanced String](../05-core-patterns/05-sliding-window-variable.md#p17-replace-the-substring-for-balanced-string-leetcode-1234-medium) | Medium | Variable sliding window |
+| 1235 | [Maximum Profit in Job Scheduling](../09-dynamic-programming/02-one-dimensional-dp.md#p15-maximum-profit-in-job-scheduling-leetcode-1235-hard) | Hard | 1D DP |
+| 1239 | [Maximum Length of a Concatenated String with Unique Characters](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p6-maximum-length-of-a-concatenated-string-with-unique-characters-leetcode-1239-medium) | Medium | Backtracking: subsets, Bit manipulation |
+| 1242 | [Web Crawler Multithreaded](../13-design-problems/06-concurrency-basics.md#p9-web-crawler-multithreaded-leetcode-1242-medium-premium) | Medium (Premium) | Concurrency, Graph BFS |
+| 1245 | [Tree Diameter](../09-dynamic-programming/11-tree-dp.md#p1-tree-diameter-leetcode-1245-medium-premium) | Medium (Premium) | Tree DP |
 | 1248 | [Count Number of Nice Subarrays](../05-core-patterns/05-sliding-window-variable.md#p15-count-number-of-nice-subarrays-leetcode-1248-medium) | Medium | Variable sliding window |
+| 1249 | [Minimum Remove to Make Valid Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p9-minimum-remove-to-make-valid-parentheses-leetcode-1249-medium) | Medium | Stack simulation |
+| 1254 | [Number of Closed Islands](../08-graphs/03-grid-graphs.md#p6-number-of-closed-islands-leetcode-1254-medium) | Medium | Grid DFS or BFS |
+| 1255 | [Maximum Score Words Formed by Letters](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p7-maximum-score-words-formed-by-letters-leetcode-1255-hard) | Hard | Backtracking: subsets |
+| 1268 | [Search Suggestions System](../07-trees/13-trie.md#p6-search-suggestions-system-leetcode-1268-medium) | Medium | Trie, Sorting |
+| 1269 | [Number of Ways to Stay in the Same Place After Some Steps](../09-dynamic-programming/01-dp-from-zero.md#p4-number-of-ways-to-stay-in-the-same-place-after-some-steps-leetcode-1269-hard) | Hard | Counting DP |
+| 1275 | [Find Winner on a Tic Tac Toe Game](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p1-find-winner-on-a-tic-tac-toe-game-leetcode-1275-easy) | Easy | Simulation |
+| 1277 | [Count Square Submatrices with All Ones](../09-dynamic-programming/03-grid-dp.md#p7-count-square-submatrices-with-all-ones-leetcode-1277-medium) | Medium | Grid DP |
+| 1278 | [Palindrome Partitioning III](../09-dynamic-programming/08-palindrome-dp.md#p4-palindrome-partitioning-iii-leetcode-1278-hard) | Hard | Palindrome DP |
+| 1279 | [Traffic Light Controlled Intersection](../13-design-problems/06-concurrency-basics.md#p2-traffic-light-controlled-intersection-leetcode-1279-easy-premium) | Easy (Premium) | Concurrency |
+| 1283 | [Find the Smallest Divisor Given a Threshold](../04-sorting-searching/07-binary-search-on-answer.md#p2-find-the-smallest-divisor-given-a-threshold-leetcode-1283-medium) | Medium | Binary search on answer |
+| 1288 | [Remove Covered Intervals](../05-core-patterns/09-merge-intervals.md#p5-remove-covered-intervals-leetcode-1288-medium) | Medium | Merge intervals, Sorting with custom order |
 | 1290 | [Convert Binary Number in a Linked List to Integer](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p1-convert-binary-number-in-a-linked-list-to-integer-leetcode-1290-easy) | Easy | Linked list manipulation |
+| 1293 | [Shortest Path in a Grid with Obstacles Elimination](../08-graphs/04-bfs-shortest-path-patterns.md#p14-shortest-path-in-a-grid-with-obstacles-elimination-leetcode-1293-hard) | Hard | State-space BFS |
+| 1310 | [XOR Queries of a Subarray](../05-core-patterns/17-bit-manipulation.md#p8-xor-queries-of-a-subarray-leetcode-1310-medium) | Medium | Prefix sum |
+| 1312 | [Minimum Insertion Steps to Make a String Palindrome](../09-dynamic-programming/08-palindrome-dp.md#p2-minimum-insertion-steps-to-make-a-string-palindrome-leetcode-1312-hard) | Hard | Palindrome DP |
+| 1314 | [Matrix Block Sum](../05-core-patterns/06-prefix-sums.md#p6-matrix-block-sum-leetcode-1314-medium) | Medium | Prefix sum |
+| 1316 | [Distinct Echo Substrings](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p3-distinct-echo-substrings-leetcode-1316-hard) | Hard | Rolling hash |
+| 1318 | [Minimum Flips to Make a OR b Equal to c](../05-core-patterns/17-bit-manipulation.md#p7-minimum-flips-to-make-a-or-b-equal-to-c-leetcode-1318-medium) | Medium | Bit manipulation |
+| 1319 | [Number of Operations to Make Network Connected](../08-graphs/07-union-find.md#p2-number-of-operations-to-make-network-connected-leetcode-1319-medium) | Medium | Union-Find |
+| 1326 | [Minimum Number of Taps to Open to Water a Garden](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p15-minimum-number-of-taps-to-open-to-water-a-garden-leetcode-1326-hard) | Hard | Greedy reach extension |
+| 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](../08-graphs/10-floyd-warshall-and-all-pairs.md#p3-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance-leetcode-1334-medium) | Medium | Floyd-Warshall |
+| 1335 | [Minimum Difficulty of a Job Schedule](../09-dynamic-programming/02-one-dimensional-dp.md#p18-minimum-difficulty-of-a-job-schedule-leetcode-1335-hard) | Hard | 1D DP |
+| 1343 | [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](../05-core-patterns/04-sliding-window-fixed.md#p6-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold-leetcode-1343-medium) | Medium | Fixed sliding window |
+| 1345 | [Jump Game IV](../08-graphs/04-bfs-shortest-path-patterns.md#p12-jump-game-iv-leetcode-1345-hard) | Hard | BFS shortest path |
+| 1349 | [Maximum Students Taking Exam](../09-dynamic-programming/12-bitmask-dp.md#p11-maximum-students-taking-exam-leetcode-1349-hard) | Hard | Bitmask DP |
+| 1353 | [Maximum Number of Events That Can Be Attended](../06-recursion-backtracking-greedy/07-greedy-classics.md#p8-maximum-number-of-events-that-can-be-attended-leetcode-1353-medium) | Medium | Greedy, Heap simulation |
 | 1358 | [Number of Substrings Containing All Three Characters](../05-core-patterns/05-sliding-window-variable.md#p13-number-of-substrings-containing-all-three-characters-leetcode-1358-medium) | Medium | Variable sliding window |
 | 1360 | [Number of Days Between Two Dates](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p5-number-of-days-between-two-dates-leetcode-1360-easy) | Easy | Date and time arithmetic |
+| 1365 | [How Many Numbers Are Smaller Than the Current Number](../04-sorting-searching/01-elementary-sorts.md#p3-how-many-numbers-are-smaller-than-the-current-number-leetcode-1365-easy) | Easy | Counting or bucket sort |
+| 1368 | [Minimum Cost to Make at Least One Valid Path in a Grid](../08-graphs/04-bfs-shortest-path-patterns.md#p16-minimum-cost-to-make-at-least-one-valid-path-in-a-grid-leetcode-1368-hard) | Hard | 0-1 BFS |
+| 1371 | [Find the Longest Substring Containing Vowels in Even Counts](../05-core-patterns/06-prefix-sums.md#p12-find-the-longest-substring-containing-vowels-in-even-counts-leetcode-1371-medium) | Medium | Prefix sum with hash map |
+| 1373 | [Maximum Sum BST in Binary Tree](../07-trees/06-bst-from-zero.md#p16-maximum-sum-bst-in-binary-tree-leetcode-1373-hard) | Hard | Tree DP, BST property |
+| 1376 | [Time Needed to Inform All Employees](../08-graphs/02-bfs-and-dfs.md#p6-time-needed-to-inform-all-employees-leetcode-1376-medium) | Medium | Tree DFS |
+| 1381 | [Design a Stack With Increment Operation](../13-design-problems/02-stack-and-queue-design.md#p1-design-a-stack-with-increment-operation-leetcode-1381-medium) | Medium | Design: data structure |
 | 1382 | [Balance a Binary Search Tree](../07-trees/07-avl-tree.md#p6-balance-a-binary-search-tree-leetcode-1382-medium) | Medium | Tree construction |
+| 1383 | [Maximum Performance of a Team](../05-core-patterns/14-top-k-and-heaps.md#p13-maximum-performance-of-a-team-leetcode-1383-hard) | Hard | Sorting, Top K with heap |
+| 1392 | [Longest Happy Prefix](../10-string-algorithms/02-kmp.md#p6-longest-happy-prefix-leetcode-1392-hard) | Hard | KMP |
+| 1396 | [Design Underground System](../13-design-problems/04-hashing-and-randomized-design.md#p4-design-underground-system-leetcode-1396-medium) | Medium | Design: data structure, Group by key |
+| 1397 | [Find All Good Strings](../10-string-algorithms/08-finite-automata-and-regex.md#p4-find-all-good-strings-leetcode-1397-hard) | Hard | Automaton DP, Digit DP, KMP |
+| 1401 | [Circle and Rectangle Overlapping](../11-math-geometry-games/07-computational-geometry.md#p5-circle-and-rectangle-overlapping-leetcode-1401-medium) | Medium | Geometry |
+| 1406 | [Stone Game III](../11-math-geometry-games/08-game-theory.md#p8-stone-game-iii-leetcode-1406-hard) | Hard | Game theory, 1D DP |
+| 1411 | [Number of Ways to Paint N × 3 Grid](../11-math-geometry-games/05-matrix-exponentiation.md#p4-number-of-ways-to-paint-n--3-grid-leetcode-1411-hard) | Hard | Matrix exponentiation, Counting DP |
+| 1423 | [Maximum Points You Can Obtain from Cards](../05-core-patterns/04-sliding-window-fixed.md#p9-maximum-points-you-can-obtain-from-cards-leetcode-1423-medium) | Medium | Fixed sliding window |
+| 1424 | [Diagonal Traverse II](../02-arrays-strings-hashing/05-matrix-problems.md#p10-diagonal-traverse-ii-leetcode-1424-medium) | Medium | Group by key |
+| 1425 | [Constrained Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p3-constrained-subsequence-sum-leetcode-1425-hard) | Hard | DP optimization, Monotonic queue |
 | 1429 | [First Unique Number](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p13-first-unique-number-leetcode-1429-medium-premium) | Medium (Premium) | Queue simulation, Frequency counting |
+| 1434 | [Number of Ways to Wear Different Hats to Each Other](../09-dynamic-programming/12-bitmask-dp.md#p8-number-of-ways-to-wear-different-hats-to-each-other-leetcode-1434-hard) | Hard | Bitmask DP |
+| 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../05-core-patterns/13-monotonic-queue.md#p2-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit-leetcode-1438-medium) | Medium | Monotonic queue, Variable sliding window |
+| 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](../05-core-patterns/16-k-way-merge.md#p8-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows-leetcode-1439-hard) | Hard | K-way merge |
+| 1448 | [Count Good Nodes in Binary Tree](../07-trees/03-tree-dfs-problems.md#p14-count-good-nodes-in-binary-tree-leetcode-1448-medium) | Medium | Tree DFS |
+| 1449 | [Form Largest Integer With Digits That Add up to Target](../09-dynamic-programming/05-unbounded-knapsack.md#p8-form-largest-integer-with-digits-that-add-up-to-target-leetcode-1449-hard) | Hard | Unbounded knapsack |
+| 1456 | [Maximum Number of Vowels in a Substring of Given Length](../05-core-patterns/04-sliding-window-fixed.md#p5-maximum-number-of-vowels-in-a-substring-of-given-length-leetcode-1456-medium) | Medium | Fixed sliding window |
+| 1462 | [Course Schedule IV](../08-graphs/10-floyd-warshall-and-all-pairs.md#p2-course-schedule-iv-leetcode-1462-medium) | Medium | Floyd-Warshall |
+| 1463 | [Cherry Pickup II](../09-dynamic-programming/03-grid-dp.md#p10-cherry-pickup-ii-leetcode-1463-hard) | Hard | Grid DP |
+| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](../08-graphs/02-bfs-and-dfs.md#p7-reorder-routes-to-make-all-paths-lead-to-the-city-zero-leetcode-1466-medium) | Medium | Graph DFS |
 | 1472 | [Design Browser History](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p4-design-browser-history-leetcode-1472-medium) | Medium | Design: data structure |
+| 1475 | [Final Prices With a Special Discount in a Shop](../05-core-patterns/12-monotonic-stack.md#p1-final-prices-with-a-special-discount-in-a-shop-leetcode-1475-easy) | Easy | Monotonic stack |
+| 1480 | [Running Sum of 1d Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p1-running-sum-of-1d-array-leetcode-1480-easy) | Easy | Prefix sum |
+| 1482 | [Minimum Number of Days to Make m Bouquets](../04-sorting-searching/07-binary-search-on-answer.md#p7-minimum-number-of-days-to-make-m-bouquets-leetcode-1482-medium) | Medium | Binary search on answer |
+| 1483 | [Kth Ancestor of a Tree Node](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p2-kth-ancestor-of-a-tree-node-leetcode-1483-hard) | Hard | Binary lifting |
+| 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](../08-graphs/11-minimum-spanning-tree.md#p7-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-leetcode-1489-hard) | Hard | Minimum spanning tree, Union-Find |
 | 1493 | [Longest Subarray of 1's After Deleting One Element](../05-core-patterns/05-sliding-window-variable.md#p10-longest-subarray-of-1s-after-deleting-one-element-leetcode-1493-medium) | Medium | Variable sliding window |
+| 1494 | [Parallel Courses II](../09-dynamic-programming/12-bitmask-dp.md#p10-parallel-courses-ii-leetcode-1494-hard) | Hard | Bitmask DP |
+| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](../05-core-patterns/01-two-pointers-opposite-ends.md#p11-number-of-subsequences-that-satisfy-the-given-sum-condition-leetcode-1498-medium) | Medium | Two pointers: opposite ends |
+| 1499 | [Max Value of Equation](../05-core-patterns/13-monotonic-queue.md#p5-max-value-of-equation-leetcode-1499-hard) | Hard | Monotonic queue, Separate the variables |
+| 1506 | [Find Root of N-Ary Tree](../07-trees/14-n-ary-trees.md#p6-find-root-of-n-ary-tree-leetcode-1506-medium-premium) | Medium (Premium) | Bit manipulation |
 | 1507 | [Reformat Date](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p2-reformat-date-leetcode-1507-easy) | Easy | String parsing |
+| 1510 | [Stone Game IV](../11-math-geometry-games/08-game-theory.md#p7-stone-game-iv-leetcode-1510-hard) | Hard | Game theory, 1D DP |
 | 1514 | [Path with Maximum Probability](../08-graphs/08-dijkstra.md#p3-path-with-maximum-probability-leetcode-1514-medium) | Medium | Dijkstra |
+| 1521 | [Find a Value of a Mysterious Function Closest to Target](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p4-find-a-value-of-a-mysterious-function-closest-to-target-leetcode-1521-hard) | Hard | Sparse table, Binary search on index, Subarray bitwise states |
+| 1522 | [Diameter of N-Ary Tree](../07-trees/14-n-ary-trees.md#p7-diameter-of-n-ary-tree-leetcode-1522-medium-premium) | Medium (Premium) | Tree DP |
+| 1537 | [Get the Maximum Score](../05-core-patterns/02-two-pointers-same-direction.md#p11-get-the-maximum-score-leetcode-1537-hard) | Hard | Two pointers: same direction, Greedy |
+| 1539 | [Kth Missing Positive Number](../04-sorting-searching/06-binary-search-basics.md#p8-kth-missing-positive-number-leetcode-1539-easy) | Easy | Binary search on index |
+| 1542 | [Find Longest Awesome Substring](../05-core-patterns/17-bit-manipulation.md#p19-find-longest-awesome-substring-leetcode-1542-hard) | Hard | Prefix sum with hash map |
+| 1547 | [Minimum Cost to Cut a Stick](../09-dynamic-programming/09-interval-dp.md#p4-minimum-cost-to-cut-a-stick-leetcode-1547-hard) | Hard | Interval DP |
+| 1552 | [Magnetic Force Between Two Balls](../04-sorting-searching/07-binary-search-on-answer.md#p9-magnetic-force-between-two-balls-leetcode-1552-medium) | Medium | Binary search on answer, Greedy |
+| 1557 | [Minimum Number of Vertices to Reach All Nodes](../08-graphs/01-graph-from-zero.md#p3-minimum-number-of-vertices-to-reach-all-nodes-leetcode-1557-medium) | Medium | Frequency counting |
+| 1568 | [Minimum Number of Days to Disconnect Island](../08-graphs/13-bridges-and-articulation-points.md#p3-minimum-number-of-days-to-disconnect-island-leetcode-1568-hard) | Hard | Bridges and articulation points |
+| 1569 | [Number of Ways to Reorder Array to Get Same BST](../11-math-geometry-games/04-combinatorics.md#p11-number-of-ways-to-reorder-array-to-get-same-bst-leetcode-1569-hard) | Hard | Combinatorics, Divide and conquer |
+| 1570 | [Dot Product of Two Sparse Vectors](../13-design-problems/04-hashing-and-randomized-design.md#p2-dot-product-of-two-sparse-vectors-leetcode-1570-medium-premium) | Medium (Premium) | Design: data structure, Two pointers: same direction |
+| 1572 | [Matrix Diagonal Sum](../02-arrays-strings-hashing/05-matrix-problems.md#p3-matrix-diagonal-sum-leetcode-1572-easy) | Easy | Matrix traversal |
+| 1579 | [Remove Max Number of Edges to Keep Graph Fully Traversable](../08-graphs/07-union-find.md#p9-remove-max-number-of-edges-to-keep-graph-fully-traversable-leetcode-1579-hard) | Hard | Union-Find |
+| 1584 | [Min Cost to Connect All Points](../08-graphs/11-minimum-spanning-tree.md#p4-min-cost-to-connect-all-points-leetcode-1584-medium) | Medium | Minimum spanning tree |
+| 1588 | [Sum of All Odd Length Subarrays](../05-core-patterns/18-contribution-technique.md#p1-sum-of-all-odd-length-subarrays-leetcode-1588-easy) | Easy | Contribution technique |
+| 1590 | [Make Sum Divisible by P](../05-core-patterns/06-prefix-sums.md#p11-make-sum-divisible-by-p-leetcode-1590-medium) | Medium | Prefix sum with hash map |
+| 1599 | [Maximum Profit of Operating a Centennial Wheel](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p7-maximum-profit-of-operating-a-centennial-wheel-leetcode-1599-medium) | Medium | Simulation |
+| 1601 | [Maximum Number of Achievable Transfer Requests](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p8-maximum-number-of-achievable-transfer-requests-leetcode-1601-hard) | Hard | Backtracking: subsets |
+| 1603 | [Design Parking System](../13-design-problems/05-system-style-design.md#p1-design-parking-system-leetcode-1603-easy) | Easy | Design: data structure |
+| 1606 | [Find Servers That Handled Most Number of Requests](../05-core-patterns/19-ordered-set-patterns.md#p3-find-servers-that-handled-most-number-of-requests-leetcode-1606-hard) | Hard | Ordered set |
+| 1610 | [Maximum Number of Visible Points](../11-math-geometry-games/07-computational-geometry.md#p12-maximum-number-of-visible-points-leetcode-1610-hard) | Hard | Angular sweep, Variable sliding window |
+| 1611 | [Minimum One Bit Operations to Make Integers Zero](../05-core-patterns/17-bit-manipulation.md#p20-minimum-one-bit-operations-to-make-integers-zero-leetcode-1611-hard) | Hard | Bit manipulation |
+| 1615 | [Maximal Network Rank](../08-graphs/01-graph-from-zero.md#p5-maximal-network-rank-leetcode-1615-medium) | Medium | Enumeration, Frequency counting |
+| 1622 | [Fancy Sequence](../13-design-problems/05-system-style-design.md#p14-fancy-sequence-leetcode-1622-hard) | Hard | Design: data structure, Modular arithmetic |
 | 1631 | [Path With Minimum Effort](../08-graphs/08-dijkstra.md#p5-path-with-minimum-effort-leetcode-1631-medium) | Medium | Dijkstra |
+| 1636 | [Sort Array by Increasing Frequency](../04-sorting-searching/05-custom-sorting.md#p1-sort-array-by-increasing-frequency-leetcode-1636-easy) | Easy | Sorting with custom order |
+| 1641 | [Count Sorted Vowel Strings](../11-math-geometry-games/04-combinatorics.md#p4-count-sorted-vowel-strings-leetcode-1641-medium) | Medium | Combinatorics |
+| 1642 | [Furthest Building You Can Reach](../05-core-patterns/14-top-k-and-heaps.md#p10-furthest-building-you-can-reach-leetcode-1642-medium) | Medium | Regret greedy, Top K with heap |
+| 1643 | [Kth Smallest Instructions](../11-math-geometry-games/04-combinatorics.md#p9-kth-smallest-instructions-leetcode-1643-hard) | Hard | K-th by counting, Combinatorics |
+| 1647 | [Minimum Deletions to Make Character Frequencies Unique](../02-arrays-strings-hashing/04-hashing-patterns.md#p16-minimum-deletions-to-make-character-frequencies-unique-leetcode-1647-medium) | Medium | Frequency counting, Greedy |
+| 1649 | [Create Sorted Array through Instructions](../12-advanced-data-structures/03-fenwick-tree.md#p4-create-sorted-array-through-instructions-leetcode-1649-hard) | Hard | Fenwick tree |
+| 1650 | [Lowest Common Ancestor of a Binary Tree III](../07-trees/03-tree-dfs-problems.md#p20-lowest-common-ancestor-of-a-binary-tree-iii-leetcode-1650-medium-premium) | Medium (Premium) | Lowest common ancestor |
+| 1652 | [Defuse the Bomb](../05-core-patterns/04-sliding-window-fixed.md#p3-defuse-the-bomb-leetcode-1652-easy) | Easy | Fixed sliding window |
+| 1655 | [Distribute Repeating Integers](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p6-distribute-repeating-integers-leetcode-1655-hard) | Hard | Bitmask DP, Frequency counting |
+| 1665 | [Minimum Initial Energy to Finish Tasks](../04-sorting-searching/05-custom-sorting.md#p8-minimum-initial-energy-to-finish-tasks-leetcode-1665-hard) | Hard | Greedy |
+| 1668 | [Maximum Repeating Substring](../10-string-algorithms/02-kmp.md#p2-maximum-repeating-substring-leetcode-1668-easy) | Easy | KMP, 1D DP |
+| 1669 | [Merge In Between Linked Lists](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p2-merge-in-between-linked-lists-leetcode-1669-medium) | Medium | Linked list manipulation |
 | 1670 | [Design Front Middle Back Queue](../03-linked-lists-stacks-queues/09-deque.md#p4-design-front-middle-back-queue-leetcode-1670-medium) | Medium | Deque, Design: data structure |
+| 1671 | [Minimum Number of Removals to Make Mountain Array](../09-dynamic-programming/06-longest-increasing-subsequence.md#p11-minimum-number-of-removals-to-make-mountain-array-leetcode-1671-hard) | Hard | LIS DP, Prefix and suffix scan |
+| 1675 | [Minimize Deviation in Array](../05-core-patterns/19-ordered-set-patterns.md#p2-minimize-deviation-in-array-leetcode-1675-hard) | Hard | Ordered set |
+| 1696 | [Jump Game VI](../05-core-patterns/13-monotonic-queue.md#p3-jump-game-vi-leetcode-1696-medium) | Medium | Monotonic queue, DP optimization |
+| 1697 | [Checking Existence of Edge Length Limited Paths](../08-graphs/07-union-find.md#p10-checking-existence-of-edge-length-limited-paths-leetcode-1697-hard) | Hard | Union-Find |
 | 1700 | [Number of Students Unable to Eat Lunch](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p2-number-of-students-unable-to-eat-lunch-leetcode-1700-easy) | Easy | Queue simulation |
+| 1703 | [Minimum Adjacent Swaps for K Consecutive Ones](../05-core-patterns/21-transform-the-input.md#p6-minimum-adjacent-swaps-for-k-consecutive-ones-leetcode-1703-hard) | Hard | Separate the variables, Median minimizes distance, Prefix sum |
+| 1706 | [Where Will the Ball Fall](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p4-where-will-the-ball-fall-leetcode-1706-medium) | Medium | Grid simulation |
+| 1707 | [Maximum XOR With an Element From Array](../07-trees/13-trie.md#p8-maximum-xor-with-an-element-from-array-leetcode-1707-hard) | Hard | Trie, Offline query processing, Bit manipulation |
+| 1713 | [Minimum Operations to Make a Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p13-minimum-operations-to-make-a-subsequence-leetcode-1713-hard) | Hard | LIS DP, Hash map lookup |
 | 1721 | [Swapping Nodes in a Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p10-swapping-nodes-in-a-linked-list-leetcode-1721-medium) | Medium | Fast and slow pointers |
+| 1723 | [Find Minimum Time to Finish All Jobs](../09-dynamic-programming/12-bitmask-dp.md#p9-find-minimum-time-to-finish-all-jobs-leetcode-1723-hard) | Hard | Bitmask DP |
+| 1732 | [Find the Highest Altitude](../05-core-patterns/06-prefix-sums.md#p2-find-the-highest-altitude-leetcode-1732-easy) | Easy | Prefix sum |
+| 1749 | [Maximum Absolute Sum of Any Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p2-maximum-absolute-sum-of-any-subarray-leetcode-1749-medium) | Medium | Kadane |
 | 1752 | [Check if Array Is Sorted and Rotated](../03-linked-lists-stacks-queues/08-circular-queue.md#p3-check-if-array-is-sorted-and-rotated-leetcode-1752-easy) | Easy | Array simulation |
+| 1755 | [Closest Subsequence Sum](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p3-closest-subsequence-sum-leetcode-1755-hard) | Hard | Meet in the middle |
+| 1760 | [Minimum Limit of Balls in a Bag](../04-sorting-searching/07-binary-search-on-answer.md#p6-minimum-limit-of-balls-in-a-bag-leetcode-1760-medium) | Medium | Binary search on answer |
+| 1762 | [Buildings With an Ocean View](../05-core-patterns/12-monotonic-stack.md#p6-buildings-with-an-ocean-view-leetcode-1762-medium-premium) | Medium (Premium) | Monotonic stack |
+| 1791 | [Find Center of Star Graph](../08-graphs/01-graph-from-zero.md#p1-find-center-of-star-graph-leetcode-1791-easy) | Easy | Candidate elimination |
+| 1793 | [Maximum Score of a Good Subarray](../05-core-patterns/01-two-pointers-opposite-ends.md#p14-maximum-score-of-a-good-subarray-leetcode-1793-hard) | Hard | Two pointers: opposite ends |
+| 1819 | [Number of Different Subsequences GCDs](../11-math-geometry-games/11-gcd-counting-and-mobius.md#p3-number-of-different-subsequences-gcds-leetcode-1819-hard) | Hard | Harmonic enumeration |
+| 1820 | [Maximum Number of Accepted Invitations](../08-graphs/16-bipartite-matching.md#p2-maximum-number-of-accepted-invitations-leetcode-1820-medium-premium) | Medium (Premium) | Bipartite matching |
+| 1823 | [Find the Winner of the Circular Game](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p5-find-the-winner-of-the-circular-game-leetcode-1823-medium) | Medium | Recursion |
+| 1825 | [Finding MK Average](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p4-finding-mk-average-leetcode-1825-hard) | Hard | Order statistics tree, Fenwick tree, Design: data structure |
+| 1834 | [Single-Threaded CPU](../05-core-patterns/14-top-k-and-heaps.md#p9-single-threaded-cpu-leetcode-1834-medium) | Medium | Heap simulation, Sorting |
 | 1838 | [Frequency of the Most Frequent Element](../05-core-patterns/05-sliding-window-variable.md#p16-frequency-of-the-most-frequent-element-leetcode-1838-medium) | Medium | Variable sliding window, Sorting |
+| 1845 | [Seat Reservation Manager](../07-trees/11-heap-from-zero.md#p8-seat-reservation-manager-leetcode-1845-medium) | Medium | Design: data structure, Heap simulation |
+| 1851 | [Minimum Interval to Include Each Query](../05-core-patterns/09-merge-intervals.md#p11-minimum-interval-to-include-each-query-leetcode-1851-hard) | Hard | Offline query processing, Heap simulation |
+| 1854 | [Maximum Population Year](../05-core-patterns/07-difference-array-and-sweep-line.md#p1-maximum-population-year-leetcode-1854-easy) | Easy | Difference array |
+| 1863 | [Sum of All Subset XOR Totals](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p1-sum-of-all-subset-xor-totals-leetcode-1863-easy) | Easy | Backtracking: subsets |
+| 1866 | [Number of Ways to Rearrange Sticks With K Sticks Visible](../11-math-geometry-games/04-combinatorics.md#p10-number-of-ways-to-rearrange-sticks-with-k-sticks-visible-leetcode-1866-hard) | Hard | Counting DP, Combinatorics |
+| 1883 | [Minimum Skips to Arrive at Meeting On Time](../09-dynamic-programming/16-dp-state-design-tricks.md#p3-minimum-skips-to-arrive-at-meeting-on-time-leetcode-1883-hard) | Hard | 0/1 knapsack |
+| 1884 | [Egg Drop With 2 Eggs and N Floors](../09-dynamic-programming/16-dp-state-design-tricks.md#p1-egg-drop-with-2-eggs-and-n-floors-leetcode-1884-medium) | Medium | 1D DP |
+| 1893 | [Check if All the Integers in a Range Are Covered](../05-core-patterns/07-difference-array-and-sweep-line.md#p2-check-if-all-the-integers-in-a-range-are-covered-leetcode-1893-easy) | Easy | Difference array |
+| 1899 | [Merge Triplets to Form Target Triplet](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p10-merge-triplets-to-form-target-triplet-leetcode-1899-medium) | Medium | Greedy |
+| 1901 | [Find a Peak Element II](../04-sorting-searching/06-binary-search-basics.md#p17-find-a-peak-element-ii-leetcode-1901-medium) | Medium | Binary search on index |
+| 1905 | [Count Sub Islands](../08-graphs/03-grid-graphs.md#p7-count-sub-islands-leetcode-1905-medium) | Medium | Grid DFS or BFS |
+| 1911 | [Maximum Alternating Subsequence Sum](../09-dynamic-programming/10-state-machine-dp.md#p4-maximum-alternating-subsequence-sum-leetcode-1911-medium) | Medium | State machine DP |
+| 1912 | [Design Movie Rental System](../13-design-problems/04-hashing-and-randomized-design.md#p11-design-movie-rental-system-leetcode-1912-hard) | Hard | Design: data structure, Ordered set, Hash map lookup |
+| 1916 | [Count Ways to Build Rooms in an Ant Colony](../11-math-geometry-games/03-modular-arithmetic.md#p8-count-ways-to-build-rooms-in-an-ant-colony-leetcode-1916-hard) | Hard | Modular arithmetic, Combinatorics, Tree DP |
+| 1922 | [Count Good Numbers](../11-math-geometry-games/03-modular-arithmetic.md#p2-count-good-numbers-leetcode-1922-medium) | Medium | Modular arithmetic |
+| 1923 | [Longest Common Subpath](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p5-longest-common-subpath-leetcode-1923-hard) | Hard | Rolling hash, Binary search on answer |
 | 1928 | [Minimum Cost to Reach Destination in Time](../08-graphs/08-dijkstra.md#p12-minimum-cost-to-reach-destination-in-time-leetcode-1928-hard) | Hard | Dijkstra |
+| 1932 | [Merge BSTs to Create Single BST](../07-trees/05-tree-construction-and-serialization.md#p12-merge-bsts-to-create-single-bst-leetcode-1932-hard) | Hard | Tree construction, BST property, Hash map lookup |
+| 1937 | [Maximum Number of Points with Cost](../09-dynamic-programming/03-grid-dp.md#p8-maximum-number-of-points-with-cost-leetcode-1937-medium) | Medium | Grid DP, Separate the variables |
+| 1944 | [Number of Visible People in a Queue](../05-core-patterns/12-monotonic-stack.md#p17-number-of-visible-people-in-a-queue-leetcode-1944-hard) | Hard | Monotonic stack |
+| 1947 | [Maximum Compatibility Score Sum](../08-graphs/16-bipartite-matching.md#p3-maximum-compatibility-score-sum-leetcode-1947-medium) | Medium | Bitmask DP |
+| 1950 | [Maximum of Minimum Values in All Subarrays](../05-core-patterns/12-monotonic-stack.md#p14-maximum-of-minimum-values-in-all-subarrays-leetcode-1950-medium-premium) | Medium (Premium) | Monotonic stack |
+| 1960 | [Maximum Product of the Length of Two Palindromic Substrings](../10-string-algorithms/01-palindromes-and-manacher.md#p7-maximum-product-of-the-length-of-two-palindromic-substrings-leetcode-1960-hard) | Hard | Manacher, Prefix and suffix scan |
+| 1962 | [Remove Stones to Minimize the Total](../05-core-patterns/14-top-k-and-heaps.md#p7-remove-stones-to-minimize-the-total-leetcode-1962-medium) | Medium | Greedy, Heap simulation |
+| 1964 | [Find the Longest Valid Obstacle Course at Each Position](../09-dynamic-programming/06-longest-increasing-subsequence.md#p10-find-the-longest-valid-obstacle-course-at-each-position-leetcode-1964-hard) | Hard | LIS DP |
+| 1971 | [Find if Path Exists in Graph](../08-graphs/02-bfs-and-dfs.md#p1-find-if-path-exists-in-graph-leetcode-1971-easy) | Easy | Graph BFS |
 | 1976 | [Number of Ways to Arrive at Destination](../08-graphs/08-dijkstra.md#p7-number-of-ways-to-arrive-at-destination-leetcode-1976-medium) | Medium | Dijkstra |
+| 1986 | [Minimum Number of Work Sessions to Finish the Tasks](../09-dynamic-programming/12-bitmask-dp.md#p3-minimum-number-of-work-sessions-to-finish-the-tasks-leetcode-1986-medium) | Medium | Bitmask DP |
+| 2003 | [Smallest Missing Genetic Value in Each Subtree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p6-smallest-missing-genetic-value-in-each-subtree-leetcode-2003-hard) | Hard | Euler tour |
 | 2009 | [Minimum Number of Operations to Make Array Continuous](../05-core-patterns/05-sliding-window-variable.md#p20-minimum-number-of-operations-to-make-array-continuous-leetcode-2009-hard) | Hard | Variable sliding window, Sorting |
+| 2013 | [Detect Squares](../13-design-problems/04-hashing-and-randomized-design.md#p8-detect-squares-leetcode-2013-medium) | Medium | Design: data structure, Frequency counting, Enumeration |
+| 2025 | [Maximum Number of Ways to Partition an Array](../02-arrays-strings-hashing/04-hashing-patterns.md#p18-maximum-number-of-ways-to-partition-an-array-leetcode-2025-hard) | Hard | Prefix sum with hash map |
+| 2034 | [Stock Price Fluctuation](../13-design-problems/04-hashing-and-randomized-design.md#p9-stock-price-fluctuation-leetcode-2034-medium) | Medium | Design: data structure, Ordered set, Lazy deletion |
+| 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p4-partition-array-into-two-arrays-to-minimize-sum-difference-leetcode-2035-hard) | Hard | Meet in the middle |
+| 2038 | [Remove Colored Pieces if Both Neighbors are the Same Color](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p8-remove-colored-pieces-if-both-neighbors-are-the-same-color-leetcode-2038-medium) | Medium | Invariants and parity |
+| 2044 | [Count Number of Maximum Bitwise-OR Subsets](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p5-count-number-of-maximum-bitwise-or-subsets-leetcode-2044-medium) | Medium | Backtracking: subsets |
 | 2045 | [Second Minimum Time to Reach Destination](../08-graphs/08-dijkstra.md#p14-second-minimum-time-to-reach-destination-leetcode-2045-hard) | Hard | Dijkstra |
+| 2050 | [Parallel Courses III](../08-graphs/06-topological-sort.md#p8-parallel-courses-iii-leetcode-2050-hard) | Hard | DP on a DAG |
+| 2063 | [Vowels of All Substrings](../05-core-patterns/18-contribution-technique.md#p2-vowels-of-all-substrings-leetcode-2063-medium) | Medium | Contribution technique |
+| 2064 | [Minimized Maximum of Products Distributed to Any Store](../04-sorting-searching/07-binary-search-on-answer.md#p5-minimized-maximum-of-products-distributed-to-any-store-leetcode-2064-medium) | Medium | Binary search on answer |
+| 2069 | [Walking Robot Simulation II](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p6-walking-robot-simulation-ii-leetcode-2069-medium) | Medium | Simulation |
+| 2070 | [Most Beautiful Item for Each Query](../05-core-patterns/20-offline-query-processing.md#p1-most-beautiful-item-for-each-query-leetcode-2070-medium) | Medium | Offline query processing, Sorting |
 | 2073 | [Time Needed to Buy Tickets](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p1-time-needed-to-buy-tickets-leetcode-2073-easy) | Easy | Queue simulation |
+| 2074 | [Reverse Nodes in Even Length Groups](../05-core-patterns/11-in-place-linked-list-reversal.md#p4-reverse-nodes-in-even-length-groups-leetcode-2074-medium) | Medium | In-place linked list reversal |
+| 2090 | [K Radius Subarray Averages](../05-core-patterns/04-sliding-window-fixed.md#p8-k-radius-subarray-averages-leetcode-2090-medium) | Medium | Fixed sliding window |
+| 2092 | [Find All People With Secret](../08-graphs/02-bfs-and-dfs.md#p9-find-all-people-with-secret-leetcode-2092-hard) | Hard | Graph BFS, Sorting |
 | 2095 | [Delete the Middle Node of a Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p5-delete-the-middle-node-of-a-linked-list-leetcode-2095-medium) | Medium | Fast and slow pointers |
+| 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](../07-trees/03-tree-dfs-problems.md#p24-step-by-step-directions-from-a-binary-tree-node-to-another-leetcode-2096-medium) | Medium | Tree DFS, Lowest common ancestor |
+| 2097 | [Valid Arrangement of Pairs](../08-graphs/14-euler-and-hamiltonian-paths.md#p3-valid-arrangement-of-pairs-leetcode-2097-hard) | Hard | Euler path |
+| 2102 | [Sequentially Ordinal Rank Tracker](../05-core-patterns/15-two-heaps.md#p3-sequentially-ordinal-rank-tracker-leetcode-2102-hard) | Hard | Two heaps |
+| 2104 | [Sum of Subarray Ranges](../05-core-patterns/12-monotonic-stack.md#p13-sum-of-subarray-ranges-leetcode-2104-medium) | Medium | Contribution technique, Monotonic stack |
+| 2115 | [Find All Possible Recipes from Given Supplies](../08-graphs/06-topological-sort.md#p4-find-all-possible-recipes-from-given-supplies-leetcode-2115-medium) | Medium | Topological sort |
+| 2127 | [Maximum Employees to Be Invited to a Meeting](../08-graphs/12-strongly-connected-components.md#p5-maximum-employees-to-be-invited-to-a-meeting-leetcode-2127-hard) | Hard | Functional graph |
 | 2130 | [Maximum Twin Sum of a Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p8-maximum-twin-sum-of-a-linked-list-leetcode-2130-medium) | Medium | Fast and slow pointers, In-place linked list reversal |
+| 2132 | [Stamping the Grid](../05-core-patterns/07-difference-array-and-sweep-line.md#p16-stamping-the-grid-leetcode-2132-hard) | Hard | 2D difference array, Prefix sum |
 | 2134 | [Minimum Swaps to Group All 1's Together II](../03-linked-lists-stacks-queues/08-circular-queue.md#p9-minimum-swaps-to-group-all-1s-together-ii-leetcode-2134-medium) | Medium | Fixed sliding window |
+| 2140 | [Solving Questions With Brainpower](../09-dynamic-programming/02-one-dimensional-dp.md#p13-solving-questions-with-brainpower-leetcode-2140-medium) | Medium | 1D DP |
+| 2160 | [Minimum Sum of Four Digit Number After Splitting Digits](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p4-minimum-sum-of-four-digit-number-after-splitting-digits-leetcode-2160-easy) | Easy | Greedy, Sorting |
+| 2163 | [Minimum Difference in Sums After Removal of Elements](../05-core-patterns/22-left-and-right-scans.md#p6-minimum-difference-in-sums-after-removal-of-elements-leetcode-2163-hard) | Hard | Prefix and suffix scan, Top K with heap |
+| 2179 | [Count Good Triplets in an Array](../12-advanced-data-structures/03-fenwick-tree.md#p5-count-good-triplets-in-an-array-leetcode-2179-hard) | Hard | Fenwick tree, Contribution technique |
+| 2187 | [Minimum Time to Complete Trips](../04-sorting-searching/07-binary-search-on-answer.md#p4-minimum-time-to-complete-trips-leetcode-2187-medium) | Medium | Binary search on answer |
 | 2203 | [Minimum Weighted Subgraph With the Required Paths](../08-graphs/08-dijkstra.md#p10-minimum-weighted-subgraph-with-the-required-paths-leetcode-2203-hard) | Hard | Dijkstra |
 | 2218 | [Maximum Value of K Coins From Piles](../09-dynamic-programming/04-zero-one-knapsack.md#p11-maximum-value-of-k-coins-from-piles-leetcode-2218-hard) | Hard | 0/1 knapsack, Prefix sum |
+| 2221 | [Find Triangular Sum of an Array](../11-math-geometry-games/04-combinatorics.md#p8-find-triangular-sum-of-an-array-leetcode-2221-medium) | Medium | Combinatorics, Array simulation |
+| 2222 | [Number of Ways to Select Buildings](../05-core-patterns/22-left-and-right-scans.md#p3-number-of-ways-to-select-buildings-leetcode-2222-medium) | Medium | Prefix and suffix scan |
+| 2223 | [Sum of Scores of Built Strings](../10-string-algorithms/03-z-algorithm.md#p3-sum-of-scores-of-built-strings-leetcode-2223-hard) | Hard | Z-algorithm |
+| 2226 | [Maximum Candies Allocated to K Children](../04-sorting-searching/07-binary-search-on-answer.md#p3-maximum-candies-allocated-to-k-children-leetcode-2226-medium) | Medium | Binary search on answer |
+| 2236 | [Root Equals Sum of Children](../07-trees/01-binary-tree-from-zero.md#p1-root-equals-sum-of-children-leetcode-2236-easy) | Easy | Tree DFS |
+| 2246 | [Longest Path With Different Adjacent Characters](../09-dynamic-programming/11-tree-dp.md#p3-longest-path-with-different-adjacent-characters-leetcode-2246-hard) | Hard | Tree DP |
+| 2251 | [Number of Flowers in Full Bloom](../05-core-patterns/07-difference-array-and-sweep-line.md#p13-number-of-flowers-in-full-bloom-leetcode-2251-hard) | Hard | Sweep line, Binary search on index |
+| 2262 | [Total Appeal of A String](../05-core-patterns/18-contribution-technique.md#p4-total-appeal-of-a-string-leetcode-2262-hard) | Hard | Contribution technique |
+| 2272 | [Substring With Largest Variance](../05-core-patterns/08-kadane-and-subarray-dp.md#p9-substring-with-largest-variance-leetcode-2272-hard) | Hard | Kadane, Enumeration |
+| 2281 | [Sum of Total Strength of Wizards](../05-core-patterns/18-contribution-technique.md#p7-sum-of-total-strength-of-wizards-leetcode-2281-hard) | Hard | Contribution technique, Monotonic stack, Prefix sum |
+| 2290 | [Minimum Obstacle Removal to Reach Corner](../08-graphs/04-bfs-shortest-path-patterns.md#p15-minimum-obstacle-removal-to-reach-corner-leetcode-2290-hard) | Hard | 0-1 BFS |
+| 2296 | [Design a Text Editor](../13-design-problems/05-system-style-design.md#p11-design-a-text-editor-leetcode-2296-hard) | Hard | Design: data structure, Stack simulation |
 | 2302 | [Count Subarrays With Score Less Than K](../05-core-patterns/05-sliding-window-variable.md#p19-count-subarrays-with-score-less-than-k-leetcode-2302-hard) | Hard | Variable sliding window |
+| 2305 | [Fair Distribution of Cookies](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p8-fair-distribution-of-cookies-leetcode-2305-medium) | Medium | Backtracking: constraint search, Branch and bound |
+| 2322 | [Minimum Score After Removals on a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p5-minimum-score-after-removals-on-a-tree-leetcode-2322-hard) | Hard | Euler tour, Tree DFS |
+| 2336 | [Smallest Number in Infinite Set](../13-design-problems/02-stack-and-queue-design.md#p2-smallest-number-in-infinite-set-leetcode-2336-medium) | Medium | Design: data structure, Ordered set |
+| 2337 | [Move Pieces to Obtain a String](../05-core-patterns/02-two-pointers-same-direction.md#p9-move-pieces-to-obtain-a-string-leetcode-2337-medium) | Medium | Two pointers: same direction |
+| 2353 | [Design a Food Rating System](../13-design-problems/05-system-style-design.md#p7-design-a-food-rating-system-leetcode-2353-medium) | Medium | Design: data structure, Ordered set |
+| 2360 | [Longest Cycle in a Graph](../08-graphs/12-strongly-connected-components.md#p3-longest-cycle-in-a-graph-leetcode-2360-hard) | Hard | Functional graph |
+| 2364 | [Count Number of Bad Pairs](../05-core-patterns/21-transform-the-input.md#p2-count-number-of-bad-pairs-leetcode-2364-medium) | Medium | Separate the variables, Pair counting |
+| 2374 | [Node With Highest Edge Score](../08-graphs/01-graph-from-zero.md#p4-node-with-highest-edge-score-leetcode-2374-medium) | Medium | Frequency counting |
+| 2376 | [Count Special Integers](../09-dynamic-programming/13-digit-dp.md#p6-count-special-integers-leetcode-2376-hard) | Hard | Digit DP |
+| 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](../05-core-patterns/04-sliding-window-fixed.md#p2-minimum-recolors-to-get-k-consecutive-black-blocks-leetcode-2379-easy) | Easy | Fixed sliding window |
+| 2381 | [Shifting Letters II](../05-core-patterns/07-difference-array-and-sweep-line.md#p6-shifting-letters-ii-leetcode-2381-medium) | Medium | Difference array |
+| 2385 | [Amount of Time for Binary Tree to Be Infected](../07-trees/04-tree-bfs-problems.md#p14-amount-of-time-for-binary-tree-to-be-infected-leetcode-2385-medium) | Medium | Tree BFS, Graph BFS |
+| 2387 | [Median of a Row Wise Sorted Matrix](../04-sorting-searching/07-binary-search-on-answer.md#p10-median-of-a-row-wise-sorted-matrix-leetcode-2387-medium-premium) | Medium (Premium) | Binary search on answer, K-th by counting |
 | 2390 | [Removing Stars From a String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p9-removing-stars-from-a-string-leetcode-2390-medium) | Medium | Stack simulation |
+| 2392 | [Build a Matrix With Conditions](../08-graphs/06-topological-sort.md#p10-build-a-matrix-with-conditions-leetcode-2392-hard) | Hard | Topological sort |
+| 2398 | [Maximum Number of Robots Within Budget](../05-core-patterns/13-monotonic-queue.md#p4-maximum-number-of-robots-within-budget-leetcode-2398-hard) | Hard | Monotonic queue, Variable sliding window |
+| 2400 | [Number of Ways to Reach a Position After Exactly k Steps](../09-dynamic-programming/14-counting-and-probability-dp.md#p3-number-of-ways-to-reach-a-position-after-exactly-k-steps-leetcode-2400-medium) | Medium | Counting DP, Combinatorics |
+| 2401 | [Longest Nice Subarray](../05-core-patterns/17-bit-manipulation.md#p15-longest-nice-subarray-leetcode-2401-medium) | Medium | Variable sliding window |
+| 2402 | [Meeting Rooms III](../05-core-patterns/09-merge-intervals.md#p12-meeting-rooms-iii-leetcode-2402-hard) | Hard | Heap simulation |
+| 2406 | [Divide Intervals Into Minimum Number of Groups](../05-core-patterns/07-difference-array-and-sweep-line.md#p9-divide-intervals-into-minimum-number-of-groups-leetcode-2406-medium) | Medium | Sweep line, Sorting |
+| 2407 | [Longest Increasing Subsequence II](../09-dynamic-programming/15-dp-optimizations.md#p4-longest-increasing-subsequence-ii-leetcode-2407-hard) | Hard | DP optimization, Segment tree |
+| 2415 | [Reverse Odd Levels of Binary Tree](../07-trees/04-tree-bfs-problems.md#p10-reverse-odd-levels-of-binary-tree-leetcode-2415-medium) | Medium | Tree BFS |
+| 2421 | [Number of Good Paths](../08-graphs/07-union-find.md#p12-number-of-good-paths-leetcode-2421-hard) | Hard | Union-Find |
+| 2425 | [Bitwise XOR of All Pairings](../05-core-patterns/18-contribution-technique.md#p3-bitwise-xor-of-all-pairings-leetcode-2425-medium) | Medium | Contribution technique, Bit manipulation |
+| 2440 | [Create Components With Same Value](../07-trees/03-tree-dfs-problems.md#p27-create-components-with-same-value-leetcode-2440-hard) | Hard | Tree DFS, Enumeration |
 | 2444 | [Count Subarrays With Fixed Bounds](../05-core-patterns/05-sliding-window-variable.md#p21-count-subarrays-with-fixed-bounds-leetcode-2444-hard) | Hard | Variable sliding window |
+| 2458 | [Height of Binary Tree After Subtree Removal Queries](../07-trees/04-tree-bfs-problems.md#p16-height-of-binary-tree-after-subtree-removal-queries-leetcode-2458-hard) | Hard | Tree BFS |
+| 2461 | [Maximum Sum of Distinct Subarrays With Length K](../05-core-patterns/04-sliding-window-fixed.md#p10-maximum-sum-of-distinct-subarrays-with-length-k-leetcode-2461-medium) | Medium | Fixed sliding window, Frequency counting |
+| 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](../05-core-patterns/10-cyclic-sort.md#p6-minimum-number-of-operations-to-sort-a-binary-tree-by-level-leetcode-2471-medium) | Medium | Tree BFS, Permutation cycles |
+| 2493 | [Divide Nodes Into the Maximum Number of Groups](../08-graphs/05-cycle-detection-and-bipartite.md#p9-divide-nodes-into-the-maximum-number-of-groups-leetcode-2493-hard) | Hard | Bipartite check |
+| 2502 | [Design Memory Allocator](../13-design-problems/05-system-style-design.md#p9-design-memory-allocator-leetcode-2502-medium) | Medium | Design: data structure, Memory allocation |
+| 2503 | [Maximum Number of Points From Grid Queries](../05-core-patterns/20-offline-query-processing.md#p3-maximum-number-of-points-from-grid-queries-leetcode-2503-hard) | Hard | Offline query processing, Heap simulation |
 | 2515 | [Shortest Distance to Target String in a Circular Array](../03-linked-lists-stacks-queues/08-circular-queue.md#p5-shortest-distance-to-target-string-in-a-circular-array-leetcode-2515-easy) | Easy | Array simulation |
+| 2521 | [Distinct Prime Factors of Product of Array](../11-math-geometry-games/02-primes-and-sieve.md#p2-distinct-prime-factors-of-product-of-array-leetcode-2521-medium) | Medium | Number theory |
+| 2523 | [Closest Prime Numbers in Range](../11-math-geometry-games/02-primes-and-sieve.md#p4-closest-prime-numbers-in-range-leetcode-2523-medium) | Medium | Number theory |
+| 2530 | [Maximal Score After Applying K Operations](../07-trees/11-heap-from-zero.md#p7-maximal-score-after-applying-k-operations-leetcode-2530-medium) | Medium | Heap simulation, Greedy |
+| 2536 | [Increment Submatrices by One](../05-core-patterns/07-difference-array-and-sweep-line.md#p7-increment-submatrices-by-one-leetcode-2536-medium) | Medium | 2D difference array |
+| 2538 | [Difference Between Maximum and Minimum Price Sum](../09-dynamic-programming/11-tree-dp.md#p6-difference-between-maximum-and-minimum-price-sum-leetcode-2538-hard) | Hard | Tree DP |
+| 2542 | [Maximum Subsequence Score](../05-core-patterns/14-top-k-and-heaps.md#p11-maximum-subsequence-score-leetcode-2542-medium) | Medium | Sorting, Top K with heap |
+| 2547 | [Minimum Cost to Split an Array](../09-dynamic-programming/02-one-dimensional-dp.md#p16-minimum-cost-to-split-an-array-leetcode-2547-hard) | Hard | 1D DP |
+| 2550 | [Count Collisions of Monkeys on a Polygon](../11-math-geometry-games/03-modular-arithmetic.md#p3-count-collisions-of-monkeys-on-a-polygon-leetcode-2550-medium) | Medium | Modular arithmetic |
+| 2558 | [Take Gifts From the Richest Pile](../07-trees/11-heap-from-zero.md#p2-take-gifts-from-the-richest-pile-leetcode-2558-easy) | Easy | Heap simulation |
+| 2559 | [Count Vowel Strings in Ranges](../05-core-patterns/06-prefix-sums.md#p4-count-vowel-strings-in-ranges-leetcode-2559-medium) | Medium | Prefix sum |
+| 2569 | [Handling Sum Queries After Update](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p4-handling-sum-queries-after-update-leetcode-2569-hard) | Hard | Lazy segment tree |
 | 2577 | [Minimum Time to Visit a Cell In a Grid](../08-graphs/08-dijkstra.md#p13-minimum-time-to-visit-a-cell-in-a-grid-leetcode-2577-hard) | Hard | Dijkstra |
+| 2585 | [Number of Ways to Earn Points](../09-dynamic-programming/05-unbounded-knapsack.md#p9-number-of-ways-to-earn-points-leetcode-2585-hard) | Hard | Counting DP |
+| 2589 | [Minimum Time to Complete All Tasks](../08-graphs/09-bellman-ford-and-spfa.md#p7-minimum-time-to-complete-all-tasks-leetcode-2589-hard) | Hard | Difference constraints |
+| 2608 | [Shortest Cycle in a Graph](../08-graphs/05-cycle-detection-and-bipartite.md#p8-shortest-cycle-in-a-graph-leetcode-2608-hard) | Hard | Graph BFS |
+| 2617 | [Minimum Number of Visited Cells in a Grid](../08-graphs/04-bfs-shortest-path-patterns.md#p20-minimum-number-of-visited-cells-in-a-grid-leetcode-2617-hard) | Hard | BFS shortest path, Ordered set |
+| 2642 | [Design Graph With Shortest Path Calculator](../08-graphs/18-graph-modeling-tricks.md#p1-design-graph-with-shortest-path-calculator-leetcode-2642-hard) | Hard | Design: data structure, Floyd-Warshall |
+| 2659 | [Make Array Empty](../12-advanced-data-structures/03-fenwick-tree.md#p6-make-array-empty-leetcode-2659-hard) | Hard | Fenwick tree, Sorting |
+| 2719 | [Count of Integers](../09-dynamic-programming/13-digit-dp.md#p8-count-of-integers-leetcode-2719-hard) | Hard | Digit DP |
+| 2736 | [Maximum Sum Queries](../05-core-patterns/20-offline-query-processing.md#p4-maximum-sum-queries-leetcode-2736-hard) | Hard | Offline query processing, Fenwick tree, Coordinate compression |
 | 2742 | [Painting the Walls](../09-dynamic-programming/04-zero-one-knapsack.md#p13-painting-the-walls-leetcode-2742-hard) | Hard | 0/1 knapsack |
+| 2751 | [Robot Collisions](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p14-robot-collisions-leetcode-2751-hard) | Hard | Stack simulation |
 | 2812 | [Find the Safest Path in a Grid](../08-graphs/08-dijkstra.md#p6-find-the-safest-path-in-a-grid-leetcode-2812-medium) | Medium | Multi-source BFS, Dijkstra |
+| 2816 | [Double a Number Represented as a Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p5-double-a-number-represented-as-a-linked-list-leetcode-2816-medium) | Medium | Linked list manipulation |
+| 2817 | [Minimum Absolute Difference Between Elements With Constraint](../05-core-patterns/19-ordered-set-patterns.md#p1-minimum-absolute-difference-between-elements-with-constraint-leetcode-2817-medium) | Medium | Ordered set |
+| 2836 | [Maximize Value of Function in a Ball Passing Game](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p8-maximize-value-of-function-in-a-ball-passing-game-leetcode-2836-hard) | Hard | Binary lifting, Functional graph |
+| 2846 | [Minimum Edge Weight Equilibrium Queries in a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p7-minimum-edge-weight-equilibrium-queries-in-a-tree-leetcode-2846-hard) | Hard | Lowest common ancestor, Binary lifting, Prefix sum |
+| 2851 | [String Transformation](../11-math-geometry-games/05-matrix-exponentiation.md#p5-string-transformation-leetcode-2851-hard) | Hard | Matrix exponentiation, KMP |
 | 2876 | [Count Visited Nodes in a Directed Graph](../05-core-patterns/03-fast-and-slow-pointers.md#p14-count-visited-nodes-in-a-directed-graph-leetcode-2876-hard) | Hard | Functional graph, Cycle detection |
+| 2909 | [Minimum Sum of Mountain Triplets II](../05-core-patterns/22-left-and-right-scans.md#p1-minimum-sum-of-mountain-triplets-ii-leetcode-2909-medium) | Medium | Prefix and suffix scan |
 | 2915 | [Length of the Longest Subsequence That Sums to Target](../09-dynamic-programming/04-zero-one-knapsack.md#p7-length-of-the-longest-subsequence-that-sums-to-target-leetcode-2915-medium) | Medium | 0/1 knapsack |
+| 2926 | [Maximum Balanced Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p5-maximum-balanced-subsequence-sum-leetcode-2926-hard) | Hard | DP optimization, Fenwick tree, Coordinate compression |
+| 2944 | [Minimum Number of Coins for Fruits](../09-dynamic-programming/15-dp-optimizations.md#p1-minimum-number-of-coins-for-fruits-leetcode-2944-medium) | Medium | DP optimization, Monotonic queue |
+| 2953 | [Count Complete Substrings](../05-core-patterns/04-sliding-window-fixed.md#p14-count-complete-substrings-leetcode-2953-hard) | Hard | Fixed sliding window, Frequency counting |
+| 2976 | [Minimum Cost to Convert String I](../08-graphs/10-floyd-warshall-and-all-pairs.md#p4-minimum-cost-to-convert-string-i-leetcode-2976-medium) | Medium | Floyd-Warshall |
+| 2977 | [Minimum Cost to Convert String II](../08-graphs/10-floyd-warshall-and-all-pairs.md#p6-minimum-cost-to-convert-string-ii-leetcode-2977-hard) | Hard | Floyd-Warshall, Trie, 1D DP |
+| 3031 | [Minimum Time to Revert Word to Initial State II](../10-string-algorithms/03-z-algorithm.md#p4-minimum-time-to-revert-word-to-initial-state-ii-leetcode-3031-hard) | Hard | Z-algorithm |
+| 3036 | [Number of Subarrays That Match a Pattern II](../10-string-algorithms/02-kmp.md#p7-number-of-subarrays-that-match-a-pattern-ii-leetcode-3036-hard) | Hard | KMP |
 | 3097 | [Shortest Subarray With OR at Least K II](../05-core-patterns/05-sliding-window-variable.md#p18-shortest-subarray-with-or-at-least-k-ii-leetcode-3097-medium) | Medium | Variable sliding window, Bit manipulation |
+| 3102 | [Minimize Manhattan Distances](../11-math-geometry-games/07-computational-geometry.md#p13-minimize-manhattan-distances-leetcode-3102-hard) | Hard | Manhattan rotation |
 | 3181 | [Maximum Total Reward Using Operations II](../09-dynamic-programming/04-zero-one-knapsack.md#p14-maximum-total-reward-using-operations-ii-leetcode-3181-hard) | Hard | 0/1 knapsack, Sorting, Bitset speed-up |
+| 3203 | [Find Minimum Diameter After Merging Two Trees](../07-trees/04-tree-bfs-problems.md#p15-find-minimum-diameter-after-merging-two-trees-leetcode-3203-hard) | Hard | Tree BFS, Graph BFS |
 | 3208 | [Alternating Groups II](../03-linked-lists-stacks-queues/08-circular-queue.md#p10-alternating-groups-ii-leetcode-3208-medium) | Medium | Fixed sliding window |
+| 3213 | [Construct String with Minimum Cost](../10-string-algorithms/05-aho-corasick.md#p4-construct-string-with-minimum-cost-leetcode-3213-hard) | Hard | Aho-Corasick, 1D DP |
 | 3379 | [Transformed Array](../03-linked-lists-stacks-queues/08-circular-queue.md#p6-transformed-array-leetcode-3379-easy) | Easy | Array simulation |
+| 3510 | [Minimum Pair Removal to Sort Array II](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p16-minimum-pair-removal-to-sort-array-ii-leetcode-3510-hard) | Hard | Linked list manipulation, Heap simulation, Lazy deletion |

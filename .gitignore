@@ -4,3 +4,7 @@ dist/
 .env.*
 *.log
 .DS_Store
+
+# Output of tools/verify.mjs
+build/
+code/

@@ -4,81 +4,331 @@
 
 Practice one pattern at a time. Problems run from easiest to hardest.
 
-- [Hash map lookup](#hash-map-lookup) (2)
-- [Frequency counting](#frequency-counting) (3)
-- [Group by key](#group-by-key) (3)
-- [Array simulation](#array-simulation) (3)
-- [String manipulation](#string-manipulation) (9)
-- [Two pointers: opposite ends](#two-pointers-opposite-ends) (2)
-- [Two pointers: same direction](#two-pointers-same-direction) (4)
-- [Fast and slow pointers](#fast-and-slow-pointers) (14)
-- [Fixed sliding window](#fixed-sliding-window) (3)
-- [Variable sliding window](#variable-sliding-window) (21)
-- [Prefix sum](#prefix-sum) (1)
-- [Prefix sum with hash map](#prefix-sum-with-hash-map) (1)
-- [In-place linked list reversal](#in-place-linked-list-reversal) (3)
-- [Linked list manipulation](#linked-list-manipulation) (13)
-- [Stack simulation](#stack-simulation) (13)
-- [Queue simulation](#queue-simulation) (11)
-- [Circular buffer](#circular-buffer) (5)
-- [Deque](#deque) (3)
-- [Sorting](#sorting) (3)
-- [Bit manipulation](#bit-manipulation) (1)
-- [Recursion](#recursion) (3)
-- [Greedy](#greedy) (3)
-- [Tree DFS](#tree-dfs) (2)
-- [Tree construction](#tree-construction) (2)
-- [BST property](#bst-property) (1)
-- [Self-balancing tree](#self-balancing-tree) (4)
-- [Multi-source BFS](#multi-source-bfs) (1)
-- [Cycle detection](#cycle-detection) (1)
-- [Dijkstra](#dijkstra) (13)
+- [Hash map lookup](#hash-map-lookup) (29)
+- [Frequency counting](#frequency-counting) (27)
+- [Group by key](#group-by-key) (11)
+- [Array simulation](#array-simulation) (6)
+- [In-place array manipulation](#in-place-array-manipulation) (17)
+- [Matrix traversal](#matrix-traversal) (10)
+- [String manipulation](#string-manipulation) (13)
+- [Two pointers: opposite ends](#two-pointers-opposite-ends) (20)
+- [Two pointers: same direction](#two-pointers-same-direction) (20)
+- [Fast and slow pointers](#fast-and-slow-pointers) (16)
+- [Fixed sliding window](#fixed-sliding-window) (21)
+- [Variable sliding window](#variable-sliding-window) (26)
+- [Prefix sum](#prefix-sum) (23)
+- [Prefix sum with hash map](#prefix-sum-with-hash-map) (12)
+- [Difference array](#difference-array) (8)
+- [Sweep line](#sweep-line) (10)
+- [Kadane](#kadane) (9)
+- [Merge intervals](#merge-intervals) (6)
+- [Cyclic sort](#cyclic-sort) (5)
+- [In-place linked list reversal](#in-place-linked-list-reversal) (9)
+- [Linked list manipulation](#linked-list-manipulation) (34)
+- [Stack simulation](#stack-simulation) (29)
+- [Expression parsing](#expression-parsing) (10)
+- [Monotonic stack](#monotonic-stack) (19)
+- [Monotonic queue](#monotonic-queue) (8)
+- [Queue simulation](#queue-simulation) (15)
+- [Circular buffer](#circular-buffer) (6)
+- [Deque](#deque) (4)
+- [Top K with heap](#top-k-with-heap) (9)
+- [Two heaps](#two-heaps) (4)
+- [K-way merge](#k-way-merge) (12)
+- [Heap simulation](#heap-simulation) (15)
+- [Binary search on index](#binary-search-on-index) (30)
+- [Binary search on answer](#binary-search-on-answer) (21)
+- [Sorting](#sorting) (28)
+- [Sorting with custom order](#sorting-with-custom-order) (9)
+- [Merge sort counting](#merge-sort-counting) (5)
+- [Quickselect](#quickselect) (3)
+- [Counting or bucket sort](#counting-or-bucket-sort) (6)
+- [Bit manipulation](#bit-manipulation) (24)
+- [Recursion](#recursion) (20)
+- [Backtracking: subsets](#backtracking-subsets) (9)
+- [Backtracking: permutations](#backtracking-permutations) (3)
+- [Backtracking: combinations](#backtracking-combinations) (5)
+- [Backtracking: constraint search](#backtracking-constraint-search) (16)
+- [Divide and conquer](#divide-and-conquer) (20)
+- [Greedy](#greedy) (49)
+- [Tree DFS](#tree-dfs) (51)
+- [Tree BFS](#tree-bfs) (24)
+- [Tree construction](#tree-construction) (17)
+- [BST property](#bst-property) (18)
+- [Self-balancing tree](#self-balancing-tree) (15)
+- [Trie](#trie) (16)
+- [Graph DFS](#graph-dfs) (6)
+- [Graph BFS](#graph-bfs) (8)
+- [Grid DFS or BFS](#grid-dfs-or-bfs) (12)
+- [BFS shortest path](#bfs-shortest-path) (8)
+- [Multi-source BFS](#multi-source-bfs) (6)
+- [0-1 BFS](#0-1-bfs) (2)
+- [State-space BFS](#state-space-bfs) (6)
+- [Topological sort](#topological-sort) (9)
+- [Union-Find](#union-find) (23)
+- [Cycle detection](#cycle-detection) (6)
+- [Bipartite check](#bipartite-check) (3)
+- [Dijkstra](#dijkstra) (15)
 - [A* search](#a-search) (1)
-- [0/1 knapsack](#01-knapsack) (15)
-- [Counting DP](#counting-dp) (3)
-- [Order statistics tree](#order-statistics-tree) (1)
-- [Design: data structure](#design-data-structure) (5)
-- [Data structure implementation](#data-structure-implementation) (5)
-- [Simulation](#simulation) (3)
-- [Ordered set](#ordered-set) (1)
-- [Enumeration](#enumeration) (1)
-- [Run-length grouping](#run-length-grouping) (2)
-- [Functional graph](#functional-graph) (1)
-- [Bitset speed-up](#bitset-speed-up) (1)
-- [State machine parsing](#state-machine-parsing) (1)
-- [String parsing](#string-parsing) (8)
+- [Bellman-Ford](#bellman-ford) (6)
+- [Floyd-Warshall](#floyd-warshall) (7)
+- [Minimum spanning tree](#minimum-spanning-tree) (8)
+- [Strongly connected components](#strongly-connected-components) (5)
+- [Bridges and articulation points](#bridges-and-articulation-points) (4)
+- [Euler path](#euler-path) (4)
+- [Network flow](#network-flow) (6)
+- [Bipartite matching](#bipartite-matching) (4)
+- [2-SAT](#2-sat) (2)
+- [1D DP](#1d-dp) (31)
+- [Grid DP](#grid-dp) (14)
+- [0/1 knapsack](#01-knapsack) (18)
+- [Unbounded knapsack](#unbounded-knapsack) (7)
+- [LIS DP](#lis-dp) (12)
+- [LCS DP](#lcs-dp) (12)
+- [Palindrome DP](#palindrome-dp) (5)
+- [Interval DP](#interval-dp) (13)
+- [State machine DP](#state-machine-dp) (10)
+- [Tree DP](#tree-dp) (10)
+- [Bitmask DP](#bitmask-dp) (17)
+- [Digit DP](#digit-dp) (8)
+- [Counting DP](#counting-dp) (20)
+- [Probability DP](#probability-dp) (3)
+- [DP optimization](#dp-optimization) (9)
+- [KMP](#kmp) (9)
+- [Z-algorithm](#z-algorithm) (4)
+- [Rolling hash](#rolling-hash) (5)
+- [Manacher](#manacher) (3)
+- [Expand around center](#expand-around-center) (2)
+- [Aho-Corasick](#aho-corasick) (4)
+- [Suffix array](#suffix-array) (8)
+- [Suffix automaton](#suffix-automaton) (4)
+- [Number theory](#number-theory) (25)
+- [Modular arithmetic](#modular-arithmetic) (12)
+- [Combinatorics](#combinatorics) (13)
+- [Matrix exponentiation](#matrix-exponentiation) (6)
+- [Randomized algorithm](#randomized-algorithm) (11)
+- [Geometry](#geometry) (13)
+- [Game theory](#game-theory) (10)
+- [Segment tree](#segment-tree) (9)
+- [Lazy segment tree](#lazy-segment-tree) (4)
+- [Fenwick tree](#fenwick-tree) (10)
+- [Sparse table](#sparse-table) (5)
+- [Sqrt decomposition](#sqrt-decomposition) (2)
+- [Mo's algorithm](#mos-algorithm) (1)
+- [Persistent segment tree](#persistent-segment-tree) (2)
+- [Order statistics tree](#order-statistics-tree) (5)
+- [Skip list](#skip-list) (1)
+- [Binary lifting](#binary-lifting) (4)
+- [Heavy-light decomposition](#heavy-light-decomposition) (1)
+- [Centroid decomposition](#centroid-decomposition) (1)
+- [Probabilistic data structure](#probabilistic-data-structure) (3)
+- [Spatial data structure](#spatial-data-structure) (4)
+- [Design: hash map plus linked list](#design-hash-map-plus-linked-list) (3)
+- [Design: data structure](#design-data-structure) (49)
+- [Design: iterator](#design-iterator) (9)
+- [Data structure implementation](#data-structure-implementation) (33)
+- [Simulation](#simulation) (14)
+- [Contribution technique](#contribution-technique) (11)
+- [Meet in the middle](#meet-in-the-middle) (7)
+- [Gaussian elimination](#gaussian-elimination) (3)
+- [XOR basis](#xor-basis) (1)
+- [FFT](#fft) (3)
+- [Ordered set](#ordered-set) (21)
+- [Offline query processing](#offline-query-processing) (7)
+- [Prefix and suffix scan](#prefix-and-suffix-scan) (13)
+- [Reverse the process](#reverse-the-process) (3)
+- [Coordinate compression](#coordinate-compression) (4)
+- [Separate the variables](#separate-the-variables) (4)
+- [Removing absolute values](#removing-absolute-values) (1)
+- [Median minimizes distance](#median-minimizes-distance) (2)
+- [Invariants and parity](#invariants-and-parity) (5)
+- [Constructive](#constructive) (2)
+- [Enumeration](#enumeration) (8)
+- [Regret greedy](#regret-greedy) (3)
+- [Bidirectional BFS](#bidirectional-bfs) (1)
+- [Ternary search](#ternary-search) (1)
+- [Run-length grouping](#run-length-grouping) (7)
+- [Pair counting](#pair-counting) (3)
+- [Permutation cycles](#permutation-cycles) (4)
+- [K-th by counting](#k-th-by-counting) (10)
+- [Inclusion-exclusion](#inclusion-exclusion) (3)
+- [Harmonic enumeration](#harmonic-enumeration) (2)
+- [Virtual node](#virtual-node) (3)
+- [DP on a DAG](#dp-on-a-dag) (2)
+- [Functional graph](#functional-graph) (4)
+- [Lowest common ancestor](#lowest-common-ancestor) (7)
+- [Rerooting DP](#rerooting-dp) (1)
+- [Euler tour](#euler-tour) (3)
+- [Small-to-large merging](#small-to-large-merging) (1)
+- [Sum over subsets](#sum-over-subsets) (1)
+- [Lazy deletion](#lazy-deletion) (3)
+- [Bitset speed-up](#bitset-speed-up) (2)
+- [State machine parsing](#state-machine-parsing) (3)
+- [Finite automaton](#finite-automaton) (3)
+- [Automaton DP](#automaton-dp) (1)
+- [Branch and bound](#branch-and-bound) (2)
+- [Interactive problem](#interactive-problem) (8)
+- [Candidate elimination](#candidate-elimination) (6)
+- [Approximation algorithm](#approximation-algorithm) (5)
+- [Concurrency](#concurrency) (11)
+- [String parsing](#string-parsing) (13)
 - [Date and time arithmetic](#date-and-time-arithmetic) (3)
+- [Difference constraints](#difference-constraints) (2)
+- [Graph coloring](#graph-coloring) (2)
+- [Stable matching](#stable-matching) (1)
+- [Global min cut](#global-min-cut) (1)
+- [Data compression](#data-compression) (5)
+- [External sorting](#external-sorting) (1)
+- [Sorting network](#sorting-network) (1)
+- [Memory allocation](#memory-allocation) (2)
+- [Convex hull trick](#convex-hull-trick) (1)
+- [Angular sweep](#angular-sweep) (1)
+- [Retrograde game analysis](#retrograde-game-analysis) (1)
+- [Mobius inversion](#mobius-inversion) (1)
+- [Hashing](#hashing) (6)
+- [Parallel binary search](#parallel-binary-search) (1)
+- [Boyer-Moore voting](#boyer-moore-voting) (2)
+- [2D difference array](#2d-difference-array) (2)
+- [Manhattan rotation](#manhattan-rotation) (1)
+- [Subarray bitwise states](#subarray-bitwise-states) (2)
+- [Greedy reach extension](#greedy-reach-extension) (4)
+- [Grid simulation](#grid-simulation) (4)
+- [Circular array by doubling](#circular-array-by-doubling) (1)
+- [Interval scheduling](#interval-scheduling) (5)
+- [Cartesian tree](#cartesian-tree) (1)
+- [Implicit graph](#implicit-graph) (3)
+- [Pigeonhole principle](#pigeonhole-principle) (2)
+- [Monotonic pointers](#monotonic-pointers) (1)
 
 ## Hash map lookup
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [Two Sum](../00-start-here/05-how-to-solve-any-problem.md#p1-two-sum-leetcode-1-easy) | [LeetCode 1](https://leetcode.com/problems/two-sum/) | Easy | How to Solve Any Problem |
+| [Isomorphic Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p6-isomorphic-strings-leetcode-205-easy) | [LeetCode 205](https://leetcode.com/problems/isomorphic-strings/) | Easy | Hashing Patterns |
+| [Contains Duplicate](../02-arrays-strings-hashing/04-hashing-patterns.md#p1-contains-duplicate-leetcode-217-easy) | [LeetCode 217](https://leetcode.com/problems/contains-duplicate/) | Easy | Hashing Patterns |
+| [Contains Duplicate II](../02-arrays-strings-hashing/04-hashing-patterns.md#p2-contains-duplicate-ii-leetcode-219-easy) | [LeetCode 219](https://leetcode.com/problems/contains-duplicate-ii/) | Easy | Hashing Patterns |
+| [Word Pattern](../02-arrays-strings-hashing/04-hashing-patterns.md#p7-word-pattern-leetcode-290-easy) | [LeetCode 290](https://leetcode.com/problems/word-pattern/) | Easy | Hashing Patterns |
+| [Intersection of Two Arrays](../02-arrays-strings-hashing/04-hashing-patterns.md#p4-intersection-of-two-arrays-leetcode-349-easy) | [LeetCode 349](https://leetcode.com/problems/intersection-of-two-arrays/) | Easy | Hashing Patterns |
+| [Logger Rate Limiter](../13-design-problems/04-hashing-and-randomized-design.md#p1-logger-rate-limiter-leetcode-359-easy-premium) | [LeetCode 359](https://leetcode.com/problems/logger-rate-limiter/) (Premium) | Easy | Hashing and Randomized Design |
+| [Next Greater Element I](../05-core-patterns/12-monotonic-stack.md#p2-next-greater-element-i-leetcode-496-easy) | [LeetCode 496](https://leetcode.com/problems/next-greater-element-i/) | Easy | Monotonic Stack |
 | [Unique Email Addresses](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p1-unique-email-addresses-leetcode-929-easy) | [LeetCode 929](https://leetcode.com/problems/unique-email-addresses/) | Easy | String Parsing and Log Processing |
+| [Valid Sudoku](../02-arrays-strings-hashing/04-hashing-patterns.md#p11-valid-sudoku-leetcode-36-medium) | [LeetCode 36](https://leetcode.com/problems/valid-sudoku/) | Medium | Hashing Patterns |
+| [Longest Consecutive Sequence](../02-arrays-strings-hashing/04-hashing-patterns.md#p10-longest-consecutive-sequence-leetcode-128-medium) | [LeetCode 128](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | Hashing Patterns |
+| [Clone Graph](../08-graphs/02-bfs-and-dfs.md#p5-clone-graph-leetcode-133-medium) | [LeetCode 133](https://leetcode.com/problems/clone-graph/) | Medium | BFS and DFS |
+| [Copy List with Random Pointer](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p9-copy-list-with-random-pointer-leetcode-138-medium) | [LeetCode 138](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | Linked List Problems |
+| [Fraction to Recurring Decimal](../11-math-geometry-games/01-number-basics.md#p11-fraction-to-recurring-decimal-leetcode-166-medium) | [LeetCode 166](https://leetcode.com/problems/fraction-to-recurring-decimal/) | Medium | Number Basics |
+| [Insert Delete GetRandom O(1)](../13-design-problems/04-hashing-and-randomized-design.md#p7-insert-delete-getrandom-o1-leetcode-380-medium) | [LeetCode 380](https://leetcode.com/problems/insert-delete-getrandom-o1/) | Medium | Hashing and Randomized Design |
+| [Random Flip Matrix](../11-math-geometry-games/06-randomized-algorithms.md#p6-random-flip-matrix-leetcode-519-medium) | [LeetCode 519](https://leetcode.com/problems/random-flip-matrix/) | Medium | Randomized Algorithms |
+| [Map Sum Pairs](../07-trees/13-trie.md#p4-map-sum-pairs-leetcode-677-medium) | [LeetCode 677](https://leetcode.com/problems/map-sum-pairs/) | Medium | Trie (Prefix Tree) |
+| [Linked List Components](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p3-linked-list-components-leetcode-817-medium) | [LeetCode 817](https://leetcode.com/problems/linked-list-components/) | Medium | Linked List Problems |
+| [Longest String Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p6-longest-string-chain-leetcode-1048-medium) | [LeetCode 1048](https://leetcode.com/problems/longest-string-chain/) | Medium | Longest Increasing Subsequence |
+| [Longest Arithmetic Subsequence of Given Difference](../09-dynamic-programming/06-longest-increasing-subsequence.md#p3-longest-arithmetic-subsequence-of-given-difference-leetcode-1218-medium) | [LeetCode 1218](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/) | Medium | Longest Increasing Subsequence |
+| [LZW encode and decode](../10-string-algorithms/09-data-compression.md#p3-lzw-encode-and-decode-classic-medium) | Classic | Medium | Data Compression |
+| [Substring with Concatenation of All Words](../05-core-patterns/04-sliding-window-fixed.md#p13-substring-with-concatenation-of-all-words-leetcode-30-hard) | [LeetCode 30](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) | Hard | Sliding Window: Fixed Size |
+| [Insert Delete GetRandom O(1) - Duplicates allowed](../13-design-problems/04-hashing-and-randomized-design.md#p10-insert-delete-getrandom-o1---duplicates-allowed-leetcode-381-hard) | [LeetCode 381](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | Hard | Hashing and Randomized Design |
+| [Random Pick with Blacklist](../11-math-geometry-games/06-randomized-algorithms.md#p7-random-pick-with-blacklist-leetcode-710-hard) | [LeetCode 710](https://leetcode.com/problems/random-pick-with-blacklist/) | Hard | Randomized Algorithms |
+| [Grid Illumination](../02-arrays-strings-hashing/05-matrix-problems.md#p15-grid-illumination-leetcode-1001-hard) | [LeetCode 1001](https://leetcode.com/problems/grid-illumination/) | Hard | Matrix Problems |
+| [Number of Valid Words for Each Puzzle](../09-dynamic-programming/12-bitmask-dp.md#p5-number-of-valid-words-for-each-puzzle-leetcode-1178-hard) | [LeetCode 1178](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) | Hard | Bitmask DP |
+| [Minimum Operations to Make a Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p13-minimum-operations-to-make-a-subsequence-leetcode-1713-hard) | [LeetCode 1713](https://leetcode.com/problems/minimum-operations-to-make-a-subsequence/) | Hard | Longest Increasing Subsequence |
+| [Design Movie Rental System](../13-design-problems/04-hashing-and-randomized-design.md#p11-design-movie-rental-system-leetcode-1912-hard) | [LeetCode 1912](https://leetcode.com/problems/design-movie-rental-system/) | Hard | Hashing and Randomized Design |
+| [Merge BSTs to Create Single BST](../07-trees/05-tree-construction-and-serialization.md#p12-merge-bsts-to-create-single-bst-leetcode-1932-hard) | [LeetCode 1932](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) | Hard | Tree Construction and Serialization |
 
 ## Frequency counting
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [Valid Anagram](../02-arrays-strings-hashing/02-strings-from-zero.md#p2-valid-anagram-leetcode-242-easy) | [LeetCode 242](https://leetcode.com/problems/valid-anagram/) | Easy | Strings From Zero |
+| [Intersection of Two Arrays II](../02-arrays-strings-hashing/04-hashing-patterns.md#p5-intersection-of-two-arrays-ii-leetcode-350-easy) | [LeetCode 350](https://leetcode.com/problems/intersection-of-two-arrays-ii/) | Easy | Hashing Patterns |
+| [Ransom Note](../02-arrays-strings-hashing/04-hashing-patterns.md#p3-ransom-note-leetcode-383-easy) | [LeetCode 383](https://leetcode.com/problems/ransom-note/) | Easy | Hashing Patterns |
 | [First Unique Character in a String](../02-arrays-strings-hashing/02-strings-from-zero.md#p3-first-unique-character-in-a-string-leetcode-387-easy) | [LeetCode 387](https://leetcode.com/problems/first-unique-character-in-a-string/) | Easy | Strings From Zero |
+| [Longest Palindrome](../10-string-algorithms/01-palindromes-and-manacher.md#p1-longest-palindrome-leetcode-409-easy) | [LeetCode 409](https://leetcode.com/problems/longest-palindrome/) | Easy | Palindromes and Manacher's Algorithm |
+| [Find the Town Judge](../08-graphs/01-graph-from-zero.md#p2-find-the-town-judge-leetcode-997-easy) | [LeetCode 997](https://leetcode.com/problems/find-the-town-judge/) | Easy | Graphs From Zero |
+| [Bulls and Cows](../02-arrays-strings-hashing/04-hashing-patterns.md#p8-bulls-and-cows-leetcode-299-medium) | [LeetCode 299](https://leetcode.com/problems/bulls-and-cows/) | Medium | Hashing Patterns |
+| [Find All Anagrams in a String](../05-core-patterns/04-sliding-window-fixed.md#p12-find-all-anagrams-in-a-string-leetcode-438-medium) | [LeetCode 438](https://leetcode.com/problems/find-all-anagrams-in-a-string/) | Medium | Sliding Window: Fixed Size |
+| [Sort Characters By Frequency](../04-sorting-searching/04-non-comparison-sorts.md#p2-sort-characters-by-frequency-leetcode-451-medium) | [LeetCode 451](https://leetcode.com/problems/sort-characters-by-frequency/) | Medium | Counting, Radix and Bucket Sort |
+| [4Sum II](../02-arrays-strings-hashing/04-hashing-patterns.md#p12-4sum-ii-leetcode-454-medium) | [LeetCode 454](https://leetcode.com/problems/4sum-ii/) | Medium | Hashing Patterns |
+| [Most Frequent Subtree Sum](../07-trees/03-tree-dfs-problems.md#p18-most-frequent-subtree-sum-leetcode-508-medium) | [LeetCode 508](https://leetcode.com/problems/most-frequent-subtree-sum/) | Medium | Tree DFS Problems |
+| [Brick Wall](../02-arrays-strings-hashing/04-hashing-patterns.md#p13-brick-wall-leetcode-554-medium) | [LeetCode 554](https://leetcode.com/problems/brick-wall/) | Medium | Hashing Patterns |
+| [Permutation in String](../05-core-patterns/04-sliding-window-fixed.md#p11-permutation-in-string-leetcode-567-medium) | [LeetCode 567](https://leetcode.com/problems/permutation-in-string/) | Medium | Sliding Window: Fixed Size |
+| [Task Scheduler](../06-recursion-backtracking-greedy/07-greedy-classics.md#p7-task-scheduler-leetcode-621-medium) | [LeetCode 621](https://leetcode.com/problems/task-scheduler/) | Medium | Classic Greedy Algorithms |
+| [Split Array into Consecutive Subsequences](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p13-split-array-into-consecutive-subsequences-leetcode-659-medium) | [LeetCode 659](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) | Medium | Greedy Foundations |
 | [First Unique Number](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p13-first-unique-number-leetcode-1429-medium-premium) | [LeetCode 1429](https://leetcode.com/problems/first-unique-number/) (Premium) | Medium | Queue From Zero |
+| [Minimum Number of Vertices to Reach All Nodes](../08-graphs/01-graph-from-zero.md#p3-minimum-number-of-vertices-to-reach-all-nodes-leetcode-1557-medium) | [LeetCode 1557](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/) | Medium | Graphs From Zero |
+| [Maximal Network Rank](../08-graphs/01-graph-from-zero.md#p5-maximal-network-rank-leetcode-1615-medium) | [LeetCode 1615](https://leetcode.com/problems/maximal-network-rank/) | Medium | Graphs From Zero |
+| [Minimum Deletions to Make Character Frequencies Unique](../02-arrays-strings-hashing/04-hashing-patterns.md#p16-minimum-deletions-to-make-character-frequencies-unique-leetcode-1647-medium) | [LeetCode 1647](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) | Medium | Hashing Patterns |
+| [Detect Squares](../13-design-problems/04-hashing-and-randomized-design.md#p8-detect-squares-leetcode-2013-medium) | [LeetCode 2013](https://leetcode.com/problems/detect-squares/) | Medium | Hashing and Randomized Design |
+| [Node With Highest Edge Score](../08-graphs/01-graph-from-zero.md#p4-node-with-highest-edge-score-leetcode-2374-medium) | [LeetCode 2374](https://leetcode.com/problems/node-with-highest-edge-score/) | Medium | Graphs From Zero |
+| [Maximum Sum of Distinct Subarrays With Length K](../05-core-patterns/04-sliding-window-fixed.md#p10-maximum-sum-of-distinct-subarrays-with-length-k-leetcode-2461-medium) | [LeetCode 2461](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/) | Medium | Sliding Window: Fixed Size |
+| [Maximum Frequency Stack](../13-design-problems/02-stack-and-queue-design.md#p3-maximum-frequency-stack-leetcode-895-hard) | [LeetCode 895](https://leetcode.com/problems/maximum-frequency-stack/) | Hard | Stack and Queue Design Problems |
+| [Grid Illumination](../02-arrays-strings-hashing/05-matrix-problems.md#p15-grid-illumination-leetcode-1001-hard) | [LeetCode 1001](https://leetcode.com/problems/grid-illumination/) | Hard | Matrix Problems |
+| [Maximum Equal Frequency](../02-arrays-strings-hashing/04-hashing-patterns.md#p17-maximum-equal-frequency-leetcode-1224-hard) | [LeetCode 1224](https://leetcode.com/problems/maximum-equal-frequency/) | Hard | Hashing Patterns |
+| [Distribute Repeating Integers](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p6-distribute-repeating-integers-leetcode-1655-hard) | [LeetCode 1655](https://leetcode.com/problems/distribute-repeating-integers/) | Hard | NP-Hard Problems and Approximation |
+| [Count Complete Substrings](../05-core-patterns/04-sliding-window-fixed.md#p14-count-complete-substrings-leetcode-2953-hard) | [LeetCode 2953](https://leetcode.com/problems/count-complete-substrings/) | Hard | Sliding Window: Fixed Size |
 
 ## Group by key
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Group Anagrams](../02-arrays-strings-hashing/04-hashing-patterns.md#p9-group-anagrams-leetcode-49-medium) | [LeetCode 49](https://leetcode.com/problems/group-anagrams/) | Medium | Hashing Patterns |
+| [Group Shifted Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p14-group-shifted-strings-leetcode-249-medium-premium) | [LeetCode 249](https://leetcode.com/problems/group-shifted-strings/) (Premium) | Medium | Hashing Patterns |
 | [Find Duplicate File in System](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p7-find-duplicate-file-in-system-leetcode-609-medium) | [LeetCode 609](https://leetcode.com/problems/find-duplicate-file-in-system/) | Medium | String Parsing and Log Processing |
-| [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium) | [LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/) | Medium | String Parsing and Log Processing |
+| [Number of Matching Subsequences](../05-core-patterns/02-two-pointers-same-direction.md#p10-number-of-matching-subsequences-leetcode-792-medium) | [LeetCode 792](https://leetcode.com/problems/number-of-matching-subsequences/) | Medium | Two Pointers: Same Direction |
+| [Minimum Area Rectangle II](../11-math-geometry-games/07-computational-geometry.md#p8-minimum-area-rectangle-ii-leetcode-963-medium) | [LeetCode 963](https://leetcode.com/problems/minimum-area-rectangle-ii/) | Medium | Computational Geometry |
+| [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium-premium) | [LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/) (Premium) | Medium | String Parsing and Log Processing |
 | [Invalid Transactions](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p10-invalid-transactions-leetcode-1169-medium) | [LeetCode 1169](https://leetcode.com/problems/invalid-transactions/) | Medium | String Parsing and Log Processing |
+| [Design Underground System](../13-design-problems/04-hashing-and-randomized-design.md#p4-design-underground-system-leetcode-1396-medium) | [LeetCode 1396](https://leetcode.com/problems/design-underground-system/) | Medium | Hashing and Randomized Design |
+| [Diagonal Traverse II](../02-arrays-strings-hashing/05-matrix-problems.md#p10-diagonal-traverse-ii-leetcode-1424-medium) | [LeetCode 1424](https://leetcode.com/problems/diagonal-traverse-ii/) | Medium | Matrix Problems |
+| [Contest scoreboard from standard input](../14-interview-practice/03-online-assessment-playbook.md#p1-contest-scoreboard-from-standard-input-classic-medium) | Classic | Medium | Online Assessment Playbook |
+| [Max Points on a Line](../11-math-geometry-games/07-computational-geometry.md#p11-max-points-on-a-line-leetcode-149-hard) | [LeetCode 149](https://leetcode.com/problems/max-points-on-a-line/) | Hard | Computational Geometry |
 
 ## Array simulation
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Plus One](../02-arrays-strings-hashing/01-arrays-from-zero.md#p2-plus-one-leetcode-66-easy) | [LeetCode 66](https://leetcode.com/problems/plus-one/) | Easy | Arrays From Zero |
 | [Check if Array Is Sorted and Rotated](../03-linked-lists-stacks-queues/08-circular-queue.md#p3-check-if-array-is-sorted-and-rotated-leetcode-1752-easy) | [LeetCode 1752](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) | Easy | Circular Queue and Ring Buffer |
 | [Shortest Distance to Target String in a Circular Array](../03-linked-lists-stacks-queues/08-circular-queue.md#p5-shortest-distance-to-target-string-in-a-circular-array-leetcode-2515-easy) | [LeetCode 2515](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) | Easy | Circular Queue and Ring Buffer |
 | [Transformed Array](../03-linked-lists-stacks-queues/08-circular-queue.md#p6-transformed-array-leetcode-3379-easy) | [LeetCode 3379](https://leetcode.com/problems/transformed-array/) | Easy | Circular Queue and Ring Buffer |
+| [Spiral Matrix II](../02-arrays-strings-hashing/05-matrix-problems.md#p6-spiral-matrix-ii-leetcode-59-medium) | [LeetCode 59](https://leetcode.com/problems/spiral-matrix-ii/) | Medium | Matrix Problems |
+| [Find Triangular Sum of an Array](../11-math-geometry-games/04-combinatorics.md#p8-find-triangular-sum-of-an-array-leetcode-2221-medium) | [LeetCode 2221](https://leetcode.com/problems/find-triangular-sum-of-an-array/) | Medium | Combinatorics |
+
+## In-place array manipulation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Remove Duplicates from Sorted Array](../05-core-patterns/02-two-pointers-same-direction.md#p3-remove-duplicates-from-sorted-array-leetcode-26-easy) | [LeetCode 26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | Easy | Two Pointers: Same Direction |
+| [Remove Element](../05-core-patterns/02-two-pointers-same-direction.md#p1-remove-element-leetcode-27-easy) | [LeetCode 27](https://leetcode.com/problems/remove-element/) | Easy | Two Pointers: Same Direction |
+| [Merge Sorted Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p4-merge-sorted-array-leetcode-88-easy) | [LeetCode 88](https://leetcode.com/problems/merge-sorted-array/) | Easy | Arrays From Zero |
+| [Move Zeroes](../05-core-patterns/02-two-pointers-same-direction.md#p2-move-zeroes-leetcode-283-easy) | [LeetCode 283](https://leetcode.com/problems/move-zeroes/) | Easy | Two Pointers: Same Direction |
+| [Find All Numbers Disappeared in an Array](../05-core-patterns/10-cyclic-sort.md#p2-find-all-numbers-disappeared-in-an-array-leetcode-448-easy) | [LeetCode 448](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | Easy | Cyclic Sort and Index as Hash |
+| [Duplicate Zeros](../05-core-patterns/02-two-pointers-same-direction.md#p7-duplicate-zeros-leetcode-1089-easy) | [LeetCode 1089](https://leetcode.com/problems/duplicate-zeros/) | Easy | Two Pointers: Same Direction |
+| [Next Permutation](../02-arrays-strings-hashing/01-arrays-from-zero.md#p10-next-permutation-leetcode-31-medium) | [LeetCode 31](https://leetcode.com/problems/next-permutation/) | Medium | Arrays From Zero |
+| [Rotate Image](../02-arrays-strings-hashing/05-matrix-problems.md#p7-rotate-image-leetcode-48-medium) | [LeetCode 48](https://leetcode.com/problems/rotate-image/) | Medium | Matrix Problems |
+| [Set Matrix Zeroes](../02-arrays-strings-hashing/05-matrix-problems.md#p8-set-matrix-zeroes-leetcode-73-medium) | [LeetCode 73](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | Matrix Problems |
+| [Sort Colors](../04-sorting-searching/03-quick-sort-and-quickselect.md#p2-sort-colors-leetcode-75-medium) | [LeetCode 75](https://leetcode.com/problems/sort-colors/) | Medium | Quick Sort and Quickselect |
+| [Remove Duplicates from Sorted Array II](../05-core-patterns/02-two-pointers-same-direction.md#p8-remove-duplicates-from-sorted-array-ii-leetcode-80-medium) | [LeetCode 80](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Medium | Two Pointers: Same Direction |
+| [Rotate Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p7-rotate-array-leetcode-189-medium) | [LeetCode 189](https://leetcode.com/problems/rotate-array/) | Medium | Arrays From Zero |
+| [Game of Life](../02-arrays-strings-hashing/05-matrix-problems.md#p13-game-of-life-leetcode-289-medium) | [LeetCode 289](https://leetcode.com/problems/game-of-life/) | Medium | Matrix Problems |
+| [Wiggle Sort II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p6-wiggle-sort-ii-leetcode-324-medium) | [LeetCode 324](https://leetcode.com/problems/wiggle-sort-ii/) | Medium | Quick Sort and Quickselect |
+| [Find All Duplicates in an Array](../05-core-patterns/10-cyclic-sort.md#p4-find-all-duplicates-in-an-array-leetcode-442-medium) | [LeetCode 442](https://leetcode.com/problems/find-all-duplicates-in-an-array/) | Medium | Cyclic Sort and Index as Hash |
+| [Pancake Sorting](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p2-pancake-sorting-leetcode-969-medium) | [LeetCode 969](https://leetcode.com/problems/pancake-sorting/) | Medium | External Sorting and Sorting Networks |
+| [Merge two sorted arrays without extra space](../04-sorting-searching/02-merge-sort.md#p2-merge-two-sorted-arrays-without-extra-space-classic-medium) | Classic | Medium | Merge Sort |
+
+## Matrix traversal
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Island Perimeter](../08-graphs/03-grid-graphs.md#p2-island-perimeter-leetcode-463-easy) | [LeetCode 463](https://leetcode.com/problems/island-perimeter/) | Easy | Grid Graphs |
+| [Reshape the Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p2-reshape-the-matrix-leetcode-566-easy) | [LeetCode 566](https://leetcode.com/problems/reshape-the-matrix/) | Easy | Matrix Problems |
+| [Toeplitz Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p4-toeplitz-matrix-leetcode-766-easy) | [LeetCode 766](https://leetcode.com/problems/toeplitz-matrix/) | Easy | Matrix Problems |
+| [Transpose Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p1-transpose-matrix-leetcode-867-easy) | [LeetCode 867](https://leetcode.com/problems/transpose-matrix/) | Easy | Matrix Problems |
+| [Matrix Diagonal Sum](../02-arrays-strings-hashing/05-matrix-problems.md#p3-matrix-diagonal-sum-leetcode-1572-easy) | [LeetCode 1572](https://leetcode.com/problems/matrix-diagonal-sum/) | Easy | Matrix Problems |
+| [Valid Sudoku](../02-arrays-strings-hashing/04-hashing-patterns.md#p11-valid-sudoku-leetcode-36-medium) | [LeetCode 36](https://leetcode.com/problems/valid-sudoku/) | Medium | Hashing Patterns |
+| [Spiral Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p5-spiral-matrix-leetcode-54-medium) | [LeetCode 54](https://leetcode.com/problems/spiral-matrix/) | Medium | Matrix Problems |
+| [Spiral Matrix II](../02-arrays-strings-hashing/05-matrix-problems.md#p6-spiral-matrix-ii-leetcode-59-medium) | [LeetCode 59](https://leetcode.com/problems/spiral-matrix-ii/) | Medium | Matrix Problems |
+| [Sparse Matrix Multiplication](../02-arrays-strings-hashing/05-matrix-problems.md#p14-sparse-matrix-multiplication-leetcode-311-medium-premium) | [LeetCode 311](https://leetcode.com/problems/sparse-matrix-multiplication/) (Premium) | Medium | Matrix Problems |
+| [Diagonal Traverse](../02-arrays-strings-hashing/05-matrix-problems.md#p9-diagonal-traverse-leetcode-498-medium) | [LeetCode 498](https://leetcode.com/problems/diagonal-traverse/) | Medium | Matrix Problems |
 
 ## String manipulation
 
@@ -90,25 +340,63 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Add Binary](../02-arrays-strings-hashing/02-strings-from-zero.md#p7-add-binary-leetcode-67-easy) | [LeetCode 67](https://leetcode.com/problems/add-binary/) | Easy | Strings From Zero |
 | [Add Strings](../02-arrays-strings-hashing/02-strings-from-zero.md#p8-add-strings-leetcode-415-easy) | [LeetCode 415](https://leetcode.com/problems/add-strings/) | Easy | Strings From Zero |
 | [Rotate String](../03-linked-lists-stacks-queues/08-circular-queue.md#p4-rotate-string-leetcode-796-easy) | [LeetCode 796](https://leetcode.com/problems/rotate-string/) | Easy | Circular Queue and Ring Buffer |
+| [Greatest Common Divisor of Strings](../11-math-geometry-games/01-number-basics.md#p7-greatest-common-divisor-of-strings-leetcode-1071-easy) | [LeetCode 1071](https://leetcode.com/problems/greatest-common-divisor-of-strings/) | Easy | Number Basics |
 | [String to Integer (atoi)](../02-arrays-strings-hashing/02-strings-from-zero.md#p11-string-to-integer-atoi-leetcode-8-medium) | [LeetCode 8](https://leetcode.com/problems/string-to-integer-atoi/) | Medium | Strings From Zero |
 | [Multiply Strings](../02-arrays-strings-hashing/02-strings-from-zero.md#p15-multiply-strings-leetcode-43-medium) | [LeetCode 43](https://leetcode.com/problems/multiply-strings/) | Medium | Strings From Zero |
+| [Replace Words](../07-trees/13-trie.md#p3-replace-words-leetcode-648-medium) | [LeetCode 648](https://leetcode.com/problems/replace-words/) | Medium | Trie (Prefix Tree) |
+| [Boyer-Moore bad character search](../10-string-algorithms/02-kmp.md#p5-boyer-moore-bad-character-search-classic-medium) | Classic | Medium | KMP String Matching |
 | [Integer to English Words](../02-arrays-strings-hashing/02-strings-from-zero.md#p16-integer-to-english-words-leetcode-273-hard) | [LeetCode 273](https://leetcode.com/problems/integer-to-english-words/) | Hard | Strings From Zero |
+| [Palindrome Pairs](../07-trees/13-trie.md#p12-palindrome-pairs-leetcode-336-hard) | [LeetCode 336](https://leetcode.com/problems/palindrome-pairs/) | Hard | Trie (Prefix Tree) |
 
 ## Two pointers: opposite ends
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Valid Palindrome](../05-core-patterns/01-two-pointers-opposite-ends.md#p1-valid-palindrome-leetcode-125-easy) | [LeetCode 125](https://leetcode.com/problems/valid-palindrome/) | Easy | Two Pointers: Opposite Ends |
 | [Reverse String](../02-arrays-strings-hashing/02-strings-from-zero.md#p1-reverse-string-leetcode-344-easy) | [LeetCode 344](https://leetcode.com/problems/reverse-string/) | Easy | Strings From Zero |
+| [Valid Palindrome II](../10-string-algorithms/01-palindromes-and-manacher.md#p2-valid-palindrome-ii-leetcode-680-easy) | [LeetCode 680](https://leetcode.com/problems/valid-palindrome-ii/) | Easy | Palindromes and Manacher's Algorithm |
+| [Sort Array By Parity](../04-sorting-searching/01-elementary-sorts.md#p1-sort-array-by-parity-leetcode-905-easy) | [LeetCode 905](https://leetcode.com/problems/sort-array-by-parity/) | Easy | Elementary Sorts |
+| [Squares of a Sorted Array](../05-core-patterns/01-two-pointers-opposite-ends.md#p2-squares-of-a-sorted-array-leetcode-977-easy) | [LeetCode 977](https://leetcode.com/problems/squares-of-a-sorted-array/) | Easy | Two Pointers: Opposite Ends |
+| [Check a Palindrome Recursively](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p4-check-a-palindrome-recursively-classic-easy) | Classic | Easy | Recursion From Zero |
 | [Find Pairs With a Given Sum in a Sorted Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p3-find-pairs-with-a-given-sum-in-a-sorted-doubly-linked-list-classic-easy) | Classic | Easy | Doubly Linked List |
+| [Reverse a String Recursively](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p3-reverse-a-string-recursively-classic-easy) | Classic | Easy | Recursion From Zero |
+| [Container With Most Water](../05-core-patterns/01-two-pointers-opposite-ends.md#p10-container-with-most-water-leetcode-11-medium) | [LeetCode 11](https://leetcode.com/problems/container-with-most-water/) | Medium | Two Pointers: Opposite Ends |
+| [3Sum](../05-core-patterns/01-two-pointers-opposite-ends.md#p4-3sum-leetcode-15-medium) | [LeetCode 15](https://leetcode.com/problems/3sum/) | Medium | Two Pointers: Opposite Ends |
+| [3Sum Closest](../05-core-patterns/01-two-pointers-opposite-ends.md#p5-3sum-closest-leetcode-16-medium) | [LeetCode 16](https://leetcode.com/problems/3sum-closest/) | Medium | Two Pointers: Opposite Ends |
+| [4Sum](../05-core-patterns/01-two-pointers-opposite-ends.md#p8-4sum-leetcode-18-medium) | [LeetCode 18](https://leetcode.com/problems/4sum/) | Medium | Two Pointers: Opposite Ends |
+| [Two Sum II - Input Array Is Sorted](../05-core-patterns/01-two-pointers-opposite-ends.md#p3-two-sum-ii---input-array-is-sorted-leetcode-167-medium) | [LeetCode 167](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | Two Pointers: Opposite Ends |
+| [3Sum Smaller](../05-core-patterns/01-two-pointers-opposite-ends.md#p6-3sum-smaller-leetcode-259-medium-premium) | [LeetCode 259](https://leetcode.com/problems/3sum-smaller/) (Premium) | Medium | Two Pointers: Opposite Ends |
+| [Valid Triangle Number](../05-core-patterns/01-two-pointers-opposite-ends.md#p7-valid-triangle-number-leetcode-611-medium) | [LeetCode 611](https://leetcode.com/problems/valid-triangle-number/) | Medium | Two Pointers: Opposite Ends |
+| [Boats to Save People](../05-core-patterns/01-two-pointers-opposite-ends.md#p9-boats-to-save-people-leetcode-881-medium) | [LeetCode 881](https://leetcode.com/problems/boats-to-save-people/) | Medium | Two Pointers: Opposite Ends |
+| [3Sum With Multiplicity](../05-core-patterns/01-two-pointers-opposite-ends.md#p12-3sum-with-multiplicity-leetcode-923-medium) | [LeetCode 923](https://leetcode.com/problems/3sum-with-multiplicity/) | Medium | Two Pointers: Opposite Ends |
+| [Number of Subsequences That Satisfy the Given Sum Condition](../05-core-patterns/01-two-pointers-opposite-ends.md#p11-number-of-subsequences-that-satisfy-the-given-sum-condition-leetcode-1498-medium) | [LeetCode 1498](https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/) | Medium | Two Pointers: Opposite Ends |
+| [Trapping Rain Water](../05-core-patterns/01-two-pointers-opposite-ends.md#p13-trapping-rain-water-leetcode-42-hard) | [LeetCode 42](https://leetcode.com/problems/trapping-rain-water/) | Hard | Two Pointers: Opposite Ends |
+| [Maximum Score of a Good Subarray](../05-core-patterns/01-two-pointers-opposite-ends.md#p14-maximum-score-of-a-good-subarray-leetcode-1793-hard) | [LeetCode 1793](https://leetcode.com/problems/maximum-score-of-a-good-subarray/) | Hard | Two Pointers: Opposite Ends |
 
 ## Two pointers: same direction
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Remove Duplicates from Sorted Array](../05-core-patterns/02-two-pointers-same-direction.md#p3-remove-duplicates-from-sorted-array-leetcode-26-easy) | [LeetCode 26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | Easy | Two Pointers: Same Direction |
+| [Remove Element](../05-core-patterns/02-two-pointers-same-direction.md#p1-remove-element-leetcode-27-easy) | [LeetCode 27](https://leetcode.com/problems/remove-element/) | Easy | Two Pointers: Same Direction |
+| [Merge Sorted Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p4-merge-sorted-array-leetcode-88-easy) | [LeetCode 88](https://leetcode.com/problems/merge-sorted-array/) | Easy | Arrays From Zero |
 | [Intersection of Two Linked Lists](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p5-intersection-of-two-linked-lists-leetcode-160-easy) | [LeetCode 160](https://leetcode.com/problems/intersection-of-two-linked-lists/) | Easy | Singly Linked List |
+| [Move Zeroes](../05-core-patterns/02-two-pointers-same-direction.md#p2-move-zeroes-leetcode-283-easy) | [LeetCode 283](https://leetcode.com/problems/move-zeroes/) | Easy | Two Pointers: Same Direction |
+| [Is Subsequence](../05-core-patterns/02-two-pointers-same-direction.md#p4-is-subsequence-leetcode-392-easy) | [LeetCode 392](https://leetcode.com/problems/is-subsequence/) | Easy | Two Pointers: Same Direction |
+| [Valid Word Abbreviation](../05-core-patterns/02-two-pointers-same-direction.md#p6-valid-word-abbreviation-leetcode-408-easy-premium) | [LeetCode 408](https://leetcode.com/problems/valid-word-abbreviation/) (Premium) | Easy | Two Pointers: Same Direction |
+| [Long Pressed Name](../05-core-patterns/02-two-pointers-same-direction.md#p5-long-pressed-name-leetcode-925-easy) | [LeetCode 925](https://leetcode.com/problems/long-pressed-name/) | Easy | Two Pointers: Same Direction |
+| [Duplicate Zeros](../05-core-patterns/02-two-pointers-same-direction.md#p7-duplicate-zeros-leetcode-1089-easy) | [LeetCode 1089](https://leetcode.com/problems/duplicate-zeros/) | Easy | Two Pointers: Same Direction |
 | [Remove Nth Node From End of List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p9-remove-nth-node-from-end-of-list-leetcode-19-medium) | [LeetCode 19](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | Singly Linked List |
+| [Remove Duplicates from Sorted Array II](../05-core-patterns/02-two-pointers-same-direction.md#p8-remove-duplicates-from-sorted-array-ii-leetcode-80-medium) | [LeetCode 80](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Medium | Two Pointers: Same Direction |
 | [Reverse Words in a String](../02-arrays-strings-hashing/02-strings-from-zero.md#p9-reverse-words-in-a-string-leetcode-151-medium) | [LeetCode 151](https://leetcode.com/problems/reverse-words-in-a-string/) | Medium | Strings From Zero |
 | [String Compression](../02-arrays-strings-hashing/02-strings-from-zero.md#p14-string-compression-leetcode-443-medium) | [LeetCode 443](https://leetcode.com/problems/string-compression/) | Medium | Strings From Zero |
+| [Number of Matching Subsequences](../05-core-patterns/02-two-pointers-same-direction.md#p10-number-of-matching-subsequences-leetcode-792-medium) | [LeetCode 792](https://leetcode.com/problems/number-of-matching-subsequences/) | Medium | Two Pointers: Same Direction |
+| [Dot Product of Two Sparse Vectors](../13-design-problems/04-hashing-and-randomized-design.md#p2-dot-product-of-two-sparse-vectors-leetcode-1570-medium-premium) | [LeetCode 1570](https://leetcode.com/problems/dot-product-of-two-sparse-vectors/) (Premium) | Medium | Hashing and Randomized Design |
+| [Move Pieces to Obtain a String](../05-core-patterns/02-two-pointers-same-direction.md#p9-move-pieces-to-obtain-a-string-leetcode-2337-medium) | [LeetCode 2337](https://leetcode.com/problems/move-pieces-to-obtain-a-string/) | Medium | Two Pointers: Same Direction |
+| [Find K-th Smallest Pair Distance](../04-sorting-searching/07-binary-search-on-answer.md#p14-find-k-th-smallest-pair-distance-leetcode-719-hard) | [LeetCode 719](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | Hard | Binary Search on the Answer |
+| [Minimum Window Subsequence](../05-core-patterns/02-two-pointers-same-direction.md#p12-minimum-window-subsequence-leetcode-727-hard-premium) | [LeetCode 727](https://leetcode.com/problems/minimum-window-subsequence/) (Premium) | Hard | Two Pointers: Same Direction |
+| [Last Substring in Lexicographical Order](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p7-last-substring-in-lexicographical-order-leetcode-1163-hard) | [LeetCode 1163](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | Hard | Suffix Arrays and LCP |
+| [Get the Maximum Score](../05-core-patterns/02-two-pointers-same-direction.md#p11-get-the-maximum-score-leetcode-1537-hard) | [LeetCode 1537](https://leetcode.com/problems/get-the-maximum-score/) | Hard | Two Pointers: Same Direction |
 
 ## Fast and slow pointers
 
@@ -118,6 +406,8 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Happy Number](../05-core-patterns/03-fast-and-slow-pointers.md#p3-happy-number-leetcode-202-easy) | [LeetCode 202](https://leetcode.com/problems/happy-number/) | Easy | Fast and Slow Pointers |
 | [Palindrome Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p4-palindrome-linked-list-leetcode-234-easy) | [LeetCode 234](https://leetcode.com/problems/palindrome-linked-list/) | Easy | Fast and Slow Pointers |
 | [Middle of the Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p1-middle-of-the-linked-list-leetcode-876-easy) | [LeetCode 876](https://leetcode.com/problems/middle-of-the-linked-list/) | Easy | Fast and Slow Pointers |
+| [Check Whether a Linked List Is Circular](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p1-check-whether-a-linked-list-is-circular-classic-easy) | Classic | Easy | Circular Linked Lists |
+| [Split a Circular Linked List Into Two Halves](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p2-split-a-circular-linked-list-into-two-halves-classic-easy) | Classic | Easy | Circular Linked Lists |
 | [Linked List Cycle II](../05-core-patterns/03-fast-and-slow-pointers.md#p6-linked-list-cycle-ii-leetcode-142-medium) | [LeetCode 142](https://leetcode.com/problems/linked-list-cycle-ii/) | Medium | Fast and Slow Pointers |
 | [Reorder List](../05-core-patterns/03-fast-and-slow-pointers.md#p9-reorder-list-leetcode-143-medium) | [LeetCode 143](https://leetcode.com/problems/reorder-list/) | Medium | Fast and Slow Pointers |
 | [Find the Duplicate Number](../05-core-patterns/03-fast-and-slow-pointers.md#p11-find-the-duplicate-number-leetcode-287-medium) | [LeetCode 287](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | Fast and Slow Pointers |
@@ -133,9 +423,27 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Maximum Average Subarray I](../05-core-patterns/04-sliding-window-fixed.md#p1-maximum-average-subarray-i-leetcode-643-easy) | [LeetCode 643](https://leetcode.com/problems/maximum-average-subarray-i/) | Easy | Sliding Window: Fixed Size |
+| [Defuse the Bomb](../05-core-patterns/04-sliding-window-fixed.md#p3-defuse-the-bomb-leetcode-1652-easy) | [LeetCode 1652](https://leetcode.com/problems/defuse-the-bomb/) | Easy | Sliding Window: Fixed Size |
+| [Minimum Recolors to Get K Consecutive Black Blocks](../05-core-patterns/04-sliding-window-fixed.md#p2-minimum-recolors-to-get-k-consecutive-black-blocks-leetcode-2379-easy) | [LeetCode 2379](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/) | Easy | Sliding Window: Fixed Size |
+| [First negative integer in every window of size k](../05-core-patterns/04-sliding-window-fixed.md#p4-first-negative-integer-in-every-window-of-size-k-classic-easy) | Classic | Easy | Sliding Window: Fixed Size |
+| [Find All Anagrams in a String](../05-core-patterns/04-sliding-window-fixed.md#p12-find-all-anagrams-in-a-string-leetcode-438-medium) | [LeetCode 438](https://leetcode.com/problems/find-all-anagrams-in-a-string/) | Medium | Sliding Window: Fixed Size |
+| [Permutation in String](../05-core-patterns/04-sliding-window-fixed.md#p11-permutation-in-string-leetcode-567-medium) | [LeetCode 567](https://leetcode.com/problems/permutation-in-string/) | Medium | Sliding Window: Fixed Size |
+| [New 21 Game](../09-dynamic-programming/14-counting-and-probability-dp.md#p6-new-21-game-leetcode-837-medium) | [LeetCode 837](https://leetcode.com/problems/new-21-game/) | Medium | Counting and Probability DP |
+| [Grumpy Bookstore Owner](../05-core-patterns/04-sliding-window-fixed.md#p7-grumpy-bookstore-owner-leetcode-1052-medium) | [LeetCode 1052](https://leetcode.com/problems/grumpy-bookstore-owner/) | Medium | Sliding Window: Fixed Size |
+| [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](../05-core-patterns/04-sliding-window-fixed.md#p6-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold-leetcode-1343-medium) | [LeetCode 1343](https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/) | Medium | Sliding Window: Fixed Size |
+| [Maximum Points You Can Obtain from Cards](../05-core-patterns/04-sliding-window-fixed.md#p9-maximum-points-you-can-obtain-from-cards-leetcode-1423-medium) | [LeetCode 1423](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) | Medium | Sliding Window: Fixed Size |
+| [Maximum Number of Vowels in a Substring of Given Length](../05-core-patterns/04-sliding-window-fixed.md#p5-maximum-number-of-vowels-in-a-substring-of-given-length-leetcode-1456-medium) | [LeetCode 1456](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/) | Medium | Sliding Window: Fixed Size |
+| [K Radius Subarray Averages](../05-core-patterns/04-sliding-window-fixed.md#p8-k-radius-subarray-averages-leetcode-2090-medium) | [LeetCode 2090](https://leetcode.com/problems/k-radius-subarray-averages/) | Medium | Sliding Window: Fixed Size |
 | [Minimum Swaps to Group All 1's Together II](../03-linked-lists-stacks-queues/08-circular-queue.md#p9-minimum-swaps-to-group-all-1s-together-ii-leetcode-2134-medium) | [LeetCode 2134](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/) | Medium | Circular Queue and Ring Buffer |
+| [Maximum Sum of Distinct Subarrays With Length K](../05-core-patterns/04-sliding-window-fixed.md#p10-maximum-sum-of-distinct-subarrays-with-length-k-leetcode-2461-medium) | [LeetCode 2461](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/) | Medium | Sliding Window: Fixed Size |
 | [Alternating Groups II](../03-linked-lists-stacks-queues/08-circular-queue.md#p10-alternating-groups-ii-leetcode-3208-medium) | [LeetCode 3208](https://leetcode.com/problems/alternating-groups-ii/) | Medium | Circular Queue and Ring Buffer |
+| [Sliding window median with pb_ds](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p2-sliding-window-median-with-pb_ds-classic-medium) | Classic | Medium | Order Statistics and Policy-Based Trees |
+| [Substring with Concatenation of All Words](../05-core-patterns/04-sliding-window-fixed.md#p13-substring-with-concatenation-of-all-words-leetcode-30-hard) | [LeetCode 30](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) | Hard | Sliding Window: Fixed Size |
 | [Contains Duplicate III](../07-trees/07-avl-tree.md#p8-contains-duplicate-iii-leetcode-220-hard) | [LeetCode 220](https://leetcode.com/problems/contains-duplicate-iii/) | Hard | AVL Trees |
+| [Sliding Window Maximum](../05-core-patterns/13-monotonic-queue.md#p1-sliding-window-maximum-leetcode-239-hard) | [LeetCode 239](https://leetcode.com/problems/sliding-window-maximum/) | Hard | Monotonic Queue |
+| [Maximum Sum of 3 Non-Overlapping Subarrays](../05-core-patterns/22-left-and-right-scans.md#p5-maximum-sum-of-3-non-overlapping-subarrays-leetcode-689-hard) | [LeetCode 689](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) | Hard | Left and Right Scans |
+| [Count Complete Substrings](../05-core-patterns/04-sliding-window-fixed.md#p14-count-complete-substrings-leetcode-2953-hard) | [LeetCode 2953](https://leetcode.com/problems/count-complete-substrings/) | Hard | Sliding Window: Fixed Size |
 
 ## Variable sliding window
 
@@ -154,34 +462,141 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Replace the Substring for Balanced String](../05-core-patterns/05-sliding-window-variable.md#p17-replace-the-substring-for-balanced-string-leetcode-1234-medium) | [LeetCode 1234](https://leetcode.com/problems/replace-the-substring-for-balanced-string/) | Medium | Sliding Window: Variable Size |
 | [Count Number of Nice Subarrays](../05-core-patterns/05-sliding-window-variable.md#p15-count-number-of-nice-subarrays-leetcode-1248-medium) | [LeetCode 1248](https://leetcode.com/problems/count-number-of-nice-subarrays/) | Medium | Sliding Window: Variable Size |
 | [Number of Substrings Containing All Three Characters](../05-core-patterns/05-sliding-window-variable.md#p13-number-of-substrings-containing-all-three-characters-leetcode-1358-medium) | [LeetCode 1358](https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/) | Medium | Sliding Window: Variable Size |
+| [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../05-core-patterns/13-monotonic-queue.md#p2-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit-leetcode-1438-medium) | [LeetCode 1438](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) | Medium | Monotonic Queue |
 | [Longest Subarray of 1's After Deleting One Element](../05-core-patterns/05-sliding-window-variable.md#p10-longest-subarray-of-1s-after-deleting-one-element-leetcode-1493-medium) | [LeetCode 1493](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/) | Medium | Sliding Window: Variable Size |
 | [Frequency of the Most Frequent Element](../05-core-patterns/05-sliding-window-variable.md#p16-frequency-of-the-most-frequent-element-leetcode-1838-medium) | [LeetCode 1838](https://leetcode.com/problems/frequency-of-the-most-frequent-element/) | Medium | Sliding Window: Variable Size |
+| [Longest Nice Subarray](../05-core-patterns/17-bit-manipulation.md#p15-longest-nice-subarray-leetcode-2401-medium) | [LeetCode 2401](https://leetcode.com/problems/longest-nice-subarray/) | Medium | Bit Manipulation |
 | [Shortest Subarray With OR at Least K II](../05-core-patterns/05-sliding-window-variable.md#p18-shortest-subarray-with-or-at-least-k-ii-leetcode-3097-medium) | [LeetCode 3097](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-ii/) | Medium | Sliding Window: Variable Size |
+| [Longest Subarray Whose GCD Is Greater Than 1](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p3-longest-subarray-whose-gcd-is-greater-than-1-classic-medium) | Classic | Medium | Sparse Table and Range Minimum Queries |
 | [Minimum Window Substring](../05-core-patterns/05-sliding-window-variable.md#p7-minimum-window-substring-leetcode-76-hard) | [LeetCode 76](https://leetcode.com/problems/minimum-window-substring/) | Hard | Sliding Window: Variable Size |
 | [Subarrays with K Different Integers](../05-core-patterns/05-sliding-window-variable.md#p9-subarrays-with-k-different-integers-leetcode-992-hard) | [LeetCode 992](https://leetcode.com/problems/subarrays-with-k-different-integers/) | Hard | Sliding Window: Variable Size |
+| [Maximum Number of Visible Points](../11-math-geometry-games/07-computational-geometry.md#p12-maximum-number-of-visible-points-leetcode-1610-hard) | [LeetCode 1610](https://leetcode.com/problems/maximum-number-of-visible-points/) | Hard | Computational Geometry |
 | [Minimum Number of Operations to Make Array Continuous](../05-core-patterns/05-sliding-window-variable.md#p20-minimum-number-of-operations-to-make-array-continuous-leetcode-2009-hard) | [LeetCode 2009](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/) | Hard | Sliding Window: Variable Size |
 | [Count Subarrays With Score Less Than K](../05-core-patterns/05-sliding-window-variable.md#p19-count-subarrays-with-score-less-than-k-leetcode-2302-hard) | [LeetCode 2302](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/) | Hard | Sliding Window: Variable Size |
+| [Maximum Number of Robots Within Budget](../05-core-patterns/13-monotonic-queue.md#p4-maximum-number-of-robots-within-budget-leetcode-2398-hard) | [LeetCode 2398](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) | Hard | Monotonic Queue |
 | [Count Subarrays With Fixed Bounds](../05-core-patterns/05-sliding-window-variable.md#p21-count-subarrays-with-fixed-bounds-leetcode-2444-hard) | [LeetCode 2444](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/) | Hard | Sliding Window: Variable Size |
 
 ## Prefix sum
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Range Sum Query - Immutable](../05-core-patterns/06-prefix-sums.md#p1-range-sum-query---immutable-leetcode-303-easy) | [LeetCode 303](https://leetcode.com/problems/range-sum-query-immutable/) | Easy | Prefix Sums |
+| [Find Pivot Index](../05-core-patterns/06-prefix-sums.md#p3-find-pivot-index-leetcode-724-easy) | [LeetCode 724](https://leetcode.com/problems/find-pivot-index/) | Easy | Prefix Sums |
+| [Running Sum of 1d Array](../02-arrays-strings-hashing/01-arrays-from-zero.md#p1-running-sum-of-1d-array-leetcode-1480-easy) | [LeetCode 1480](https://leetcode.com/problems/running-sum-of-1d-array/) | Easy | Arrays From Zero |
+| [Find the Highest Altitude](../05-core-patterns/06-prefix-sums.md#p2-find-the-highest-altitude-leetcode-1732-easy) | [LeetCode 1732](https://leetcode.com/problems/find-the-highest-altitude/) | Easy | Prefix Sums |
+| [Range Sum Query 2D - Immutable](../05-core-patterns/06-prefix-sums.md#p5-range-sum-query-2d---immutable-leetcode-304-medium) | [LeetCode 304](https://leetcode.com/problems/range-sum-query-2d-immutable/) | Medium | Prefix Sums |
+| [Random Pick with Weight](../11-math-geometry-games/06-randomized-algorithms.md#p4-random-pick-with-weight-leetcode-528-medium) | [LeetCode 528](https://leetcode.com/problems/random-pick-with-weight/) | Medium | Randomized Algorithms |
+| [Brick Wall](../02-arrays-strings-hashing/04-hashing-patterns.md#p13-brick-wall-leetcode-554-medium) | [LeetCode 554](https://leetcode.com/problems/brick-wall/) | Medium | Hashing Patterns |
+| [Stone Game II](../11-math-geometry-games/08-game-theory.md#p9-stone-game-ii-leetcode-1140-medium) | [LeetCode 1140](https://leetcode.com/problems/stone-game-ii/) | Medium | Game Theory |
+| [XOR Queries of a Subarray](../05-core-patterns/17-bit-manipulation.md#p8-xor-queries-of-a-subarray-leetcode-1310-medium) | [LeetCode 1310](https://leetcode.com/problems/xor-queries-of-a-subarray/) | Medium | Bit Manipulation |
+| [Matrix Block Sum](../05-core-patterns/06-prefix-sums.md#p6-matrix-block-sum-leetcode-1314-medium) | [LeetCode 1314](https://leetcode.com/problems/matrix-block-sum/) | Medium | Prefix Sums |
+| [Count Vowel Strings in Ranges](../05-core-patterns/06-prefix-sums.md#p4-count-vowel-strings-in-ranges-leetcode-2559-medium) | [LeetCode 2559](https://leetcode.com/problems/count-vowel-strings-in-ranges/) | Medium | Prefix Sums |
+| [Min Avg Two Slice](../05-core-patterns/06-prefix-sums.md#p13-min-avg-two-slice-classic-medium) | Classic | Medium | Prefix Sums |
+| [Count of Range Sum](../04-sorting-searching/02-merge-sort.md#p7-count-of-range-sum-leetcode-327-hard) | [LeetCode 327](https://leetcode.com/problems/count-of-range-sum/) | Hard | Merge Sort |
+| [K Inverse Pairs Array](../09-dynamic-programming/14-counting-and-probability-dp.md#p9-k-inverse-pairs-array-leetcode-629-hard) | [LeetCode 629](https://leetcode.com/problems/k-inverse-pairs-array/) | Hard | Counting and Probability DP |
+| [Shortest Subarray with Sum at Least K](../05-core-patterns/13-monotonic-queue.md#p6-shortest-subarray-with-sum-at-least-k-leetcode-862-hard) | [LeetCode 862](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | Hard | Monotonic Queue |
+| [Valid Permutations for DI Sequence](../09-dynamic-programming/14-counting-and-probability-dp.md#p10-valid-permutations-for-di-sequence-leetcode-903-hard) | [LeetCode 903](https://leetcode.com/problems/valid-permutations-for-di-sequence/) | Hard | Counting and Probability DP |
+| [Minimum Adjacent Swaps for K Consecutive Ones](../05-core-patterns/21-transform-the-input.md#p6-minimum-adjacent-swaps-for-k-consecutive-ones-leetcode-1703-hard) | [LeetCode 1703](https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/) | Hard | Transform the Input |
+| [Stamping the Grid](../05-core-patterns/07-difference-array-and-sweep-line.md#p16-stamping-the-grid-leetcode-2132-hard) | [LeetCode 2132](https://leetcode.com/problems/stamping-the-grid/) | Hard | Difference Arrays and Sweep Line |
 | [Maximum Value of K Coins From Piles](../09-dynamic-programming/04-zero-one-knapsack.md#p11-maximum-value-of-k-coins-from-piles-leetcode-2218-hard) | [LeetCode 2218](https://leetcode.com/problems/maximum-value-of-k-coins-from-piles/) | Hard | 0/1 Knapsack |
+| [Sum of Total Strength of Wizards](../05-core-patterns/18-contribution-technique.md#p7-sum-of-total-strength-of-wizards-leetcode-2281-hard) | [LeetCode 2281](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) | Hard | Contribution Technique |
+| [Minimum Edge Weight Equilibrium Queries in a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p7-minimum-edge-weight-equilibrium-queries-in-a-tree-leetcode-2846-hard) | [LeetCode 2846](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/) | Hard | LCA and Binary Lifting |
+| [Maximum sum rectangle in a 2D matrix](../05-core-patterns/08-kadane-and-subarray-dp.md#p8-maximum-sum-rectangle-in-a-2d-matrix-classic-hard) | Classic | Hard | Kadane's Algorithm |
+| [XOR hashing to compare multisets in ranges](../02-arrays-strings-hashing/08-advanced-hashing.md#p2-xor-hashing-to-compare-multisets-in-ranges-classic-hard) | Classic | Hard | Advanced Hashing |
 
 ## Prefix sum with hash map
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Path Sum III](../07-trees/03-tree-dfs-problems.md#p25-path-sum-iii-leetcode-437-medium) | [LeetCode 437](https://leetcode.com/problems/path-sum-iii/) | Medium | Tree DFS Problems |
+| [Continuous Subarray Sum](../05-core-patterns/06-prefix-sums.md#p10-continuous-subarray-sum-leetcode-523-medium) | [LeetCode 523](https://leetcode.com/problems/continuous-subarray-sum/) | Medium | Prefix Sums |
+| [Contiguous Array](../05-core-patterns/06-prefix-sums.md#p8-contiguous-array-leetcode-525-medium) | [LeetCode 525](https://leetcode.com/problems/contiguous-array/) | Medium | Prefix Sums |
 | [Subarray Sum Equals K](../00-start-here/05-how-to-solve-any-problem.md#p2-subarray-sum-equals-k-leetcode-560-medium) | [LeetCode 560](https://leetcode.com/problems/subarray-sum-equals-k/) | Medium | How to Solve Any Problem |
+| [Subarray Sums Divisible by K](../05-core-patterns/06-prefix-sums.md#p9-subarray-sums-divisible-by-k-leetcode-974-medium) | [LeetCode 974](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | Medium | Prefix Sums |
+| [Remove Zero Sum Consecutive Nodes from Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p10-remove-zero-sum-consecutive-nodes-from-linked-list-leetcode-1171-medium) | [LeetCode 1171](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) | Medium | Linked List Problems |
+| [Find the Longest Substring Containing Vowels in Even Counts](../05-core-patterns/06-prefix-sums.md#p12-find-the-longest-substring-containing-vowels-in-even-counts-leetcode-1371-medium) | [LeetCode 1371](https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/) | Medium | Prefix Sums |
+| [Make Sum Divisible by P](../05-core-patterns/06-prefix-sums.md#p11-make-sum-divisible-by-p-leetcode-1590-medium) | [LeetCode 1590](https://leetcode.com/problems/make-sum-divisible-by-p/) | Medium | Prefix Sums |
+| [Count Subarrays With XOR Equal to K](../05-core-patterns/06-prefix-sums.md#p7-count-subarrays-with-xor-equal-to-k-classic-medium) | Classic | Medium | Prefix Sums |
+| [Number of Submatrices That Sum to Target](../05-core-patterns/06-prefix-sums.md#p14-number-of-submatrices-that-sum-to-target-leetcode-1074-hard) | [LeetCode 1074](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) | Hard | Prefix Sums |
+| [Find Longest Awesome Substring](../05-core-patterns/17-bit-manipulation.md#p19-find-longest-awesome-substring-leetcode-1542-hard) | [LeetCode 1542](https://leetcode.com/problems/find-longest-awesome-substring/) | Hard | Bit Manipulation |
+| [Maximum Number of Ways to Partition an Array](../02-arrays-strings-hashing/04-hashing-patterns.md#p18-maximum-number-of-ways-to-partition-an-array-leetcode-2025-hard) | [LeetCode 2025](https://leetcode.com/problems/maximum-number-of-ways-to-partition-an-array/) | Hard | Hashing Patterns |
+
+## Difference array
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Population Year](../05-core-patterns/07-difference-array-and-sweep-line.md#p1-maximum-population-year-leetcode-1854-easy) | [LeetCode 1854](https://leetcode.com/problems/maximum-population-year/) | Easy | Difference Arrays and Sweep Line |
+| [Check if All the Integers in a Range Are Covered](../05-core-patterns/07-difference-array-and-sweep-line.md#p2-check-if-all-the-integers-in-a-range-are-covered-leetcode-1893-easy) | [LeetCode 1893](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) | Easy | Difference Arrays and Sweep Line |
+| [Range Addition](../05-core-patterns/07-difference-array-and-sweep-line.md#p3-range-addition-leetcode-370-medium-premium) | [LeetCode 370](https://leetcode.com/problems/range-addition/) (Premium) | Medium | Difference Arrays and Sweep Line |
+| [Car Pooling](../05-core-patterns/07-difference-array-and-sweep-line.md#p5-car-pooling-leetcode-1094-medium) | [LeetCode 1094](https://leetcode.com/problems/car-pooling/) | Medium | Difference Arrays and Sweep Line |
+| [Corporate Flight Bookings](../05-core-patterns/07-difference-array-and-sweep-line.md#p4-corporate-flight-bookings-leetcode-1109-medium) | [LeetCode 1109](https://leetcode.com/problems/corporate-flight-bookings/) | Medium | Difference Arrays and Sweep Line |
+| [Shifting Letters II](../05-core-patterns/07-difference-array-and-sweep-line.md#p6-shifting-letters-ii-leetcode-2381-medium) | [LeetCode 2381](https://leetcode.com/problems/shifting-letters-ii/) | Medium | Difference Arrays and Sweep Line |
+| [Range update and range query with two Fenwick trees](../12-advanced-data-structures/03-fenwick-tree.md#p2-range-update-and-range-query-with-two-fenwick-trees-classic-medium) | Classic | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Minimum Number of K Consecutive Bit Flips](../05-core-patterns/07-difference-array-and-sweep-line.md#p14-minimum-number-of-k-consecutive-bit-flips-leetcode-995-hard) | [LeetCode 995](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) | Hard | Difference Arrays and Sweep Line |
+
+## Sweep line
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Meeting Rooms II](../05-core-patterns/07-difference-array-and-sweep-line.md#p8-meeting-rooms-ii-leetcode-253-medium-premium) | [LeetCode 253](https://leetcode.com/problems/meeting-rooms-ii/) (Premium) | Medium | Difference Arrays and Sweep Line |
+| [My Calendar II](../05-core-patterns/07-difference-array-and-sweep-line.md#p11-my-calendar-ii-leetcode-731-medium) | [LeetCode 731](https://leetcode.com/problems/my-calendar-ii/) | Medium | Difference Arrays and Sweep Line |
+| [Car Pooling](../05-core-patterns/07-difference-array-and-sweep-line.md#p5-car-pooling-leetcode-1094-medium) | [LeetCode 1094](https://leetcode.com/problems/car-pooling/) | Medium | Difference Arrays and Sweep Line |
+| [Divide Intervals Into Minimum Number of Groups](../05-core-patterns/07-difference-array-and-sweep-line.md#p9-divide-intervals-into-minimum-number-of-groups-leetcode-2406-medium) | [LeetCode 2406](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) | Medium | Difference Arrays and Sweep Line |
+| [Minimum platforms](../06-recursion-backtracking-greedy/07-greedy-classics.md#p3-minimum-platforms-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Number of Disc Intersections](../05-core-patterns/07-difference-array-and-sweep-line.md#p10-number-of-disc-intersections-classic-medium) | Classic | Medium | Difference Arrays and Sweep Line |
+| [The Skyline Problem](../05-core-patterns/07-difference-array-and-sweep-line.md#p15-the-skyline-problem-leetcode-218-hard) | [LeetCode 218](https://leetcode.com/problems/the-skyline-problem/) | Hard | Difference Arrays and Sweep Line |
+| [My Calendar III](../05-core-patterns/07-difference-array-and-sweep-line.md#p12-my-calendar-iii-leetcode-732-hard) | [LeetCode 732](https://leetcode.com/problems/my-calendar-iii/) | Hard | Difference Arrays and Sweep Line |
+| [Rectangle Area II](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p6-rectangle-area-ii-leetcode-850-hard) | [LeetCode 850](https://leetcode.com/problems/rectangle-area-ii/) | Hard | Segment Tree With Lazy Propagation |
+| [Number of Flowers in Full Bloom](../05-core-patterns/07-difference-array-and-sweep-line.md#p13-number-of-flowers-in-full-bloom-leetcode-2251-hard) | [LeetCode 2251](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) | Hard | Difference Arrays and Sweep Line |
+
+## Kadane
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p1-maximum-subarray-leetcode-53-medium) | [LeetCode 53](https://leetcode.com/problems/maximum-subarray/) | Medium | Kadane's Algorithm |
+| [Maximum Product Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p4-maximum-product-subarray-leetcode-152-medium) | [LeetCode 152](https://leetcode.com/problems/maximum-product-subarray/) | Medium | Kadane's Algorithm |
+| [Maximum Sum Circular Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p5-maximum-sum-circular-subarray-leetcode-918-medium) | [LeetCode 918](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Medium | Kadane's Algorithm |
+| [Longest Turbulent Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p3-longest-turbulent-subarray-leetcode-978-medium) | [LeetCode 978](https://leetcode.com/problems/longest-turbulent-subarray/) | Medium | Kadane's Algorithm |
+| [Maximum Subarray Sum with One Deletion](../05-core-patterns/08-kadane-and-subarray-dp.md#p6-maximum-subarray-sum-with-one-deletion-leetcode-1186-medium) | [LeetCode 1186](https://leetcode.com/problems/maximum-subarray-sum-with-one-deletion/) | Medium | Kadane's Algorithm |
+| [K-Concatenation Maximum Sum](../05-core-patterns/08-kadane-and-subarray-dp.md#p7-k-concatenation-maximum-sum-leetcode-1191-medium) | [LeetCode 1191](https://leetcode.com/problems/k-concatenation-maximum-sum/) | Medium | Kadane's Algorithm |
+| [Maximum Absolute Sum of Any Subarray](../05-core-patterns/08-kadane-and-subarray-dp.md#p2-maximum-absolute-sum-of-any-subarray-leetcode-1749-medium) | [LeetCode 1749](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/) | Medium | Kadane's Algorithm |
+| [Substring With Largest Variance](../05-core-patterns/08-kadane-and-subarray-dp.md#p9-substring-with-largest-variance-leetcode-2272-hard) | [LeetCode 2272](https://leetcode.com/problems/substring-with-largest-variance/) | Hard | Kadane's Algorithm |
+| [Maximum sum rectangle in a 2D matrix](../05-core-patterns/08-kadane-and-subarray-dp.md#p8-maximum-sum-rectangle-in-a-2d-matrix-classic-hard) | Classic | Hard | Kadane's Algorithm |
+
+## Merge intervals
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Meeting Rooms](../05-core-patterns/09-merge-intervals.md#p1-meeting-rooms-leetcode-252-easy-premium) | [LeetCode 252](https://leetcode.com/problems/meeting-rooms/) (Premium) | Easy | Merge Intervals |
+| [Merge Intervals](../05-core-patterns/09-merge-intervals.md#p2-merge-intervals-leetcode-56-medium) | [LeetCode 56](https://leetcode.com/problems/merge-intervals/) | Medium | Merge Intervals |
+| [Insert Interval](../05-core-patterns/09-merge-intervals.md#p3-insert-interval-leetcode-57-medium) | [LeetCode 57](https://leetcode.com/problems/insert-interval/) | Medium | Merge Intervals |
+| [Interval List Intersections](../05-core-patterns/09-merge-intervals.md#p4-interval-list-intersections-leetcode-986-medium) | [LeetCode 986](https://leetcode.com/problems/interval-list-intersections/) | Medium | Merge Intervals |
+| [Remove Covered Intervals](../05-core-patterns/09-merge-intervals.md#p5-remove-covered-intervals-leetcode-1288-medium) | [LeetCode 1288](https://leetcode.com/problems/remove-covered-intervals/) | Medium | Merge Intervals |
+| [Employee Free Time](../05-core-patterns/09-merge-intervals.md#p9-employee-free-time-leetcode-759-hard-premium) | [LeetCode 759](https://leetcode.com/problems/employee-free-time/) (Premium) | Hard | Merge Intervals |
+
+## Cyclic sort
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Missing Number](../05-core-patterns/10-cyclic-sort.md#p1-missing-number-leetcode-268-easy) | [LeetCode 268](https://leetcode.com/problems/missing-number/) | Easy | Cyclic Sort and Index as Hash |
+| [Find All Numbers Disappeared in an Array](../05-core-patterns/10-cyclic-sort.md#p2-find-all-numbers-disappeared-in-an-array-leetcode-448-easy) | [LeetCode 448](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | Easy | Cyclic Sort and Index as Hash |
+| [Set Mismatch](../05-core-patterns/10-cyclic-sort.md#p3-set-mismatch-leetcode-645-easy) | [LeetCode 645](https://leetcode.com/problems/set-mismatch/) | Easy | Cyclic Sort and Index as Hash |
+| [Find All Duplicates in an Array](../05-core-patterns/10-cyclic-sort.md#p4-find-all-duplicates-in-an-array-leetcode-442-medium) | [LeetCode 442](https://leetcode.com/problems/find-all-duplicates-in-an-array/) | Medium | Cyclic Sort and Index as Hash |
+| [First Missing Positive](../05-core-patterns/10-cyclic-sort.md#p7-first-missing-positive-leetcode-41-hard) | [LeetCode 41](https://leetcode.com/problems/first-missing-positive/) | Hard | Cyclic Sort and Index as Hash |
 
 ## In-place linked list reversal
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Reverse Linked List](../05-core-patterns/11-in-place-linked-list-reversal.md#p1-reverse-linked-list-leetcode-206-easy) | [LeetCode 206](https://leetcode.com/problems/reverse-linked-list/) | Easy | In-Place Linked List Reversal |
 | [Palindrome Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p4-palindrome-linked-list-leetcode-234-easy) | [LeetCode 234](https://leetcode.com/problems/palindrome-linked-list/) | Easy | Fast and Slow Pointers |
+| [Swap Nodes in Pairs](../05-core-patterns/11-in-place-linked-list-reversal.md#p2-swap-nodes-in-pairs-leetcode-24-medium) | [LeetCode 24](https://leetcode.com/problems/swap-nodes-in-pairs/) | Medium | In-Place Linked List Reversal |
+| [Reverse Linked List II](../05-core-patterns/11-in-place-linked-list-reversal.md#p3-reverse-linked-list-ii-leetcode-92-medium) | [LeetCode 92](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium | In-Place Linked List Reversal |
 | [Reorder List](../05-core-patterns/03-fast-and-slow-pointers.md#p9-reorder-list-leetcode-143-medium) | [LeetCode 143](https://leetcode.com/problems/reorder-list/) | Medium | Fast and Slow Pointers |
+| [Reverse Nodes in Even Length Groups](../05-core-patterns/11-in-place-linked-list-reversal.md#p4-reverse-nodes-in-even-length-groups-leetcode-2074-medium) | [LeetCode 2074](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) | Medium | In-Place Linked List Reversal |
 | [Maximum Twin Sum of a Linked List](../05-core-patterns/03-fast-and-slow-pointers.md#p8-maximum-twin-sum-of-a-linked-list-leetcode-2130-medium) | [LeetCode 2130](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) | Medium | Fast and Slow Pointers |
+| [Reverse Nodes in k-Group](../05-core-patterns/11-in-place-linked-list-reversal.md#p5-reverse-nodes-in-k-group-leetcode-25-hard) | [LeetCode 25](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | In-Place Linked List Reversal |
+| [Reverse a doubly linked list in groups of k](../05-core-patterns/11-in-place-linked-list-reversal.md#p6-reverse-a-doubly-linked-list-in-groups-of-k-classic-hard) | Classic | Hard | In-Place Linked List Reversal |
 
 ## Linked list manipulation
 
@@ -193,31 +608,120 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Convert Binary Number in a Linked List to Integer](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p1-convert-binary-number-in-a-linked-list-to-integer-leetcode-1290-easy) | [LeetCode 1290](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) | Easy | Singly Linked List |
 | [Delete a Node Given Only a Pointer to It](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p2-delete-a-node-given-only-a-pointer-to-it-classic-easy) | Classic | Easy | Doubly Linked List |
 | [Reverse a Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p1-reverse-a-doubly-linked-list-classic-easy) | Classic | Easy | Doubly Linked List |
+| [Sort a Linked List of 0s, 1s and 2s](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p1-sort-a-linked-list-of-0s-1s-and-2s-classic-easy) | Classic | Easy | Linked List Problems |
 | [Add Two Numbers](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p12-add-two-numbers-leetcode-2-medium) | [LeetCode 2](https://leetcode.com/problems/add-two-numbers/) | Medium | Singly Linked List |
+| [Rotate List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p7-rotate-list-leetcode-61-medium) | [LeetCode 61](https://leetcode.com/problems/rotate-list/) | Medium | Linked List Problems |
 | [Remove Duplicates from Sorted List II](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p8-remove-duplicates-from-sorted-list-ii-leetcode-82-medium) | [LeetCode 82](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) | Medium | Singly Linked List |
 | [Partition List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p11-partition-list-leetcode-86-medium) | [LeetCode 86](https://leetcode.com/problems/partition-list/) | Medium | Singly Linked List |
+| [Convert Sorted List to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p5-convert-sorted-list-to-binary-search-tree-leetcode-109-medium) | [LeetCode 109](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | Medium | Tree Construction and Serialization |
+| [Flatten Binary Tree to Linked List](../07-trees/03-tree-dfs-problems.md#p21-flatten-binary-tree-to-linked-list-leetcode-114-medium) | [LeetCode 114](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | Medium | Tree DFS Problems |
+| [Copy List with Random Pointer](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p9-copy-list-with-random-pointer-leetcode-138-medium) | [LeetCode 138](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | Linked List Problems |
+| [Insertion Sort List](../04-sorting-searching/01-elementary-sorts.md#p4-insertion-sort-list-leetcode-147-medium) | [LeetCode 147](https://leetcode.com/problems/insertion-sort-list/) | Medium | Elementary Sorts |
+| [Sort List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p11-sort-list-leetcode-148-medium) | [LeetCode 148](https://leetcode.com/problems/sort-list/) | Medium | Linked List Problems |
 | [Delete Node in a Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p7-delete-node-in-a-linked-list-leetcode-237-medium) | [LeetCode 237](https://leetcode.com/problems/delete-node-in-a-linked-list/) | Medium | Singly Linked List |
 | [Odd Even Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p10-odd-even-linked-list-leetcode-328-medium) | [LeetCode 328](https://leetcode.com/problems/odd-even-linked-list/) | Medium | Singly Linked List |
+| [Plus One Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p4-plus-one-linked-list-leetcode-369-medium-premium) | [LeetCode 369](https://leetcode.com/problems/plus-one-linked-list/) (Premium) | Medium | Linked List Problems |
+| [Linked List Random Node](../11-math-geometry-games/06-randomized-algorithms.md#p2-linked-list-random-node-leetcode-382-medium) | [LeetCode 382](https://leetcode.com/problems/linked-list-random-node/) | Medium | Randomized Algorithms |
 | [Flatten a Multilevel Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p5-flatten-a-multilevel-doubly-linked-list-leetcode-430-medium) | [LeetCode 430](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) | Medium | Doubly Linked List |
 | [Add Two Numbers II](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p13-add-two-numbers-ii-leetcode-445-medium) | [LeetCode 445](https://leetcode.com/problems/add-two-numbers-ii/) | Medium | Singly Linked List |
+| [Insert into a Sorted Circular Linked List](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p6-insert-into-a-sorted-circular-linked-list-leetcode-708-medium-premium) | [LeetCode 708](https://leetcode.com/problems/insert-into-a-sorted-circular-linked-list/) (Premium) | Medium | Circular Linked Lists |
+| [Split Linked List in Parts](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p6-split-linked-list-in-parts-leetcode-725-medium) | [LeetCode 725](https://leetcode.com/problems/split-linked-list-in-parts/) | Medium | Linked List Problems |
+| [Linked List Components](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p3-linked-list-components-leetcode-817-medium) | [LeetCode 817](https://leetcode.com/problems/linked-list-components/) | Medium | Linked List Problems |
+| [Next Greater Node In Linked List](../05-core-patterns/12-monotonic-stack.md#p4-next-greater-node-in-linked-list-leetcode-1019-medium) | [LeetCode 1019](https://leetcode.com/problems/next-greater-node-in-linked-list/) | Medium | Monotonic Stack |
+| [Merge In Between Linked Lists](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p2-merge-in-between-linked-lists-leetcode-1669-medium) | [LeetCode 1669](https://leetcode.com/problems/merge-in-between-linked-lists/) | Medium | Linked List Problems |
+| [Double a Number Represented as a Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p5-double-a-number-represented-as-a-linked-list-leetcode-2816-medium) | [LeetCode 2816](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) | Medium | Linked List Problems |
+| [Flatten a Linked List With Bottom Pointers](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p13-flatten-a-linked-list-with-bottom-pointers-classic-medium) | Classic | Medium | Linked List Problems |
+| [Polynomial Addition With Linked Lists](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p8-polynomial-addition-with-linked-lists-classic-medium) | Classic | Medium | Linked List Problems |
+| [Quick Sort on a Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p12-quick-sort-on-a-linked-list-classic-medium) | Classic | Medium | Linked List Problems |
+| [Sparse Matrix With Linked Lists](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p14-sparse-matrix-with-linked-lists-classic-medium) | Classic | Medium | Linked List Problems |
+| [Minimum Pair Removal to Sort Array II](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p16-minimum-pair-removal-to-sort-array-ii-leetcode-3510-hard) | [LeetCode 3510](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) | Hard | Linked List Problems |
+| [Flatten a Multilevel Doubly Linked List and Restore It](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p15-flatten-a-multilevel-doubly-linked-list-and-restore-it-classic-hard) | Classic | Hard | Linked List Problems |
 
 ## Stack simulation
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [Valid Parentheses](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p1-valid-parentheses-leetcode-20-easy) | [LeetCode 20](https://leetcode.com/problems/valid-parentheses/) | Easy | Stack From Zero |
+| [Binary Tree Inorder Traversal](../07-trees/02-tree-traversals.md#p2-binary-tree-inorder-traversal-leetcode-94-easy) | [LeetCode 94](https://leetcode.com/problems/binary-tree-inorder-traversal/) | Easy | Tree Traversals |
+| [Binary Tree Preorder Traversal](../07-trees/02-tree-traversals.md#p1-binary-tree-preorder-traversal-leetcode-144-easy) | [LeetCode 144](https://leetcode.com/problems/binary-tree-preorder-traversal/) | Easy | Tree Traversals |
+| [Binary Tree Postorder Traversal](../07-trees/02-tree-traversals.md#p3-binary-tree-postorder-traversal-leetcode-145-easy) | [LeetCode 145](https://leetcode.com/problems/binary-tree-postorder-traversal/) | Easy | Tree Traversals |
 | [Baseball Game](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p2-baseball-game-leetcode-682-easy) | [LeetCode 682](https://leetcode.com/problems/baseball-game/) | Easy | Stack From Zero |
 | [Backspace String Compare](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p3-backspace-string-compare-leetcode-844-easy) | [LeetCode 844](https://leetcode.com/problems/backspace-string-compare/) | Easy | Stack From Zero |
 | [Remove All Adjacent Duplicates In String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p4-remove-all-adjacent-duplicates-in-string-leetcode-1047-easy) | [LeetCode 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/) | Easy | Stack From Zero |
+| [Evaluate a postfix expression](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p1-evaluate-a-postfix-expression-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
+| [Evaluate a prefix expression](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p2-evaluate-a-prefix-expression-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
 | [Simplify Path](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p11-simplify-path-leetcode-71-medium) | [LeetCode 71](https://leetcode.com/problems/simplify-path/) | Medium | Stack From Zero |
+| [Evaluate Reverse Polish Notation](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p8-evaluate-reverse-polish-notation-leetcode-150-medium) | [LeetCode 150](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Medium | Stacks for Expressions and Parentheses |
+| [Kth Smallest Element in a BST](../07-trees/06-bst-from-zero.md#p7-kth-smallest-element-in-a-bst-leetcode-230-medium) | [LeetCode 230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | Binary Search Trees From Zero |
 | [Decode String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p14-decode-string-leetcode-394-medium) | [LeetCode 394](https://leetcode.com/problems/decode-string/) | Medium | Stack From Zero |
 | [Add Two Numbers II](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p13-add-two-numbers-ii-leetcode-445-medium) | [LeetCode 445](https://leetcode.com/problems/add-two-numbers-ii/) | Medium | Singly Linked List |
 | [Exclusive Time of Functions](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p16-exclusive-time-of-functions-leetcode-636-medium) | [LeetCode 636](https://leetcode.com/problems/exclusive-time-of-functions/) | Medium | Stack From Zero |
 | [Asteroid Collision](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p13-asteroid-collision-leetcode-735-medium) | [LeetCode 735](https://leetcode.com/problems/asteroid-collision/) | Medium | Stack From Zero |
+| [Score of Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p10-score-of-parentheses-leetcode-856-medium) | [LeetCode 856](https://leetcode.com/problems/score-of-parentheses/) | Medium | Stacks for Expressions and Parentheses |
 | [Validate Stack Sequences](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p12-validate-stack-sequences-leetcode-946-medium) | [LeetCode 946](https://leetcode.com/problems/validate-stack-sequences/) | Medium | Stack From Zero |
 | [Remove All Adjacent Duplicates in String II](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p15-remove-all-adjacent-duplicates-in-string-ii-leetcode-1209-medium) | [LeetCode 1209](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) | Medium | Stack From Zero |
+| [Minimum Remove to Make Valid Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p9-minimum-remove-to-make-valid-parentheses-leetcode-1249-medium) | [LeetCode 1249](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/) | Medium | Stacks for Expressions and Parentheses |
 | [Removing Stars From a String](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p9-removing-stars-from-a-string-leetcode-2390-medium) | [LeetCode 2390](https://leetcode.com/problems/removing-stars-from-a-string/) | Medium | Stack From Zero |
+| [Build and evaluate an expression tree](../07-trees/05-tree-construction-and-serialization.md#p8-build-and-evaluate-an-expression-tree-classic-medium) | Classic | Medium | Tree Construction and Serialization |
 | [Sort a Stack Using Another Stack](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p8-sort-a-stack-using-another-stack-classic-medium) | Classic | Medium | Stack From Zero |
+| [Longest Valid Parentheses](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p19-longest-valid-parentheses-leetcode-32-hard) | [LeetCode 32](https://leetcode.com/problems/longest-valid-parentheses/) | Hard | Stacks for Expressions and Parentheses |
+| [Tag Validator](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p12-tag-validator-leetcode-591-hard) | [LeetCode 591](https://leetcode.com/problems/tag-validator/) | Hard | String Parsing and Log Processing |
+| [Number of Atoms](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p18-number-of-atoms-leetcode-726-hard) | [LeetCode 726](https://leetcode.com/problems/number-of-atoms/) | Hard | Stacks for Expressions and Parentheses |
+| [Recover a Tree From Preorder Traversal](../07-trees/02-tree-traversals.md#p12-recover-a-tree-from-preorder-traversal-leetcode-1028-hard) | [LeetCode 1028](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) | Hard | Tree Traversals |
+| [Design a Text Editor](../13-design-problems/05-system-style-design.md#p11-design-a-text-editor-leetcode-2296-hard) | [LeetCode 2296](https://leetcode.com/problems/design-a-text-editor/) | Hard | System-Style Design Problems |
+| [Robot Collisions](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p14-robot-collisions-leetcode-2751-hard) | [LeetCode 2751](https://leetcode.com/problems/robot-collisions/) | Hard | Simulation, Enumeration and Brainteasers |
+
+## Expression parsing
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Postfix to infix](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p3-postfix-to-infix-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
+| [Postfix to prefix](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p5-postfix-to-prefix-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
+| [Prefix to infix](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p4-prefix-to-infix-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
+| [Prefix to postfix](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p6-prefix-to-postfix-classic-easy) | Classic | Easy | Stacks for Expressions and Parentheses |
+| [Basic Calculator II](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p13-basic-calculator-ii-leetcode-227-medium) | [LeetCode 227](https://leetcode.com/problems/basic-calculator-ii/) | Medium | Stacks for Expressions and Parentheses |
+| [Ternary Expression Parser](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p15-ternary-expression-parser-leetcode-439-medium-premium) | [LeetCode 439](https://leetcode.com/problems/ternary-expression-parser/) (Premium) | Medium | Stacks for Expressions and Parentheses |
+| [Infix to postfix conversion](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p11-infix-to-postfix-conversion-classic-medium) | Classic | Medium | Stacks for Expressions and Parentheses |
+| [Infix to prefix conversion](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p12-infix-to-prefix-conversion-classic-medium) | Classic | Medium | Stacks for Expressions and Parentheses |
+| [Basic Calculator](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p16-basic-calculator-leetcode-224-hard) | [LeetCode 224](https://leetcode.com/problems/basic-calculator/) | Hard | Stacks for Expressions and Parentheses |
+| [Basic Calculator III](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p17-basic-calculator-iii-leetcode-772-hard-premium) | [LeetCode 772](https://leetcode.com/problems/basic-calculator-iii/) (Premium) | Hard | Stacks for Expressions and Parentheses |
+
+## Monotonic stack
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Next Greater Element I](../05-core-patterns/12-monotonic-stack.md#p2-next-greater-element-i-leetcode-496-easy) | [LeetCode 496](https://leetcode.com/problems/next-greater-element-i/) | Easy | Monotonic Stack |
+| [Final Prices With a Special Discount in a Shop](../05-core-patterns/12-monotonic-stack.md#p1-final-prices-with-a-special-discount-in-a-shop-leetcode-1475-easy) | [LeetCode 1475](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) | Easy | Monotonic Stack |
+| [Remove Duplicate Letters](../05-core-patterns/12-monotonic-stack.md#p9-remove-duplicate-letters-leetcode-316-medium) | [LeetCode 316](https://leetcode.com/problems/remove-duplicate-letters/) | Medium | Monotonic Stack |
+| [Remove K Digits](../05-core-patterns/12-monotonic-stack.md#p8-remove-k-digits-leetcode-402-medium) | [LeetCode 402](https://leetcode.com/problems/remove-k-digits/) | Medium | Monotonic Stack |
+| [132 Pattern](../05-core-patterns/12-monotonic-stack.md#p11-132-pattern-leetcode-456-medium) | [LeetCode 456](https://leetcode.com/problems/132-pattern/) | Medium | Monotonic Stack |
+| [Next Greater Element II](../05-core-patterns/12-monotonic-stack.md#p5-next-greater-element-ii-leetcode-503-medium) | [LeetCode 503](https://leetcode.com/problems/next-greater-element-ii/) | Medium | Monotonic Stack |
+| [Maximum Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p2-maximum-binary-tree-leetcode-654-medium) | [LeetCode 654](https://leetcode.com/problems/maximum-binary-tree/) | Medium | Tree Construction and Serialization |
+| [Daily Temperatures](../05-core-patterns/12-monotonic-stack.md#p3-daily-temperatures-leetcode-739-medium) | [LeetCode 739](https://leetcode.com/problems/daily-temperatures/) | Medium | Monotonic Stack |
+| [Online Stock Span](../05-core-patterns/12-monotonic-stack.md#p7-online-stock-span-leetcode-901-medium) | [LeetCode 901](https://leetcode.com/problems/online-stock-span/) | Medium | Monotonic Stack |
+| [Sum of Subarray Minimums](../05-core-patterns/12-monotonic-stack.md#p12-sum-of-subarray-minimums-leetcode-907-medium) | [LeetCode 907](https://leetcode.com/problems/sum-of-subarray-minimums/) | Medium | Monotonic Stack |
+| [Maximum Width Ramp](../05-core-patterns/12-monotonic-stack.md#p10-maximum-width-ramp-leetcode-962-medium) | [LeetCode 962](https://leetcode.com/problems/maximum-width-ramp/) | Medium | Monotonic Stack |
+| [Next Greater Node In Linked List](../05-core-patterns/12-monotonic-stack.md#p4-next-greater-node-in-linked-list-leetcode-1019-medium) | [LeetCode 1019](https://leetcode.com/problems/next-greater-node-in-linked-list/) | Medium | Monotonic Stack |
+| [Buildings With an Ocean View](../05-core-patterns/12-monotonic-stack.md#p6-buildings-with-an-ocean-view-leetcode-1762-medium-premium) | [LeetCode 1762](https://leetcode.com/problems/buildings-with-an-ocean-view/) (Premium) | Medium | Monotonic Stack |
+| [Maximum of Minimum Values in All Subarrays](../05-core-patterns/12-monotonic-stack.md#p14-maximum-of-minimum-values-in-all-subarrays-leetcode-1950-medium-premium) | [LeetCode 1950](https://leetcode.com/problems/maximum-of-minimum-values-in-all-subarrays/) (Premium) | Medium | Monotonic Stack |
+| [Sum of Subarray Ranges](../05-core-patterns/12-monotonic-stack.md#p13-sum-of-subarray-ranges-leetcode-2104-medium) | [LeetCode 2104](https://leetcode.com/problems/sum-of-subarray-ranges/) | Medium | Monotonic Stack |
+| [Largest Rectangle in Histogram](../05-core-patterns/12-monotonic-stack.md#p15-largest-rectangle-in-histogram-leetcode-84-hard) | [LeetCode 84](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Hard | Monotonic Stack |
+| [Maximal Rectangle](../05-core-patterns/12-monotonic-stack.md#p16-maximal-rectangle-leetcode-85-hard) | [LeetCode 85](https://leetcode.com/problems/maximal-rectangle/) | Hard | Monotonic Stack |
+| [Number of Visible People in a Queue](../05-core-patterns/12-monotonic-stack.md#p17-number-of-visible-people-in-a-queue-leetcode-1944-hard) | [LeetCode 1944](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) | Hard | Monotonic Stack |
+| [Sum of Total Strength of Wizards](../05-core-patterns/18-contribution-technique.md#p7-sum-of-total-strength-of-wizards-leetcode-2281-hard) | [LeetCode 2281](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) | Hard | Contribution Technique |
+
+## Monotonic queue
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../05-core-patterns/13-monotonic-queue.md#p2-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit-leetcode-1438-medium) | [LeetCode 1438](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) | Medium | Monotonic Queue |
+| [Jump Game VI](../05-core-patterns/13-monotonic-queue.md#p3-jump-game-vi-leetcode-1696-medium) | [LeetCode 1696](https://leetcode.com/problems/jump-game-vi/) | Medium | Monotonic Queue |
+| [Minimum Number of Coins for Fruits](../09-dynamic-programming/15-dp-optimizations.md#p1-minimum-number-of-coins-for-fruits-leetcode-2944-medium) | [LeetCode 2944](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/) | Medium | DP Optimizations |
+| [Sliding Window Maximum](../05-core-patterns/13-monotonic-queue.md#p1-sliding-window-maximum-leetcode-239-hard) | [LeetCode 239](https://leetcode.com/problems/sliding-window-maximum/) | Hard | Monotonic Queue |
+| [Shortest Subarray with Sum at Least K](../05-core-patterns/13-monotonic-queue.md#p6-shortest-subarray-with-sum-at-least-k-leetcode-862-hard) | [LeetCode 862](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | Hard | Monotonic Queue |
+| [Constrained Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p3-constrained-subsequence-sum-leetcode-1425-hard) | [LeetCode 1425](https://leetcode.com/problems/constrained-subsequence-sum/) | Hard | DP Optimizations |
+| [Max Value of Equation](../05-core-patterns/13-monotonic-queue.md#p5-max-value-of-equation-leetcode-1499-hard) | [LeetCode 1499](https://leetcode.com/problems/max-value-of-equation/) | Hard | Monotonic Queue |
+| [Maximum Number of Robots Within Budget](../05-core-patterns/13-monotonic-queue.md#p4-maximum-number-of-robots-within-budget-leetcode-2398-hard) | [LeetCode 2398](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) | Hard | Monotonic Queue |
 
 ## Queue simulation
 
@@ -227,9 +731,13 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Number of Recent Calls](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p3-number-of-recent-calls-leetcode-933-easy) | [LeetCode 933](https://leetcode.com/problems/number-of-recent-calls/) | Easy | Queue From Zero |
 | [Number of Students Unable to Eat Lunch](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p2-number-of-students-unable-to-eat-lunch-leetcode-1700-easy) | [LeetCode 1700](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) | Easy | Queue From Zero |
 | [Time Needed to Buy Tickets](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p1-time-needed-to-buy-tickets-leetcode-2073-easy) | [LeetCode 2073](https://leetcode.com/problems/time-needed-to-buy-tickets/) | Easy | Queue From Zero |
+| [First negative integer in every window of size k](../05-core-patterns/04-sliding-window-fixed.md#p4-first-negative-integer-in-every-window-of-size-k-classic-easy) | Classic | Easy | Sliding Window: Fixed Size |
 | [Generate Binary Numbers From 1 to N](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p7-generate-binary-numbers-from-1-to-n-classic-easy) | Classic | Easy | Queue From Zero |
 | [Reverse a Queue](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p8-reverse-a-queue-classic-easy) | Classic | Easy | Queue From Zero |
 | [Reverse the First K Elements of a Queue](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p9-reverse-the-first-k-elements-of-a-queue-classic-easy) | Classic | Easy | Queue From Zero |
+| [Round-Robin Scheduler Simulation](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p3-round-robin-scheduler-simulation-classic-easy) | Classic | Easy | Circular Linked Lists |
+| [Sliding window log rate limiter](../13-design-problems/05-system-style-design.md#p3-sliding-window-log-rate-limiter-classic-easy) | Classic | Easy | System-Style Design Problems |
+| [Design Hit Counter](../13-design-problems/04-hashing-and-randomized-design.md#p5-design-hit-counter-leetcode-362-medium-premium) | [LeetCode 362](https://leetcode.com/problems/design-hit-counter/) (Premium) | Medium | Hashing and Randomized Design |
 | [Dota2 Senate](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p12-dota2-senate-leetcode-649-medium) | [LeetCode 649](https://leetcode.com/problems/dota2-senate/) | Medium | Queue From Zero |
 | [Reveal Cards In Increasing Order](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p11-reveal-cards-in-increasing-order-leetcode-950-medium) | [LeetCode 950](https://leetcode.com/problems/reveal-cards-in-increasing-order/) | Medium | Queue From Zero |
 | [First Unique Number](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p13-first-unique-number-leetcode-1429-medium-premium) | [LeetCode 1429](https://leetcode.com/problems/first-unique-number/) (Premium) | Medium | Queue From Zero |
@@ -241,6 +749,7 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 |---|---|---|---|
 | [Bounded Log Buffer That Keeps the Last N Entries](../03-linked-lists-stacks-queues/08-circular-queue.md#p2-bounded-log-buffer-that-keeps-the-last-n-entries-classic-easy) | Classic | Easy | Circular Queue and Ring Buffer |
 | [Moving Average With a Ring Buffer](../03-linked-lists-stacks-queues/08-circular-queue.md#p1-moving-average-with-a-ring-buffer-classic-easy) | Classic | Easy | Circular Queue and Ring Buffer |
+| [Design Hit Counter](../13-design-problems/04-hashing-and-randomized-design.md#p5-design-hit-counter-leetcode-362-medium-premium) | [LeetCode 362](https://leetcode.com/problems/design-hit-counter/) (Premium) | Medium | Hashing and Randomized Design |
 | [Design Circular Queue](../03-linked-lists-stacks-queues/08-circular-queue.md#p7-design-circular-queue-leetcode-622-medium) | [LeetCode 622](https://leetcode.com/problems/design-circular-queue/) | Medium | Circular Queue and Ring Buffer |
 | [Design Circular Deque](../03-linked-lists-stacks-queues/09-deque.md#p3-design-circular-deque-leetcode-641-medium) | [LeetCode 641](https://leetcode.com/problems/design-circular-deque/) | Medium | Deque: Double-Ended Queue |
 | [Circular Queue With One Empty Slot](../03-linked-lists-stacks-queues/08-circular-queue.md#p8-circular-queue-with-one-empty-slot-classic-medium) | Classic | Medium | Circular Queue and Ring Buffer |
@@ -251,57 +760,521 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 |---|---|---|---|
 | [Implement a Stack and a Queue With a Deque](../03-linked-lists-stacks-queues/09-deque.md#p2-implement-a-stack-and-a-queue-with-a-deque-classic-easy) | Classic | Easy | Deque: Double-Ended Queue |
 | [Palindrome Check With a Deque](../03-linked-lists-stacks-queues/09-deque.md#p1-palindrome-check-with-a-deque-classic-easy) | Classic | Easy | Deque: Double-Ended Queue |
+| [Design Snake Game](../13-design-problems/05-system-style-design.md#p5-design-snake-game-leetcode-353-medium-premium) | [LeetCode 353](https://leetcode.com/problems/design-snake-game/) (Premium) | Medium | System-Style Design Problems |
 | [Design Front Middle Back Queue](../03-linked-lists-stacks-queues/09-deque.md#p4-design-front-middle-back-queue-leetcode-1670-medium) | [LeetCode 1670](https://leetcode.com/problems/design-front-middle-back-queue/) | Medium | Deque: Double-Ended Queue |
+
+## Top K with heap
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Kth Largest Element in a Stream](../05-core-patterns/14-top-k-and-heaps.md#p1-kth-largest-element-in-a-stream-leetcode-703-easy) | [LeetCode 703](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Easy | Top K With Heaps |
+| [Top K Frequent Elements](../05-core-patterns/14-top-k-and-heaps.md#p4-top-k-frequent-elements-leetcode-347-medium) | [LeetCode 347](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | Top K With Heaps |
+| [Top K Frequent Words](../05-core-patterns/14-top-k-and-heaps.md#p6-top-k-frequent-words-leetcode-692-medium) | [LeetCode 692](https://leetcode.com/problems/top-k-frequent-words/) | Medium | Top K With Heaps |
+| [K Closest Points to Origin](../05-core-patterns/14-top-k-and-heaps.md#p5-k-closest-points-to-origin-leetcode-973-medium) | [LeetCode 973](https://leetcode.com/problems/k-closest-points-to-origin/) | Medium | Top K With Heaps |
+| [Furthest Building You Can Reach](../05-core-patterns/14-top-k-and-heaps.md#p10-furthest-building-you-can-reach-leetcode-1642-medium) | [LeetCode 1642](https://leetcode.com/problems/furthest-building-you-can-reach/) | Medium | Top K With Heaps |
+| [Maximum Subsequence Score](../05-core-patterns/14-top-k-and-heaps.md#p11-maximum-subsequence-score-leetcode-2542-medium) | [LeetCode 2542](https://leetcode.com/problems/maximum-subsequence-score/) | Medium | Top K With Heaps |
+| [Sort a nearly sorted array](../05-core-patterns/14-top-k-and-heaps.md#p3-sort-a-nearly-sorted-array-classic-medium) | Classic | Medium | Top K With Heaps |
+| [Maximum Performance of a Team](../05-core-patterns/14-top-k-and-heaps.md#p13-maximum-performance-of-a-team-leetcode-1383-hard) | [LeetCode 1383](https://leetcode.com/problems/maximum-performance-of-a-team/) | Hard | Top K With Heaps |
+| [Minimum Difference in Sums After Removal of Elements](../05-core-patterns/22-left-and-right-scans.md#p6-minimum-difference-in-sums-after-removal-of-elements-leetcode-2163-hard) | [LeetCode 2163](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) | Hard | Left and Right Scans |
+
+## Two heaps
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Find Median from Data Stream](../05-core-patterns/15-two-heaps.md#p1-find-median-from-data-stream-leetcode-295-hard) | [LeetCode 295](https://leetcode.com/problems/find-median-from-data-stream/) | Hard | Two Heaps |
+| [Sliding Window Median](../05-core-patterns/15-two-heaps.md#p4-sliding-window-median-leetcode-480-hard) | [LeetCode 480](https://leetcode.com/problems/sliding-window-median/) | Hard | Two Heaps |
+| [IPO](../05-core-patterns/15-two-heaps.md#p2-ipo-leetcode-502-hard) | [LeetCode 502](https://leetcode.com/problems/ipo/) | Hard | Two Heaps |
+| [Sequentially Ordinal Rank Tracker](../05-core-patterns/15-two-heaps.md#p3-sequentially-ordinal-rank-tracker-leetcode-2102-hard) | [LeetCode 2102](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) | Hard | Two Heaps |
+
+## K-way merge
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Ugly Number II](../05-core-patterns/16-k-way-merge.md#p4-ugly-number-ii-leetcode-264-medium) | [LeetCode 264](https://leetcode.com/problems/ugly-number-ii/) | Medium | K-Way Merge |
+| [Super Ugly Number](../05-core-patterns/16-k-way-merge.md#p5-super-ugly-number-leetcode-313-medium) | [LeetCode 313](https://leetcode.com/problems/super-ugly-number/) | Medium | K-Way Merge |
+| [Design Twitter](../13-design-problems/05-system-style-design.md#p8-design-twitter-leetcode-355-medium) | [LeetCode 355](https://leetcode.com/problems/design-twitter/) | Medium | System-Style Design Problems |
+| [Find K Pairs with Smallest Sums](../05-core-patterns/16-k-way-merge.md#p3-find-k-pairs-with-smallest-sums-leetcode-373-medium) | [LeetCode 373](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) | Medium | K-Way Merge |
+| [Kth Smallest Element in a Sorted Matrix](../05-core-patterns/16-k-way-merge.md#p2-kth-smallest-element-in-a-sorted-matrix-leetcode-378-medium) | [LeetCode 378](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) | Medium | K-Way Merge |
+| [K-th Smallest Prime Fraction](../05-core-patterns/16-k-way-merge.md#p6-k-th-smallest-prime-fraction-leetcode-786-medium) | [LeetCode 786](https://leetcode.com/problems/k-th-smallest-prime-fraction/) | Medium | K-Way Merge |
+| [External merge sort simulation](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p4-external-merge-sort-simulation-classic-medium) | Classic | Medium | External Sorting and Sorting Networks |
+| [Flatten a Linked List With Bottom Pointers](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p13-flatten-a-linked-list-with-bottom-pointers-classic-medium) | Classic | Medium | Linked List Problems |
+| [Merge k Sorted Lists](../05-core-patterns/16-k-way-merge.md#p1-merge-k-sorted-lists-leetcode-23-hard) | [LeetCode 23](https://leetcode.com/problems/merge-k-sorted-lists/) | Hard | K-Way Merge |
+| [Smallest Range Covering Elements from K Lists](../05-core-patterns/16-k-way-merge.md#p7-smallest-range-covering-elements-from-k-lists-leetcode-632-hard) | [LeetCode 632](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) | Hard | K-Way Merge |
+| [Find the Kth Smallest Sum of a Matrix With Sorted Rows](../05-core-patterns/16-k-way-merge.md#p8-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows-leetcode-1439-hard) | [LeetCode 1439](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/) | Hard | K-Way Merge |
+| [Tournament tree (loser tree)](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p5-tournament-tree-loser-tree-classic-hard) | Classic | Hard | External Sorting and Sorting Networks |
+
+## Heap simulation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Last Stone Weight](../05-core-patterns/14-top-k-and-heaps.md#p2-last-stone-weight-leetcode-1046-easy) | [LeetCode 1046](https://leetcode.com/problems/last-stone-weight/) | Easy | Top K With Heaps |
+| [Take Gifts From the Richest Pile](../07-trees/11-heap-from-zero.md#p2-take-gifts-from-the-richest-pile-leetcode-2558-easy) | [LeetCode 2558](https://leetcode.com/problems/take-gifts-from-the-richest-pile/) | Easy | Heaps and Priority Queues From Zero |
+| [Reorganize String](../05-core-patterns/14-top-k-and-heaps.md#p8-reorganize-string-leetcode-767-medium) | [LeetCode 767](https://leetcode.com/problems/reorganize-string/) | Medium | Top K With Heaps |
+| [Minimum Cost to Connect Sticks](../06-recursion-backtracking-greedy/07-greedy-classics.md#p4-minimum-cost-to-connect-sticks-leetcode-1167-medium-premium) | [LeetCode 1167](https://leetcode.com/problems/minimum-cost-to-connect-sticks/) (Premium) | Medium | Classic Greedy Algorithms |
+| [Maximum Number of Events That Can Be Attended](../06-recursion-backtracking-greedy/07-greedy-classics.md#p8-maximum-number-of-events-that-can-be-attended-leetcode-1353-medium) | [LeetCode 1353](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) | Medium | Classic Greedy Algorithms |
+| [Single-Threaded CPU](../05-core-patterns/14-top-k-and-heaps.md#p9-single-threaded-cpu-leetcode-1834-medium) | [LeetCode 1834](https://leetcode.com/problems/single-threaded-cpu/) | Medium | Top K With Heaps |
+| [Seat Reservation Manager](../07-trees/11-heap-from-zero.md#p8-seat-reservation-manager-leetcode-1845-medium) | [LeetCode 1845](https://leetcode.com/problems/seat-reservation-manager/) | Medium | Heaps and Priority Queues From Zero |
+| [Remove Stones to Minimize the Total](../05-core-patterns/14-top-k-and-heaps.md#p7-remove-stones-to-minimize-the-total-leetcode-1962-medium) | [LeetCode 1962](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) | Medium | Top K With Heaps |
+| [Maximal Score After Applying K Operations](../07-trees/11-heap-from-zero.md#p7-maximal-score-after-applying-k-operations-leetcode-2530-medium) | [LeetCode 2530](https://leetcode.com/problems/maximal-score-after-applying-k-operations/) | Medium | Heaps and Priority Queues From Zero |
+| [Minimum platforms](../06-recursion-backtracking-greedy/07-greedy-classics.md#p3-minimum-platforms-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Rearrange String k Distance Apart](../05-core-patterns/14-top-k-and-heaps.md#p12-rearrange-string-k-distance-apart-leetcode-358-hard-premium) | [LeetCode 358](https://leetcode.com/problems/rearrange-string-k-distance-apart/) (Premium) | Hard | Top K With Heaps |
+| [Minimum Interval to Include Each Query](../05-core-patterns/09-merge-intervals.md#p11-minimum-interval-to-include-each-query-leetcode-1851-hard) | [LeetCode 1851](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | Merge Intervals |
+| [Meeting Rooms III](../05-core-patterns/09-merge-intervals.md#p12-meeting-rooms-iii-leetcode-2402-hard) | [LeetCode 2402](https://leetcode.com/problems/meeting-rooms-iii/) | Hard | Merge Intervals |
+| [Maximum Number of Points From Grid Queries](../05-core-patterns/20-offline-query-processing.md#p3-maximum-number-of-points-from-grid-queries-leetcode-2503-hard) | [LeetCode 2503](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) | Hard | Offline Query Processing |
+| [Minimum Pair Removal to Sort Array II](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p16-minimum-pair-removal-to-sort-array-ii-leetcode-3510-hard) | [LeetCode 3510](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) | Hard | Linked List Problems |
+
+## Binary search on index
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Search Insert Position](../04-sorting-searching/06-binary-search-basics.md#p3-search-insert-position-leetcode-35-easy) | [LeetCode 35](https://leetcode.com/problems/search-insert-position/) | Easy | Binary Search Basics |
+| [First Bad Version](../04-sorting-searching/06-binary-search-basics.md#p4-first-bad-version-leetcode-278-easy) | [LeetCode 278](https://leetcode.com/problems/first-bad-version/) | Easy | Binary Search Basics |
+| [Guess Number Higher or Lower](../04-sorting-searching/06-binary-search-basics.md#p2-guess-number-higher-or-lower-leetcode-374-easy) | [LeetCode 374](https://leetcode.com/problems/guess-number-higher-or-lower/) | Easy | Binary Search Basics |
+| [Binary Search](../04-sorting-searching/06-binary-search-basics.md#p1-binary-search-leetcode-704-easy) | [LeetCode 704](https://leetcode.com/problems/binary-search/) | Easy | Binary Search Basics |
+| [Find Smallest Letter Greater Than Target](../04-sorting-searching/06-binary-search-basics.md#p5-find-smallest-letter-greater-than-target-leetcode-744-easy) | [LeetCode 744](https://leetcode.com/problems/find-smallest-letter-greater-than-target/) | Easy | Binary Search Basics |
+| [Kth Missing Positive Number](../04-sorting-searching/06-binary-search-basics.md#p8-kth-missing-positive-number-leetcode-1539-easy) | [LeetCode 1539](https://leetcode.com/problems/kth-missing-positive-number/) | Easy | Binary Search Basics |
+| [Exponential search](../04-sorting-searching/08-other-searches.md#p2-exponential-search-classic-easy) | Classic | Easy | Other Searching Algorithms |
+| [Find a hidden number with a limited number of queries](../05-core-patterns/23-interactive-problems.md#p1-find-a-hidden-number-with-a-limited-number-of-queries-classic-easy) | Classic | Easy | Interactive Problems |
+| [Search in Rotated Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p13-search-in-rotated-sorted-array-leetcode-33-medium) | [LeetCode 33](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Medium | Binary Search Basics |
+| [Find First and Last Position of Element in Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p9-find-first-and-last-position-of-element-in-sorted-array-leetcode-34-medium) | [LeetCode 34](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) | Medium | Binary Search Basics |
+| [Search a 2D Matrix](../02-arrays-strings-hashing/05-matrix-problems.md#p11-search-a-2d-matrix-leetcode-74-medium) | [LeetCode 74](https://leetcode.com/problems/search-a-2d-matrix/) | Medium | Matrix Problems |
+| [Search in Rotated Sorted Array II](../04-sorting-searching/06-binary-search-basics.md#p16-search-in-rotated-sorted-array-ii-leetcode-81-medium) | [LeetCode 81](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) | Medium | Binary Search Basics |
+| [Find Minimum in Rotated Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p12-find-minimum-in-rotated-sorted-array-leetcode-153-medium) | [LeetCode 153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Medium | Binary Search Basics |
+| [Find Peak Element](../04-sorting-searching/06-binary-search-basics.md#p11-find-peak-element-leetcode-162-medium) | [LeetCode 162](https://leetcode.com/problems/find-peak-element/) | Medium | Binary Search Basics |
+| [Random Pick with Weight](../11-math-geometry-games/06-randomized-algorithms.md#p4-random-pick-with-weight-leetcode-528-medium) | [LeetCode 528](https://leetcode.com/problems/random-pick-with-weight/) | Medium | Randomized Algorithms |
+| [Single Element in a Sorted Array](../04-sorting-searching/06-binary-search-basics.md#p14-single-element-in-a-sorted-array-leetcode-540-medium) | [LeetCode 540](https://leetcode.com/problems/single-element-in-a-sorted-array/) | Medium | Binary Search Basics |
+| [Find K Closest Elements](../04-sorting-searching/06-binary-search-basics.md#p15-find-k-closest-elements-leetcode-658-medium) | [LeetCode 658](https://leetcode.com/problems/find-k-closest-elements/) | Medium | Binary Search Basics |
+| [Search in a Sorted Array of Unknown Size](../04-sorting-searching/08-other-searches.md#p3-search-in-a-sorted-array-of-unknown-size-leetcode-702-medium-premium) | [LeetCode 702](https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/) (Premium) | Medium | Other Searching Algorithms |
+| [Peak Index in a Mountain Array](../04-sorting-searching/06-binary-search-basics.md#p10-peak-index-in-a-mountain-array-leetcode-852-medium) | [LeetCode 852](https://leetcode.com/problems/peak-index-in-a-mountain-array/) | Medium | Binary Search Basics |
+| [Time Based Key-Value Store](../13-design-problems/04-hashing-and-randomized-design.md#p6-time-based-key-value-store-leetcode-981-medium) | [LeetCode 981](https://leetcode.com/problems/time-based-key-value-store/) | Medium | Hashing and Randomized Design |
+| [Snapshot Array](../12-advanced-data-structures/06-persistent-data-structures.md#p2-snapshot-array-leetcode-1146-medium) | [LeetCode 1146](https://leetcode.com/problems/snapshot-array/) | Medium | Persistent Data Structures |
+| [Find a Peak Element II](../04-sorting-searching/06-binary-search-basics.md#p17-find-a-peak-element-ii-leetcode-1901-medium) | [LeetCode 1901](https://leetcode.com/problems/find-a-peak-element-ii/) | Medium | Binary Search Basics |
+| [Fibonacci search](../04-sorting-searching/08-other-searches.md#p5-fibonacci-search-classic-medium) | Classic | Medium | Other Searching Algorithms |
+| [Interpolation search](../04-sorting-searching/08-other-searches.md#p4-interpolation-search-classic-medium) | Classic | Medium | Other Searching Algorithms |
+| [Median of Two Sorted Arrays](../04-sorting-searching/06-binary-search-basics.md#p20-median-of-two-sorted-arrays-leetcode-4-hard) | [LeetCode 4](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | Binary Search Basics |
+| [Find Minimum in Rotated Sorted Array II](../04-sorting-searching/06-binary-search-basics.md#p18-find-minimum-in-rotated-sorted-array-ii-leetcode-154-hard) | [LeetCode 154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | Hard | Binary Search Basics |
+| [Find in Mountain Array](../04-sorting-searching/08-other-searches.md#p7-find-in-mountain-array-leetcode-1095-hard) | [LeetCode 1095](https://leetcode.com/problems/find-in-mountain-array/) | Hard | Other Searching Algorithms |
+| [Find a Value of a Mysterious Function Closest to Target](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p4-find-a-value-of-a-mysterious-function-closest-to-target-leetcode-1521-hard) | [LeetCode 1521](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) | Hard | Sparse Table and Range Minimum Queries |
+| [Number of Flowers in Full Bloom](../05-core-patterns/07-difference-array-and-sweep-line.md#p13-number-of-flowers-in-full-bloom-leetcode-2251-hard) | [LeetCode 2251](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) | Hard | Difference Arrays and Sweep Line |
+| [K-th element of two sorted arrays](../04-sorting-searching/06-binary-search-basics.md#p19-k-th-element-of-two-sorted-arrays-classic-hard) | Classic | Hard | Binary Search Basics |
+
+## Binary search on answer
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sqrt(x)](../04-sorting-searching/06-binary-search-basics.md#p6-sqrtx-leetcode-69-easy) | [LeetCode 69](https://leetcode.com/problems/sqrtx/) | Easy | Binary Search Basics |
+| [Valid Perfect Square](../04-sorting-searching/06-binary-search-basics.md#p7-valid-perfect-square-leetcode-367-easy) | [LeetCode 367](https://leetcode.com/problems/valid-perfect-square/) | Easy | Binary Search Basics |
+| [Koko Eating Bananas](../04-sorting-searching/07-binary-search-on-answer.md#p1-koko-eating-bananas-leetcode-875-medium) | [LeetCode 875](https://leetcode.com/problems/koko-eating-bananas/) | Medium | Binary Search on the Answer |
+| [Capacity To Ship Packages Within D Days](../04-sorting-searching/07-binary-search-on-answer.md#p8-capacity-to-ship-packages-within-d-days-leetcode-1011-medium) | [LeetCode 1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) | Medium | Binary Search on the Answer |
+| [Find the Smallest Divisor Given a Threshold](../04-sorting-searching/07-binary-search-on-answer.md#p2-find-the-smallest-divisor-given-a-threshold-leetcode-1283-medium) | [LeetCode 1283](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) | Medium | Binary Search on the Answer |
+| [Minimum Number of Days to Make m Bouquets](../04-sorting-searching/07-binary-search-on-answer.md#p7-minimum-number-of-days-to-make-m-bouquets-leetcode-1482-medium) | [LeetCode 1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/) | Medium | Binary Search on the Answer |
+| [Magnetic Force Between Two Balls](../04-sorting-searching/07-binary-search-on-answer.md#p9-magnetic-force-between-two-balls-leetcode-1552-medium) | [LeetCode 1552](https://leetcode.com/problems/magnetic-force-between-two-balls/) | Medium | Binary Search on the Answer |
+| [Minimum Limit of Balls in a Bag](../04-sorting-searching/07-binary-search-on-answer.md#p6-minimum-limit-of-balls-in-a-bag-leetcode-1760-medium) | [LeetCode 1760](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/) | Medium | Binary Search on the Answer |
+| [Minimized Maximum of Products Distributed to Any Store](../04-sorting-searching/07-binary-search-on-answer.md#p5-minimized-maximum-of-products-distributed-to-any-store-leetcode-2064-medium) | [LeetCode 2064](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/) | Medium | Binary Search on the Answer |
+| [Minimum Time to Complete Trips](../04-sorting-searching/07-binary-search-on-answer.md#p4-minimum-time-to-complete-trips-leetcode-2187-medium) | [LeetCode 2187](https://leetcode.com/problems/minimum-time-to-complete-trips/) | Medium | Binary Search on the Answer |
+| [Maximum Candies Allocated to K Children](../04-sorting-searching/07-binary-search-on-answer.md#p3-maximum-candies-allocated-to-k-children-leetcode-2226-medium) | [LeetCode 2226](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/) | Medium | Binary Search on the Answer |
+| [Median of a Row Wise Sorted Matrix](../04-sorting-searching/07-binary-search-on-answer.md#p10-median-of-a-row-wise-sorted-matrix-leetcode-2387-medium-premium) | [LeetCode 2387](https://leetcode.com/problems/median-of-a-row-wise-sorted-matrix/) (Premium) | Medium | Binary Search on the Answer |
+| [Split Array Largest Sum](../04-sorting-searching/07-binary-search-on-answer.md#p11-split-array-largest-sum-leetcode-410-hard) | [LeetCode 410](https://leetcode.com/problems/split-array-largest-sum/) | Hard | Binary Search on the Answer |
+| [Smallest Good Base](../11-math-geometry-games/01-number-basics.md#p14-smallest-good-base-leetcode-483-hard) | [LeetCode 483](https://leetcode.com/problems/smallest-good-base/) | Hard | Number Basics |
+| [Kth Smallest Number in Multiplication Table](../04-sorting-searching/07-binary-search-on-answer.md#p13-kth-smallest-number-in-multiplication-table-leetcode-668-hard) | [LeetCode 668](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) | Hard | Binary Search on the Answer |
+| [Find K-th Smallest Pair Distance](../04-sorting-searching/07-binary-search-on-answer.md#p14-find-k-th-smallest-pair-distance-leetcode-719-hard) | [LeetCode 719](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | Hard | Binary Search on the Answer |
+| [Minimize Max Distance to Gas Station](../04-sorting-searching/07-binary-search-on-answer.md#p16-minimize-max-distance-to-gas-station-leetcode-774-hard-premium) | [LeetCode 774](https://leetcode.com/problems/minimize-max-distance-to-gas-station/) (Premium) | Hard | Binary Search on the Answer |
+| [Nth Magical Number](../04-sorting-searching/07-binary-search-on-answer.md#p15-nth-magical-number-leetcode-878-hard) | [LeetCode 878](https://leetcode.com/problems/nth-magical-number/) | Hard | Binary Search on the Answer |
+| [Longest Duplicate Substring](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p4-longest-duplicate-substring-leetcode-1044-hard) | [LeetCode 1044](https://leetcode.com/problems/longest-duplicate-substring/) | Hard | Rabin-Karp and Rolling Hash |
+| [Divide Chocolate](../04-sorting-searching/07-binary-search-on-answer.md#p12-divide-chocolate-leetcode-1231-hard-premium) | [LeetCode 1231](https://leetcode.com/problems/divide-chocolate/) (Premium) | Hard | Binary Search on the Answer |
+| [Longest Common Subpath](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p5-longest-common-subpath-leetcode-1923-hard) | [LeetCode 1923](https://leetcode.com/problems/longest-common-subpath/) | Hard | Rabin-Karp and Rolling Hash |
 
 ## Sorting
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Assign Cookies](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p1-assign-cookies-leetcode-455-easy) | [LeetCode 455](https://leetcode.com/problems/assign-cookies/) | Easy | Greedy Foundations |
+| [Maximize Sum Of Array After K Negations](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p3-maximize-sum-of-array-after-k-negations-leetcode-1005-easy) | [LeetCode 1005](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/) | Easy | Greedy Foundations |
+| [Height Checker](../04-sorting-searching/01-elementary-sorts.md#p2-height-checker-leetcode-1051-easy) | [LeetCode 1051](https://leetcode.com/problems/height-checker/) | Easy | Elementary Sorts |
+| [Minimum Sum of Four Digit Number After Splitting Digits](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p4-minimum-sum-of-four-digit-number-after-splitting-digits-leetcode-2160-easy) | [LeetCode 2160](https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/) | Easy | Greedy Foundations |
+| [Insertion Sort List](../04-sorting-searching/01-elementary-sorts.md#p4-insertion-sort-list-leetcode-147-medium) | [LeetCode 147](https://leetcode.com/problems/insertion-sort-list/) | Medium | Elementary Sorts |
+| [Largest Divisible Subset](../09-dynamic-programming/06-longest-increasing-subsequence.md#p7-largest-divisible-subset-leetcode-368-medium) | [LeetCode 368](https://leetcode.com/problems/largest-divisible-subset/) | Medium | Longest Increasing Subsequence |
+| [Longest Word in Dictionary](../07-trees/13-trie.md#p2-longest-word-in-dictionary-leetcode-720-medium) | [LeetCode 720](https://leetcode.com/problems/longest-word-in-dictionary/) | Medium | Trie (Prefix Tree) |
+| [Hand of Straights](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p12-hand-of-straights-leetcode-846-medium) | [LeetCode 846](https://leetcode.com/problems/hand-of-straights/) | Medium | Greedy Foundations |
+| [Car Fleet](../04-sorting-searching/05-custom-sorting.md#p5-car-fleet-leetcode-853-medium) | [LeetCode 853](https://leetcode.com/problems/car-fleet/) | Medium | Sorting With a Custom Order |
+| [Sort an Array](../04-sorting-searching/02-merge-sort.md#p1-sort-an-array-leetcode-912-medium) | [LeetCode 912](https://leetcode.com/problems/sort-an-array/) | Medium | Merge Sort |
+| [Pancake Sorting](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p2-pancake-sorting-leetcode-969-medium) | [LeetCode 969](https://leetcode.com/problems/pancake-sorting/) | Medium | External Sorting and Sorting Networks |
+| [Search Suggestions System](../07-trees/13-trie.md#p6-search-suggestions-system-leetcode-1268-medium) | [LeetCode 1268](https://leetcode.com/problems/search-suggestions-system/) | Medium | Trie (Prefix Tree) |
+| [Single-Threaded CPU](../05-core-patterns/14-top-k-and-heaps.md#p9-single-threaded-cpu-leetcode-1834-medium) | [LeetCode 1834](https://leetcode.com/problems/single-threaded-cpu/) | Medium | Top K With Heaps |
 | [Frequency of the Most Frequent Element](../05-core-patterns/05-sliding-window-variable.md#p16-frequency-of-the-most-frequent-element-leetcode-1838-medium) | [LeetCode 1838](https://leetcode.com/problems/frequency-of-the-most-frequent-element/) | Medium | Sliding Window: Variable Size |
+| [Most Beautiful Item for Each Query](../05-core-patterns/20-offline-query-processing.md#p1-most-beautiful-item-for-each-query-leetcode-2070-medium) | [LeetCode 2070](https://leetcode.com/problems/most-beautiful-item-for-each-query/) | Medium | Offline Query Processing |
+| [Divide Intervals Into Minimum Number of Groups](../05-core-patterns/07-difference-array-and-sweep-line.md#p9-divide-intervals-into-minimum-number-of-groups-leetcode-2406-medium) | [LeetCode 2406](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) | Medium | Difference Arrays and Sweep Line |
+| [Maximum Subsequence Score](../05-core-patterns/14-top-k-and-heaps.md#p11-maximum-subsequence-score-leetcode-2542-medium) | [LeetCode 2542](https://leetcode.com/problems/maximum-subsequence-score/) | Medium | Top K With Heaps |
+| [Cycle sort](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p3-cycle-sort-classic-medium) | Classic | Medium | External Sorting and Sorting Networks |
+| [First-fit decreasing bin packing](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p3-first-fit-decreasing-bin-packing-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Heap sort](../07-trees/11-heap-from-zero.md#p6-heap-sort-classic-medium) | Classic | Medium | Heaps and Priority Queues From Zero |
+| [Merge two sorted arrays without extra space](../04-sorting-searching/02-merge-sort.md#p2-merge-two-sorted-arrays-without-extra-space-classic-medium) | Classic | Medium | Merge Sort |
+| [Minimum Swaps to Sort an Array](../05-core-patterns/10-cyclic-sort.md#p5-minimum-swaps-to-sort-an-array-classic-medium) | Classic | Medium | Cyclic Sort and Index as Hash |
+| [Sum of Subsequence Widths](../05-core-patterns/18-contribution-technique.md#p6-sum-of-subsequence-widths-leetcode-891-hard) | [LeetCode 891](https://leetcode.com/problems/sum-of-subsequence-widths/) | Hard | Contribution Technique |
+| [Maximum Performance of a Team](../05-core-patterns/14-top-k-and-heaps.md#p13-maximum-performance-of-a-team-leetcode-1383-hard) | [LeetCode 1383](https://leetcode.com/problems/maximum-performance-of-a-team/) | Hard | Top K With Heaps |
 | [Minimum Number of Operations to Make Array Continuous](../05-core-patterns/05-sliding-window-variable.md#p20-minimum-number-of-operations-to-make-array-continuous-leetcode-2009-hard) | [LeetCode 2009](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/) | Hard | Sliding Window: Variable Size |
+| [Find All People With Secret](../08-graphs/02-bfs-and-dfs.md#p9-find-all-people-with-secret-leetcode-2092-hard) | [LeetCode 2092](https://leetcode.com/problems/find-all-people-with-secret/) | Hard | BFS and DFS |
+| [Make Array Empty](../12-advanced-data-structures/03-fenwick-tree.md#p6-make-array-empty-leetcode-2659-hard) | [LeetCode 2659](https://leetcode.com/problems/make-array-empty/) | Hard | Fenwick Tree (Binary Indexed Tree) |
 | [Maximum Total Reward Using Operations II](../09-dynamic-programming/04-zero-one-knapsack.md#p14-maximum-total-reward-using-operations-ii-leetcode-3181-hard) | [LeetCode 3181](https://leetcode.com/problems/maximum-total-reward-using-operations-ii/) | Hard | 0/1 Knapsack |
+
+## Sorting with custom order
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sort Array by Increasing Frequency](../04-sorting-searching/05-custom-sorting.md#p1-sort-array-by-increasing-frequency-leetcode-1636-easy) | [LeetCode 1636](https://leetcode.com/problems/sort-array-by-increasing-frequency/) | Easy | Sorting With a Custom Order |
+| [Fractional knapsack](../06-recursion-backtracking-greedy/07-greedy-classics.md#p2-fractional-knapsack-classic-easy) | Classic | Easy | Classic Greedy Algorithms |
+| [Largest Number](../04-sorting-searching/05-custom-sorting.md#p6-largest-number-leetcode-179-medium) | [LeetCode 179](https://leetcode.com/problems/largest-number/) | Medium | Sorting With a Custom Order |
+| [Custom Sort String](../04-sorting-searching/05-custom-sorting.md#p2-custom-sort-string-leetcode-791-medium) | [LeetCode 791](https://leetcode.com/problems/custom-sort-string/) | Medium | Sorting With a Custom Order |
+| [Reorder Data in Log Files](../04-sorting-searching/05-custom-sorting.md#p3-reorder-data-in-log-files-leetcode-937-medium) | [LeetCode 937](https://leetcode.com/problems/reorder-data-in-log-files/) | Medium | Sorting With a Custom Order |
+| [Remove Covered Intervals](../05-core-patterns/09-merge-intervals.md#p5-remove-covered-intervals-leetcode-1288-medium) | [LeetCode 1288](https://leetcode.com/problems/remove-covered-intervals/) | Medium | Merge Intervals |
+| [Contest scoreboard from standard input](../14-interview-practice/03-online-assessment-playbook.md#p1-contest-scoreboard-from-standard-input-classic-medium) | Classic | Medium | Online Assessment Playbook |
+| [Russian Doll Envelopes](../09-dynamic-programming/06-longest-increasing-subsequence.md#p12-russian-doll-envelopes-leetcode-354-hard) | [LeetCode 354](https://leetcode.com/problems/russian-doll-envelopes/) | Hard | Longest Increasing Subsequence |
+| [Vertical Order Traversal of a Binary Tree](../07-trees/02-tree-traversals.md#p11-vertical-order-traversal-of-a-binary-tree-leetcode-987-hard) | [LeetCode 987](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) | Hard | Tree Traversals |
+
+## Merge sort counting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count inversions in an array](../04-sorting-searching/02-merge-sort.md#p3-count-inversions-in-an-array-classic-medium) | Classic | Medium | Merge Sort |
+| [New Year Chaos: minimum adjacent swaps with a limit per person](../04-sorting-searching/02-merge-sort.md#p4-new-year-chaos-minimum-adjacent-swaps-with-a-limit-per-person-classic-medium) | Classic | Medium | Merge Sort |
+| [Count of Smaller Numbers After Self](../04-sorting-searching/02-merge-sort.md#p5-count-of-smaller-numbers-after-self-leetcode-315-hard) | [LeetCode 315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Hard | Merge Sort |
+| [Count of Range Sum](../04-sorting-searching/02-merge-sort.md#p7-count-of-range-sum-leetcode-327-hard) | [LeetCode 327](https://leetcode.com/problems/count-of-range-sum/) | Hard | Merge Sort |
+| [Reverse Pairs](../04-sorting-searching/02-merge-sort.md#p6-reverse-pairs-leetcode-493-hard) | [LeetCode 493](https://leetcode.com/problems/reverse-pairs/) | Hard | Merge Sort |
+
+## Quickselect
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Kth Largest Element in an Array](../04-sorting-searching/03-quick-sort-and-quickselect.md#p4-kth-largest-element-in-an-array-leetcode-215-medium) | [LeetCode 215](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Medium | Quick Sort and Quickselect |
+| [Wiggle Sort II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p6-wiggle-sort-ii-leetcode-324-medium) | [LeetCode 324](https://leetcode.com/problems/wiggle-sort-ii/) | Medium | Quick Sort and Quickselect |
+| [Minimum Moves to Equal Array Elements II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p3-minimum-moves-to-equal-array-elements-ii-leetcode-462-medium) | [LeetCode 462](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/) | Medium | Quick Sort and Quickselect |
+
+## Counting or bucket sort
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Relative Sort Array](../04-sorting-searching/04-non-comparison-sorts.md#p1-relative-sort-array-leetcode-1122-easy) | [LeetCode 1122](https://leetcode.com/problems/relative-sort-array/) | Easy | Counting, Radix and Bucket Sort |
+| [How Many Numbers Are Smaller Than the Current Number](../04-sorting-searching/01-elementary-sorts.md#p3-how-many-numbers-are-smaller-than-the-current-number-leetcode-1365-easy) | [LeetCode 1365](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/) | Easy | Elementary Sorts |
+| [Maximum Gap](../04-sorting-searching/04-non-comparison-sorts.md#p4-maximum-gap-leetcode-164-medium) | [LeetCode 164](https://leetcode.com/problems/maximum-gap/) | Medium | Counting, Radix and Bucket Sort |
+| [H-Index](../04-sorting-searching/04-non-comparison-sorts.md#p3-h-index-leetcode-274-medium) | [LeetCode 274](https://leetcode.com/problems/h-index/) | Medium | Counting, Radix and Bucket Sort |
+| [Top K Frequent Elements](../05-core-patterns/14-top-k-and-heaps.md#p4-top-k-frequent-elements-leetcode-347-medium) | [LeetCode 347](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | Top K With Heaps |
+| [Sort Characters By Frequency](../04-sorting-searching/04-non-comparison-sorts.md#p2-sort-characters-by-frequency-leetcode-451-medium) | [LeetCode 451](https://leetcode.com/problems/sort-characters-by-frequency/) | Medium | Counting, Radix and Bucket Sort |
 
 ## Bit manipulation
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Single Number](../05-core-patterns/17-bit-manipulation.md#p1-single-number-leetcode-136-easy) | [LeetCode 136](https://leetcode.com/problems/single-number/) | Easy | Bit Manipulation |
+| [Reverse Bits](../05-core-patterns/17-bit-manipulation.md#p6-reverse-bits-leetcode-190-easy) | [LeetCode 190](https://leetcode.com/problems/reverse-bits/) | Easy | Bit Manipulation |
+| [Number of 1 Bits](../05-core-patterns/17-bit-manipulation.md#p2-number-of-1-bits-leetcode-191-easy) | [LeetCode 191](https://leetcode.com/problems/number-of-1-bits/) | Easy | Bit Manipulation |
+| [Power of Two](../05-core-patterns/17-bit-manipulation.md#p3-power-of-two-leetcode-231-easy) | [LeetCode 231](https://leetcode.com/problems/power-of-two/) | Easy | Bit Manipulation |
+| [Find the Difference](../05-core-patterns/17-bit-manipulation.md#p4-find-the-difference-leetcode-389-easy) | [LeetCode 389](https://leetcode.com/problems/find-the-difference/) | Easy | Bit Manipulation |
+| [Nim](../11-math-geometry-games/08-game-theory.md#p3-nim-classic-easy) | Classic | Easy | Game Theory |
+| [Divide Two Integers](../05-core-patterns/17-bit-manipulation.md#p17-divide-two-integers-leetcode-29-medium) | [LeetCode 29](https://leetcode.com/problems/divide-two-integers/) | Medium | Bit Manipulation |
+| [Gray Code](../05-core-patterns/17-bit-manipulation.md#p14-gray-code-leetcode-89-medium) | [LeetCode 89](https://leetcode.com/problems/gray-code/) | Medium | Bit Manipulation |
+| [Single Number II](../05-core-patterns/17-bit-manipulation.md#p11-single-number-ii-leetcode-137-medium) | [LeetCode 137](https://leetcode.com/problems/single-number-ii/) | Medium | Bit Manipulation |
+| [Bitwise AND of Numbers Range](../05-core-patterns/17-bit-manipulation.md#p12-bitwise-and-of-numbers-range-leetcode-201-medium) | [LeetCode 201](https://leetcode.com/problems/bitwise-and-of-numbers-range/) | Medium | Bit Manipulation |
+| [Single Number III](../05-core-patterns/17-bit-manipulation.md#p10-single-number-iii-leetcode-260-medium) | [LeetCode 260](https://leetcode.com/problems/single-number-iii/) | Medium | Bit Manipulation |
+| [Maximum Product of Word Lengths](../05-core-patterns/17-bit-manipulation.md#p13-maximum-product-of-word-lengths-leetcode-318-medium) | [LeetCode 318](https://leetcode.com/problems/maximum-product-of-word-lengths/) | Medium | Bit Manipulation |
+| [Sum of Two Integers](../05-core-patterns/17-bit-manipulation.md#p16-sum-of-two-integers-leetcode-371-medium) | [LeetCode 371](https://leetcode.com/problems/sum-of-two-integers/) | Medium | Bit Manipulation |
+| [Maximum XOR of Two Numbers in an Array](../07-trees/13-trie.md#p7-maximum-xor-of-two-numbers-in-an-array-leetcode-421-medium) | [LeetCode 421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | Medium | Trie (Prefix Tree) |
+| [Maximum Length of a Concatenated String with Unique Characters](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p6-maximum-length-of-a-concatenated-string-with-unique-characters-leetcode-1239-medium) | [LeetCode 1239](https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/) | Medium | Backtracking: Subsets |
+| [Minimum Flips to Make a OR b Equal to c](../05-core-patterns/17-bit-manipulation.md#p7-minimum-flips-to-make-a-or-b-equal-to-c-leetcode-1318-medium) | [LeetCode 1318](https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/) | Medium | Bit Manipulation |
+| [Find Root of N-Ary Tree](../07-trees/14-n-ary-trees.md#p6-find-root-of-n-ary-tree-leetcode-1506-medium-premium) | [LeetCode 1506](https://leetcode.com/problems/find-root-of-n-ary-tree/) (Premium) | Medium | N-ary and General Trees |
+| [Bitwise XOR of All Pairings](../05-core-patterns/18-contribution-technique.md#p3-bitwise-xor-of-all-pairings-leetcode-2425-medium) | [LeetCode 2425](https://leetcode.com/problems/bitwise-xor-of-all-pairings/) | Medium | Contribution Technique |
 | [Shortest Subarray With OR at Least K II](../05-core-patterns/05-sliding-window-variable.md#p18-shortest-subarray-with-or-at-least-k-ii-leetcode-3097-medium) | [LeetCode 3097](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-ii/) | Medium | Sliding Window: Variable Size |
+| [Sum over subsets DP](../09-dynamic-programming/15-dp-optimizations.md#p2-sum-over-subsets-dp-classic-medium) | Classic | Medium | DP Optimizations |
+| [N-Queens II](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p10-n-queens-ii-leetcode-52-hard) | [LeetCode 52](https://leetcode.com/problems/n-queens-ii/) | Hard | Backtracking: Constraint Search |
+| [Number of Valid Words for Each Puzzle](../09-dynamic-programming/12-bitmask-dp.md#p5-number-of-valid-words-for-each-puzzle-leetcode-1178-hard) | [LeetCode 1178](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) | Hard | Bitmask DP |
+| [Minimum One Bit Operations to Make Integers Zero](../05-core-patterns/17-bit-manipulation.md#p20-minimum-one-bit-operations-to-make-integers-zero-leetcode-1611-hard) | [LeetCode 1611](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) | Hard | Bit Manipulation |
+| [Maximum XOR With an Element From Array](../07-trees/13-trie.md#p8-maximum-xor-with-an-element-from-array-leetcode-1707-hard) | [LeetCode 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) | Hard | Trie (Prefix Tree) |
 
 ## Recursion
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Fibonacci Number](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p6-fibonacci-number-leetcode-509-easy) | [LeetCode 509](https://leetcode.com/problems/fibonacci-number/) | Easy | Recursion From Zero |
+| [Check a Palindrome Recursively](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p4-check-a-palindrome-recursively-classic-easy) | Classic | Easy | Recursion From Zero |
 | [Delete the Middle of a Stack](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p7-delete-the-middle-of-a-stack-classic-easy) | Classic | Easy | Stack From Zero |
+| [Factorial](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p1-factorial-classic-easy) | Classic | Easy | Recursion From Zero |
+| [Fibonacci in four ways](../09-dynamic-programming/01-dp-from-zero.md#p1-fibonacci-in-four-ways-classic-easy) | Classic | Easy | Dynamic Programming From Zero |
+| [Greatest Common Divisor](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p5-greatest-common-divisor-classic-easy) | Classic | Easy | Recursion From Zero |
 | [Insert at the Bottom of a Stack](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p5-insert-at-the-bottom-of-a-stack-classic-easy) | Classic | Easy | Stack From Zero |
+| [Reverse a String Recursively](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p3-reverse-a-string-recursively-classic-easy) | Classic | Easy | Recursion From Zero |
+| [Sum of Digits](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p2-sum-of-digits-classic-easy) | Classic | Easy | Recursion From Zero |
+| [Pow(x, n)](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p8-powx-n-leetcode-50-medium) | [LeetCode 50](https://leetcode.com/problems/powx-n/) | Medium | Recursion From Zero |
+| [Unique Binary Search Trees II](../07-trees/06-bst-from-zero.md#p14-unique-binary-search-trees-ii-leetcode-95-medium) | [LeetCode 95](https://leetcode.com/problems/unique-binary-search-trees-ii/) | Medium | Binary Search Trees From Zero |
+| [Delete Node in a BST](../07-trees/06-bst-from-zero.md#p10-delete-node-in-a-bst-leetcode-450-medium) | [LeetCode 450](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | Binary Search Trees From Zero |
+| [Trim a Binary Search Tree](../07-trees/06-bst-from-zero.md#p11-trim-a-binary-search-tree-leetcode-669-medium) | [LeetCode 669](https://leetcode.com/problems/trim-a-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [K-th Symbol in Grammar](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p9-k-th-symbol-in-grammar-leetcode-779-medium) | [LeetCode 779](https://leetcode.com/problems/k-th-symbol-in-grammar/) | Medium | Recursion From Zero |
+| [Find the Winner of the Circular Game](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p5-find-the-winner-of-the-circular-game-leetcode-1823-medium) | [LeetCode 1823](https://leetcode.com/problems/find-the-winner-of-the-circular-game/) | Medium | Circular Linked Lists |
+| [Josephus Problem With a List and With the Recurrence](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p4-josephus-problem-with-a-list-and-with-the-recurrence-classic-medium) | Classic | Medium | Circular Linked Lists |
+| [Print All Binary Strings of Length n](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p7-print-all-binary-strings-of-length-n-classic-medium) | Classic | Medium | Recursion From Zero |
 | [Reverse a Stack Using Recursion](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p6-reverse-a-stack-using-recursion-classic-medium) | Classic | Medium | Stack From Zero |
+| [Tower of Hanoi](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p10-tower-of-hanoi-classic-medium) | Classic | Medium | Recursion From Zero |
+| [Regex matching by NFA simulation](../10-string-algorithms/08-finite-automata-and-regex.md#p3-regex-matching-by-nfa-simulation-classic-hard) | Classic | Hard | Finite Automata and Regex |
+
+## Backtracking: subsets
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sum of All Subset XOR Totals](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p1-sum-of-all-subset-xor-totals-leetcode-1863-easy) | [LeetCode 1863](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | Easy | Backtracking: Subsets |
+| [Subsets](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p2-subsets-leetcode-78-medium) | [LeetCode 78](https://leetcode.com/problems/subsets/) | Medium | Backtracking: Subsets |
+| [Subsets II](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p4-subsets-ii-leetcode-90-medium) | [LeetCode 90](https://leetcode.com/problems/subsets-ii/) | Medium | Backtracking: Subsets |
+| [Letter Case Permutation](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p3-letter-case-permutation-leetcode-784-medium) | [LeetCode 784](https://leetcode.com/problems/letter-case-permutation/) | Medium | Backtracking: Subsets |
+| [Maximum Length of a Concatenated String with Unique Characters](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p6-maximum-length-of-a-concatenated-string-with-unique-characters-leetcode-1239-medium) | [LeetCode 1239](https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/) | Medium | Backtracking: Subsets |
+| [Count Number of Maximum Bitwise-OR Subsets](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p5-count-number-of-maximum-bitwise-or-subsets-leetcode-2044-medium) | [LeetCode 2044](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) | Medium | Backtracking: Subsets |
+| [Print All Binary Strings of Length n](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p7-print-all-binary-strings-of-length-n-classic-medium) | Classic | Medium | Recursion From Zero |
+| [Maximum Score Words Formed by Letters](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p7-maximum-score-words-formed-by-letters-leetcode-1255-hard) | [LeetCode 1255](https://leetcode.com/problems/maximum-score-words-formed-by-letters/) | Hard | Backtracking: Subsets |
+| [Maximum Number of Achievable Transfer Requests](../06-recursion-backtracking-greedy/02-backtracking-subsets.md#p8-maximum-number-of-achievable-transfer-requests-leetcode-1601-hard) | [LeetCode 1601](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/) | Hard | Backtracking: Subsets |
+
+## Backtracking: permutations
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Permutations](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p2-permutations-leetcode-46-medium) | [LeetCode 46](https://leetcode.com/problems/permutations/) | Medium | Backtracking: Permutations and Combinations |
+| [Permutations II](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p7-permutations-ii-leetcode-47-medium) | [LeetCode 47](https://leetcode.com/problems/permutations-ii/) | Medium | Backtracking: Permutations and Combinations |
+| [Number of Squareful Arrays](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p10-number-of-squareful-arrays-leetcode-996-hard) | [LeetCode 996](https://leetcode.com/problems/number-of-squareful-arrays/) | Hard | Backtracking: Permutations and Combinations |
+
+## Backtracking: combinations
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Letter Combinations of a Phone Number](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p1-letter-combinations-of-a-phone-number-leetcode-17-medium) | [LeetCode 17](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | Backtracking: Permutations and Combinations |
+| [Combination Sum](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p5-combination-sum-leetcode-39-medium) | [LeetCode 39](https://leetcode.com/problems/combination-sum/) | Medium | Backtracking: Permutations and Combinations |
+| [Combination Sum II](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p6-combination-sum-ii-leetcode-40-medium) | [LeetCode 40](https://leetcode.com/problems/combination-sum-ii/) | Medium | Backtracking: Permutations and Combinations |
+| [Combinations](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p3-combinations-leetcode-77-medium) | [LeetCode 77](https://leetcode.com/problems/combinations/) | Medium | Backtracking: Permutations and Combinations |
+| [Combination Sum III](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p4-combination-sum-iii-leetcode-216-medium) | [LeetCode 216](https://leetcode.com/problems/combination-sum-iii/) | Medium | Backtracking: Permutations and Combinations |
+
+## Backtracking: constraint search
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Rat in a maze](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p1-rat-in-a-maze-classic-easy) | Classic | Easy | Backtracking: Constraint Search |
+| [Generate Parentheses](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p8-generate-parentheses-leetcode-22-medium) | [LeetCode 22](https://leetcode.com/problems/generate-parentheses/) | Medium | Backtracking: Permutations and Combinations |
+| [Word Search](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p2-word-search-leetcode-79-medium) | [LeetCode 79](https://leetcode.com/problems/word-search/) | Medium | Backtracking: Constraint Search |
+| [Restore IP Addresses](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p4-restore-ip-addresses-leetcode-93-medium) | [LeetCode 93](https://leetcode.com/problems/restore-ip-addresses/) | Medium | Backtracking: Constraint Search |
+| [Palindrome Partitioning](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p3-palindrome-partitioning-leetcode-131-medium) | [LeetCode 131](https://leetcode.com/problems/palindrome-partitioning/) | Medium | Backtracking: Constraint Search |
+| [Matchsticks to Square](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p6-matchsticks-to-square-leetcode-473-medium) | [LeetCode 473](https://leetcode.com/problems/matchsticks-to-square/) | Medium | Backtracking: Constraint Search |
+| [Partition to K Equal Sum Subsets](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p7-partition-to-k-equal-sum-subsets-leetcode-698-medium) | [LeetCode 698](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) | Medium | Backtracking: Constraint Search |
+| [Fair Distribution of Cookies](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p8-fair-distribution-of-cookies-leetcode-2305-medium) | [LeetCode 2305](https://leetcode.com/problems/fair-distribution-of-cookies/) | Medium | Backtracking: Constraint Search |
+| [Graph m-coloring](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p5-graph-m-coloring-classic-medium) | Classic | Medium | Backtracking: Constraint Search |
+| [Sudoku Solver](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p11-sudoku-solver-leetcode-37-hard) | [LeetCode 37](https://leetcode.com/problems/sudoku-solver/) | Hard | Backtracking: Constraint Search |
+| [N-Queens](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p9-n-queens-leetcode-51-hard) | [LeetCode 51](https://leetcode.com/problems/n-queens/) | Hard | Backtracking: Constraint Search |
+| [N-Queens II](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p10-n-queens-ii-leetcode-52-hard) | [LeetCode 52](https://leetcode.com/problems/n-queens-ii/) | Hard | Backtracking: Constraint Search |
+| [Word Search II](../07-trees/13-trie.md#p9-word-search-ii-leetcode-212-hard) | [LeetCode 212](https://leetcode.com/problems/word-search-ii/) | Hard | Trie (Prefix Tree) |
+| [Expression Add Operators](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p13-expression-add-operators-leetcode-282-hard) | [LeetCode 282](https://leetcode.com/problems/expression-add-operators/) | Hard | Backtracking: Constraint Search |
+| [Remove Invalid Parentheses](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p14-remove-invalid-parentheses-leetcode-301-hard) | [LeetCode 301](https://leetcode.com/problems/remove-invalid-parentheses/) | Hard | Backtracking: Constraint Search |
+| [Unique Paths III](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p12-unique-paths-iii-leetcode-980-hard) | [LeetCode 980](https://leetcode.com/problems/unique-paths-iii/) | Hard | Backtracking: Constraint Search |
+
+## Divide and conquer
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Convert Sorted Array to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p1-convert-sorted-array-to-binary-search-tree-leetcode-108-easy) | [LeetCode 108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Easy | Tree Construction and Serialization |
+| [Pow(x, n)](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p8-powx-n-leetcode-50-medium) | [LeetCode 50](https://leetcode.com/problems/powx-n/) | Medium | Recursion From Zero |
+| [Construct Binary Tree from Preorder and Inorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p3-construct-binary-tree-from-preorder-and-inorder-traversal-leetcode-105-medium) | [LeetCode 105](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Construct Binary Tree from Inorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p4-construct-binary-tree-from-inorder-and-postorder-traversal-leetcode-106-medium) | [LeetCode 106](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Sort List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p11-sort-list-leetcode-148-medium) | [LeetCode 148](https://leetcode.com/problems/sort-list/) | Medium | Linked List Problems |
+| [Different Ways to Add Parentheses](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p3-different-ways-to-add-parentheses-leetcode-241-medium) | [LeetCode 241](https://leetcode.com/problems/different-ways-to-add-parentheses/) | Medium | Divide and Conquer |
+| [Longest Substring with At Least K Repeating Characters](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p4-longest-substring-with-at-least-k-repeating-characters-leetcode-395-medium) | [LeetCode 395](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) | Medium | Divide and Conquer |
+| [Construct Quad Tree](../12-advanced-data-structures/12-spatial-data-structures.md#p1-construct-quad-tree-leetcode-427-medium) | [LeetCode 427](https://leetcode.com/problems/construct-quad-tree/) | Medium | Spatial Data Structures |
+| [Logical OR of Two Binary Grids Represented as Quad-Trees](../12-advanced-data-structures/12-spatial-data-structures.md#p2-logical-or-of-two-binary-grids-represented-as-quad-trees-leetcode-558-medium) | [LeetCode 558](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) | Medium | Spatial Data Structures |
+| [Construct Binary Tree from Preorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p6-construct-binary-tree-from-preorder-and-postorder-traversal-leetcode-889-medium) | [LeetCode 889](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Sort an Array](../04-sorting-searching/02-merge-sort.md#p1-sort-an-array-leetcode-912-medium) | [LeetCode 912](https://leetcode.com/problems/sort-an-array/) | Medium | Merge Sort |
+| [Beautiful Array](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p5-beautiful-array-leetcode-932-medium) | [LeetCode 932](https://leetcode.com/problems/beautiful-array/) | Medium | Divide and Conquer |
+| [Maximum subarray by divide and conquer](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p1-maximum-subarray-by-divide-and-conquer-classic-medium) | Classic | Medium | Divide and Conquer |
+| [Power of a matrix idea](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p2-power-of-a-matrix-idea-classic-medium) | Classic | Medium | Divide and Conquer |
+| [Quick Sort on a Linked List](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p12-quick-sort-on-a-linked-list-classic-medium) | Classic | Medium | Linked List Problems |
+| [Number of Ways to Reorder Array to Get Same BST](../11-math-geometry-games/04-combinatorics.md#p11-number-of-ways-to-reorder-array-to-get-same-bst-leetcode-1569-hard) | [LeetCode 1569](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) | Hard | Combinatorics |
+| [Closest pair of points](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p7-closest-pair-of-points-classic-hard) | Classic | Hard | Divide and Conquer |
+| [Divide and conquer optimization](../09-dynamic-programming/15-dp-optimizations.md#p7-divide-and-conquer-optimization-classic-hard) | Classic | Hard | DP Optimizations |
+| [k-d tree nearest neighbor](../12-advanced-data-structures/12-spatial-data-structures.md#p4-k-d-tree-nearest-neighbor-classic-hard) | Classic | Hard | Spatial Data Structures |
+| [Karatsuba multiplication](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p6-karatsuba-multiplication-classic-hard) | Classic | Hard | Divide and Conquer |
 
 ## Greedy
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Assign Cookies](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p1-assign-cookies-leetcode-455-easy) | [LeetCode 455](https://leetcode.com/problems/assign-cookies/) | Easy | Greedy Foundations |
+| [Lemonade Change](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p2-lemonade-change-leetcode-860-easy) | [LeetCode 860](https://leetcode.com/problems/lemonade-change/) | Easy | Greedy Foundations |
+| [Maximize Sum Of Array After K Negations](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p3-maximize-sum-of-array-after-k-negations-leetcode-1005-easy) | [LeetCode 1005](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/) | Easy | Greedy Foundations |
+| [Minimum Sum of Four Digit Number After Splitting Digits](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p4-minimum-sum-of-four-digit-number-after-splitting-digits-leetcode-2160-easy) | [LeetCode 2160](https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/) | Easy | Greedy Foundations |
+| [Fractional knapsack](../06-recursion-backtracking-greedy/07-greedy-classics.md#p2-fractional-knapsack-classic-easy) | Classic | Easy | Classic Greedy Algorithms |
 | [Integer to Roman](../02-arrays-strings-hashing/02-strings-from-zero.md#p10-integer-to-roman-leetcode-12-medium) | [LeetCode 12](https://leetcode.com/problems/integer-to-roman/) | Medium | Strings From Zero |
+| [Best Time to Buy and Sell Stock II](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p5-best-time-to-buy-and-sell-stock-ii-leetcode-122-medium) | [LeetCode 122](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) | Medium | Greedy Foundations |
+| [Gas Station](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p8-gas-station-leetcode-134-medium) | [LeetCode 134](https://leetcode.com/problems/gas-station/) | Medium | Greedy Foundations |
+| [Remove Duplicate Letters](../05-core-patterns/12-monotonic-stack.md#p9-remove-duplicate-letters-leetcode-316-medium) | [LeetCode 316](https://leetcode.com/problems/remove-duplicate-letters/) | Medium | Monotonic Stack |
+| [Increasing Triplet Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p2-increasing-triplet-subsequence-leetcode-334-medium) | [LeetCode 334](https://leetcode.com/problems/increasing-triplet-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Wiggle Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p4-wiggle-subsequence-leetcode-376-medium) | [LeetCode 376](https://leetcode.com/problems/wiggle-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Remove K Digits](../05-core-patterns/12-monotonic-stack.md#p8-remove-k-digits-leetcode-402-medium) | [LeetCode 402](https://leetcode.com/problems/remove-k-digits/) | Medium | Monotonic Stack |
+| [Queue Reconstruction by Height](../04-sorting-searching/05-custom-sorting.md#p7-queue-reconstruction-by-height-leetcode-406-medium) | [LeetCode 406](https://leetcode.com/problems/queue-reconstruction-by-height/) | Medium | Sorting With a Custom Order |
+| [Task Scheduler](../06-recursion-backtracking-greedy/07-greedy-classics.md#p7-task-scheduler-leetcode-621-medium) | [LeetCode 621](https://leetcode.com/problems/task-scheduler/) | Medium | Classic Greedy Algorithms |
 | [Dota2 Senate](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p12-dota2-senate-leetcode-649-medium) | [LeetCode 649](https://leetcode.com/problems/dota2-senate/) | Medium | Queue From Zero |
+| [Split Array into Consecutive Subsequences](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p13-split-array-into-consecutive-subsequences-leetcode-659-medium) | [LeetCode 659](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) | Medium | Greedy Foundations |
+| [Maximum Swap](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p11-maximum-swap-leetcode-670-medium) | [LeetCode 670](https://leetcode.com/problems/maximum-swap/) | Medium | Greedy Foundations |
+| [Valid Parenthesis String](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p14-valid-parenthesis-string-leetcode-678-medium) | [LeetCode 678](https://leetcode.com/problems/valid-parenthesis-string/) | Medium | Stacks for Expressions and Parentheses |
+| [Partition Labels](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p9-partition-labels-leetcode-763-medium) | [LeetCode 763](https://leetcode.com/problems/partition-labels/) | Medium | Greedy Foundations |
+| [Reorganize String](../05-core-patterns/14-top-k-and-heaps.md#p8-reorganize-string-leetcode-767-medium) | [LeetCode 767](https://leetcode.com/problems/reorganize-string/) | Medium | Top K With Heaps |
+| [Hand of Straights](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p12-hand-of-straights-leetcode-846-medium) | [LeetCode 846](https://leetcode.com/problems/hand-of-straights/) | Medium | Greedy Foundations |
+| [Minimum Add to Make Parentheses Valid](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p7-minimum-add-to-make-parentheses-valid-leetcode-921-medium) | [LeetCode 921](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) | Medium | Stacks for Expressions and Parentheses |
+| [Broken Calculator](../05-core-patterns/21-transform-the-input.md#p3-broken-calculator-leetcode-991-medium) | [LeetCode 991](https://leetcode.com/problems/broken-calculator/) | Medium | Transform the Input |
+| [Capacity To Ship Packages Within D Days](../04-sorting-searching/07-binary-search-on-answer.md#p8-capacity-to-ship-packages-within-d-days-leetcode-1011-medium) | [LeetCode 1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) | Medium | Binary Search on the Answer |
+| [Two City Scheduling](../04-sorting-searching/05-custom-sorting.md#p4-two-city-scheduling-leetcode-1029-medium) | [LeetCode 1029](https://leetcode.com/problems/two-city-scheduling/) | Medium | Sorting With a Custom Order |
+| [Minimum Cost to Connect Sticks](../06-recursion-backtracking-greedy/07-greedy-classics.md#p4-minimum-cost-to-connect-sticks-leetcode-1167-medium-premium) | [LeetCode 1167](https://leetcode.com/problems/minimum-cost-to-connect-sticks/) (Premium) | Medium | Classic Greedy Algorithms |
+| [Maximum Number of Events That Can Be Attended](../06-recursion-backtracking-greedy/07-greedy-classics.md#p8-maximum-number-of-events-that-can-be-attended-leetcode-1353-medium) | [LeetCode 1353](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) | Medium | Classic Greedy Algorithms |
+| [Magnetic Force Between Two Balls](../04-sorting-searching/07-binary-search-on-answer.md#p9-magnetic-force-between-two-balls-leetcode-1552-medium) | [LeetCode 1552](https://leetcode.com/problems/magnetic-force-between-two-balls/) | Medium | Binary Search on the Answer |
+| [Minimum Deletions to Make Character Frequencies Unique](../02-arrays-strings-hashing/04-hashing-patterns.md#p16-minimum-deletions-to-make-character-frequencies-unique-leetcode-1647-medium) | [LeetCode 1647](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) | Medium | Hashing Patterns |
+| [Merge Triplets to Form Target Triplet](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p10-merge-triplets-to-form-target-triplet-leetcode-1899-medium) | [LeetCode 1899](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) | Medium | Greedy Foundations |
+| [Remove Stones to Minimize the Total](../05-core-patterns/14-top-k-and-heaps.md#p7-remove-stones-to-minimize-the-total-leetcode-1962-medium) | [LeetCode 1962](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) | Medium | Top K With Heaps |
+| [Maximal Score After Applying K Operations](../07-trees/11-heap-from-zero.md#p7-maximal-score-after-applying-k-operations-leetcode-2530-medium) | [LeetCode 2530](https://leetcode.com/problems/maximal-score-after-applying-k-operations/) | Medium | Heaps and Priority Queues From Zero |
+| [First-fit decreasing bin packing](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p3-first-fit-decreasing-bin-packing-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Greedy set cover](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p4-greedy-set-cover-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Huffman coding](../06-recursion-backtracking-greedy/07-greedy-classics.md#p5-huffman-coding-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Huffman encode and decode](../10-string-algorithms/09-data-compression.md#p2-huffman-encode-and-decode-classic-medium) | Classic | Medium | Data Compression |
+| [Job sequencing with deadlines](../06-recursion-backtracking-greedy/07-greedy-classics.md#p6-job-sequencing-with-deadlines-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Vertex cover 2-approximation](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p2-vertex-cover-2-approximation-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
 | [Text Justification](../02-arrays-strings-hashing/02-strings-from-zero.md#p17-text-justification-leetcode-68-hard) | [LeetCode 68](https://leetcode.com/problems/text-justification/) | Hard | Strings From Zero |
+| [Candy](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p14-candy-leetcode-135-hard) | [LeetCode 135](https://leetcode.com/problems/candy/) | Hard | Greedy Foundations |
+| [Rearrange String k Distance Apart](../05-core-patterns/14-top-k-and-heaps.md#p12-rearrange-string-k-distance-apart-leetcode-358-hard-premium) | [LeetCode 358](https://leetcode.com/problems/rearrange-string-k-distance-apart/) (Premium) | Hard | Top K With Heaps |
+| [Split Array Largest Sum](../04-sorting-searching/07-binary-search-on-answer.md#p11-split-array-largest-sum-leetcode-410-hard) | [LeetCode 410](https://leetcode.com/problems/split-array-largest-sum/) | Hard | Binary Search on the Answer |
+| [Strong Password Checker](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p13-strong-password-checker-leetcode-420-hard) | [LeetCode 420](https://leetcode.com/problems/strong-password-checker/) | Hard | String Parsing and Log Processing |
+| [Couples Holding Hands](../05-core-patterns/10-cyclic-sort.md#p8-couples-holding-hands-leetcode-765-hard) | [LeetCode 765](https://leetcode.com/problems/couples-holding-hands/) | Hard | Cyclic Sort and Index as Hash |
+| [Minimum Number of K Consecutive Bit Flips](../05-core-patterns/07-difference-array-and-sweep-line.md#p14-minimum-number-of-k-consecutive-bit-flips-leetcode-995-hard) | [LeetCode 995](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) | Hard | Difference Arrays and Sweep Line |
+| [Divide Chocolate](../04-sorting-searching/07-binary-search-on-answer.md#p12-divide-chocolate-leetcode-1231-hard-premium) | [LeetCode 1231](https://leetcode.com/problems/divide-chocolate/) (Premium) | Hard | Binary Search on the Answer |
+| [Get the Maximum Score](../05-core-patterns/02-two-pointers-same-direction.md#p11-get-the-maximum-score-leetcode-1537-hard) | [LeetCode 1537](https://leetcode.com/problems/get-the-maximum-score/) | Hard | Two Pointers: Same Direction |
+| [Minimum Initial Energy to Finish Tasks](../04-sorting-searching/05-custom-sorting.md#p8-minimum-initial-energy-to-finish-tasks-leetcode-1665-hard) | [LeetCode 1665](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/) | Hard | Sorting With a Custom Order |
+| [Offline caching with Belady's rule](../06-recursion-backtracking-greedy/07-greedy-classics.md#p9-offline-caching-with-beladys-rule-classic-hard) | Classic | Hard | Classic Greedy Algorithms |
 
 ## Tree DFS
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Binary Tree Inorder Traversal](../07-trees/02-tree-traversals.md#p2-binary-tree-inorder-traversal-leetcode-94-easy) | [LeetCode 94](https://leetcode.com/problems/binary-tree-inorder-traversal/) | Easy | Tree Traversals |
+| [Same Tree](../07-trees/03-tree-dfs-problems.md#p2-same-tree-leetcode-100-easy) | [LeetCode 100](https://leetcode.com/problems/same-tree/) | Easy | Tree DFS Problems |
+| [Symmetric Tree](../07-trees/03-tree-dfs-problems.md#p4-symmetric-tree-leetcode-101-easy) | [LeetCode 101](https://leetcode.com/problems/symmetric-tree/) | Easy | Tree DFS Problems |
+| [Maximum Depth of Binary Tree](../07-trees/03-tree-dfs-problems.md#p1-maximum-depth-of-binary-tree-leetcode-104-easy) | [LeetCode 104](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Easy | Tree DFS Problems |
+| [Balanced Binary Tree](../07-trees/03-tree-dfs-problems.md#p12-balanced-binary-tree-leetcode-110-easy) | [LeetCode 110](https://leetcode.com/problems/balanced-binary-tree/) | Easy | Tree DFS Problems |
+| [Minimum Depth of Binary Tree](../07-trees/03-tree-dfs-problems.md#p5-minimum-depth-of-binary-tree-leetcode-111-easy) | [LeetCode 111](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | Easy | Tree DFS Problems |
+| [Path Sum](../07-trees/03-tree-dfs-problems.md#p7-path-sum-leetcode-112-easy) | [LeetCode 112](https://leetcode.com/problems/path-sum/) | Easy | Tree DFS Problems |
+| [Binary Tree Preorder Traversal](../07-trees/02-tree-traversals.md#p1-binary-tree-preorder-traversal-leetcode-144-easy) | [LeetCode 144](https://leetcode.com/problems/binary-tree-preorder-traversal/) | Easy | Tree Traversals |
+| [Binary Tree Postorder Traversal](../07-trees/02-tree-traversals.md#p3-binary-tree-postorder-traversal-leetcode-145-easy) | [LeetCode 145](https://leetcode.com/problems/binary-tree-postorder-traversal/) | Easy | Tree Traversals |
+| [Invert Binary Tree](../07-trees/03-tree-dfs-problems.md#p3-invert-binary-tree-leetcode-226-easy) | [LeetCode 226](https://leetcode.com/problems/invert-binary-tree/) | Easy | Tree DFS Problems |
+| [Binary Tree Paths](../07-trees/03-tree-dfs-problems.md#p8-binary-tree-paths-leetcode-257-easy) | [LeetCode 257](https://leetcode.com/problems/binary-tree-paths/) | Easy | Tree DFS Problems |
+| [Diameter of Binary Tree](../07-trees/03-tree-dfs-problems.md#p11-diameter-of-binary-tree-leetcode-543-easy) | [LeetCode 543](https://leetcode.com/problems/diameter-of-binary-tree/) | Easy | Tree DFS Problems |
+| [Maximum Depth of N-ary Tree](../07-trees/14-n-ary-trees.md#p3-maximum-depth-of-n-ary-tree-leetcode-559-easy) | [LeetCode 559](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/) | Easy | N-ary and General Trees |
+| [Subtree of Another Tree](../07-trees/03-tree-dfs-problems.md#p13-subtree-of-another-tree-leetcode-572-easy) | [LeetCode 572](https://leetcode.com/problems/subtree-of-another-tree/) | Easy | Tree DFS Problems |
+| [N-ary Tree Preorder Traversal](../07-trees/14-n-ary-trees.md#p1-n-ary-tree-preorder-traversal-leetcode-589-easy) | [LeetCode 589](https://leetcode.com/problems/n-ary-tree-preorder-traversal/) | Easy | N-ary and General Trees |
+| [N-ary Tree Postorder Traversal](../07-trees/14-n-ary-trees.md#p2-n-ary-tree-postorder-traversal-leetcode-590-easy) | [LeetCode 590](https://leetcode.com/problems/n-ary-tree-postorder-traversal/) | Easy | N-ary and General Trees |
+| [Merge Two Binary Trees](../07-trees/03-tree-dfs-problems.md#p6-merge-two-binary-trees-leetcode-617-easy) | [LeetCode 617](https://leetcode.com/problems/merge-two-binary-trees/) | Easy | Tree DFS Problems |
+| [Range Sum of BST](../07-trees/06-bst-from-zero.md#p3-range-sum-of-bst-leetcode-938-easy) | [LeetCode 938](https://leetcode.com/problems/range-sum-of-bst/) | Easy | Binary Search Trees From Zero |
+| [Root Equals Sum of Children](../07-trees/01-binary-tree-from-zero.md#p1-root-equals-sum-of-children-leetcode-2236-easy) | [LeetCode 2236](https://leetcode.com/problems/root-equals-sum-of-children/) | Easy | Binary Trees From Zero |
+| [Children Sum Property](../07-trees/03-tree-dfs-problems.md#p10-children-sum-property-classic-easy) | Classic | Easy | Tree DFS Problems |
+| [Count leaves and internal nodes](../07-trees/01-binary-tree-from-zero.md#p2-count-leaves-and-internal-nodes-classic-easy) | Classic | Easy | Binary Trees From Zero |
+| [Root to node path](../07-trees/03-tree-dfs-problems.md#p9-root-to-node-path-classic-easy) | Classic | Easy | Tree DFS Problems |
+| [Path Sum II](../07-trees/03-tree-dfs-problems.md#p15-path-sum-ii-leetcode-113-medium) | [LeetCode 113](https://leetcode.com/problems/path-sum-ii/) | Medium | Tree DFS Problems |
+| [Flatten Binary Tree to Linked List](../07-trees/03-tree-dfs-problems.md#p21-flatten-binary-tree-to-linked-list-leetcode-114-medium) | [LeetCode 114](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | Medium | Tree DFS Problems |
+| [Sum Root to Leaf Numbers](../07-trees/03-tree-dfs-problems.md#p16-sum-root-to-leaf-numbers-leetcode-129-medium) | [LeetCode 129](https://leetcode.com/problems/sum-root-to-leaf-numbers/) | Medium | Tree DFS Problems |
+| [Design Add and Search Words Data Structure](../07-trees/13-trie.md#p5-design-add-and-search-words-data-structure-leetcode-211-medium) | [LeetCode 211](https://leetcode.com/problems/design-add-and-search-words-data-structure/) | Medium | Trie (Prefix Tree) |
+| [Count Complete Tree Nodes](../07-trees/01-binary-tree-from-zero.md#p5-count-complete-tree-nodes-leetcode-222-medium) | [LeetCode 222](https://leetcode.com/problems/count-complete-tree-nodes/) | Medium | Binary Trees From Zero |
+| [Lowest Common Ancestor of a Binary Tree](../07-trees/03-tree-dfs-problems.md#p19-lowest-common-ancestor-of-a-binary-tree-leetcode-236-medium) | [LeetCode 236](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | Medium | Tree DFS Problems |
+| [Nested List Weight Sum](../07-trees/14-n-ary-trees.md#p5-nested-list-weight-sum-leetcode-339-medium-premium) | [LeetCode 339](https://leetcode.com/problems/nested-list-weight-sum/) (Premium) | Medium | N-ary and General Trees |
 | [Convert Binary Search Tree to Sorted Doubly Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p6-convert-binary-search-tree-to-sorted-doubly-linked-list-leetcode-426-medium-premium) | [LeetCode 426](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/) (Premium) | Medium | Doubly Linked List |
+| [Path Sum III](../07-trees/03-tree-dfs-problems.md#p25-path-sum-iii-leetcode-437-medium) | [LeetCode 437](https://leetcode.com/problems/path-sum-iii/) | Medium | Tree DFS Problems |
+| [Most Frequent Subtree Sum](../07-trees/03-tree-dfs-problems.md#p18-most-frequent-subtree-sum-leetcode-508-medium) | [LeetCode 508](https://leetcode.com/problems/most-frequent-subtree-sum/) | Medium | Tree DFS Problems |
+| [Convert BST to Greater Tree](../07-trees/06-bst-from-zero.md#p8-convert-bst-to-greater-tree-leetcode-538-medium) | [LeetCode 538](https://leetcode.com/problems/convert-bst-to-greater-tree/) | Medium | Binary Search Trees From Zero |
+| [Boundary of Binary Tree](../07-trees/02-tree-traversals.md#p8-boundary-of-binary-tree-leetcode-545-medium-premium) | [LeetCode 545](https://leetcode.com/problems/boundary-of-binary-tree/) (Premium) | Medium | Tree Traversals |
+| [Find Duplicate Subtrees](../07-trees/05-tree-construction-and-serialization.md#p10-find-duplicate-subtrees-leetcode-652-medium) | [LeetCode 652](https://leetcode.com/problems/find-duplicate-subtrees/) | Medium | Tree Construction and Serialization |
+| [Longest Univalue Path](../07-trees/03-tree-dfs-problems.md#p22-longest-univalue-path-leetcode-687-medium) | [LeetCode 687](https://leetcode.com/problems/longest-univalue-path/) | Medium | Tree DFS Problems |
+| [Distribute Coins in Binary Tree](../07-trees/03-tree-dfs-problems.md#p23-distribute-coins-in-binary-tree-leetcode-979-medium) | [LeetCode 979](https://leetcode.com/problems/distribute-coins-in-binary-tree/) | Medium | Tree DFS Problems |
+| [Maximum Difference Between Node and Ancestor](../07-trees/03-tree-dfs-problems.md#p17-maximum-difference-between-node-and-ancestor-leetcode-1026-medium) | [LeetCode 1026](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) | Medium | Tree DFS Problems |
+| [Time Needed to Inform All Employees](../08-graphs/02-bfs-and-dfs.md#p6-time-needed-to-inform-all-employees-leetcode-1376-medium) | [LeetCode 1376](https://leetcode.com/problems/time-needed-to-inform-all-employees/) | Medium | BFS and DFS |
+| [Count Good Nodes in Binary Tree](../07-trees/03-tree-dfs-problems.md#p14-count-good-nodes-in-binary-tree-leetcode-1448-medium) | [LeetCode 1448](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) | Medium | Tree DFS Problems |
+| [Step-By-Step Directions From a Binary Tree Node to Another](../07-trees/03-tree-dfs-problems.md#p24-step-by-step-directions-from-a-binary-tree-node-to-another-leetcode-2096-medium) | [LeetCode 2096](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) | Medium | Tree DFS Problems |
+| [Boundary traversal](../07-trees/02-tree-traversals.md#p7-boundary-traversal-classic-medium) | Classic | Medium | Tree Traversals |
+| [Check whether a tree is full, complete or perfect](../07-trees/01-binary-tree-from-zero.md#p4-check-whether-a-tree-is-full-complete-or-perfect-classic-medium) | Classic | Medium | Binary Trees From Zero |
+| [Morris inorder traversal](../07-trees/02-tree-traversals.md#p9-morris-inorder-traversal-classic-medium) | Classic | Medium | Tree Traversals |
+| [Small-to-large merging on a tree](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md#p1-small-to-large-merging-on-a-tree-classic-medium) | Classic | Medium | Heavy-Light and Centroid Decomposition |
+| [Tree isomorphism with canonical hashing](../08-graphs/19-cuts-and-general-matching.md#p1-tree-isomorphism-with-canonical-hashing-classic-medium) | Classic | Medium | Cuts, General Matching and Graph Theory |
 | [Validate an AVL Tree](../07-trees/07-avl-tree.md#p3-validate-an-avl-tree-classic-medium) | Classic | Medium | AVL Trees |
+| [Binary Tree Maximum Path Sum](../07-trees/03-tree-dfs-problems.md#p26-binary-tree-maximum-path-sum-leetcode-124-hard) | [LeetCode 124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | Hard | Tree DFS Problems |
+| [Vertical Order Traversal of a Binary Tree](../07-trees/02-tree-traversals.md#p11-vertical-order-traversal-of-a-binary-tree-leetcode-987-hard) | [LeetCode 987](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) | Hard | Tree Traversals |
+| [Minimum Score After Removals on a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p5-minimum-score-after-removals-on-a-tree-leetcode-2322-hard) | [LeetCode 2322](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) | Hard | LCA and Binary Lifting |
+| [Create Components With Same Value](../07-trees/03-tree-dfs-problems.md#p27-create-components-with-same-value-leetcode-2440-hard) | [LeetCode 2440](https://leetcode.com/problems/create-components-with-same-value/) | Hard | Tree DFS Problems |
+
+## Tree BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Average of Levels in Binary Tree](../07-trees/04-tree-bfs-problems.md#p1-average-of-levels-in-binary-tree-leetcode-637-easy) | [LeetCode 637](https://leetcode.com/problems/average-of-levels-in-binary-tree/) | Easy | Tree BFS Problems |
+| [Binary Tree Level Order Traversal](../07-trees/04-tree-bfs-problems.md#p2-binary-tree-level-order-traversal-leetcode-102-medium) | [LeetCode 102](https://leetcode.com/problems/binary-tree-level-order-traversal/) | Medium | Tree BFS Problems |
+| [Binary Tree Zigzag Level Order Traversal](../07-trees/04-tree-bfs-problems.md#p7-binary-tree-zigzag-level-order-traversal-leetcode-103-medium) | [LeetCode 103](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) | Medium | Tree BFS Problems |
+| [Binary Tree Level Order Traversal II](../07-trees/04-tree-bfs-problems.md#p3-binary-tree-level-order-traversal-ii-leetcode-107-medium) | [LeetCode 107](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) | Medium | Tree BFS Problems |
+| [Populating Next Right Pointers in Each Node](../07-trees/04-tree-bfs-problems.md#p8-populating-next-right-pointers-in-each-node-leetcode-116-medium) | [LeetCode 116](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) | Medium | Tree BFS Problems |
+| [Populating Next Right Pointers in Each Node II](../07-trees/04-tree-bfs-problems.md#p9-populating-next-right-pointers-in-each-node-ii-leetcode-117-medium) | [LeetCode 117](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) | Medium | Tree BFS Problems |
+| [Binary Tree Right Side View](../07-trees/04-tree-bfs-problems.md#p5-binary-tree-right-side-view-leetcode-199-medium) | [LeetCode 199](https://leetcode.com/problems/binary-tree-right-side-view/) | Medium | Tree BFS Problems |
+| [Binary Tree Vertical Order Traversal](../07-trees/02-tree-traversals.md#p6-binary-tree-vertical-order-traversal-leetcode-314-medium-premium) | [LeetCode 314](https://leetcode.com/problems/binary-tree-vertical-order-traversal/) (Premium) | Medium | Tree Traversals |
+| [N-ary Tree Level Order Traversal](../07-trees/14-n-ary-trees.md#p4-n-ary-tree-level-order-traversal-leetcode-429-medium) | [LeetCode 429](https://leetcode.com/problems/n-ary-tree-level-order-traversal/) | Medium | N-ary and General Trees |
+| [Find Largest Value in Each Tree Row](../07-trees/04-tree-bfs-problems.md#p4-find-largest-value-in-each-tree-row-leetcode-515-medium) | [LeetCode 515](https://leetcode.com/problems/find-largest-value-in-each-tree-row/) | Medium | Tree BFS Problems |
+| [Maximum Width of Binary Tree](../07-trees/04-tree-bfs-problems.md#p12-maximum-width-of-binary-tree-leetcode-662-medium) | [LeetCode 662](https://leetcode.com/problems/maximum-width-of-binary-tree/) | Medium | Tree BFS Problems |
+| [All Nodes Distance K in Binary Tree](../07-trees/04-tree-bfs-problems.md#p13-all-nodes-distance-k-in-binary-tree-leetcode-863-medium) | [LeetCode 863](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | Medium | Tree BFS Problems |
+| [Check Completeness of a Binary Tree](../07-trees/04-tree-bfs-problems.md#p11-check-completeness-of-a-binary-tree-leetcode-958-medium) | [LeetCode 958](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) | Medium | Tree BFS Problems |
+| [Maximum Level Sum of a Binary Tree](../07-trees/04-tree-bfs-problems.md#p6-maximum-level-sum-of-a-binary-tree-leetcode-1161-medium) | [LeetCode 1161](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/) | Medium | Tree BFS Problems |
+| [Amount of Time for Binary Tree to Be Infected](../07-trees/04-tree-bfs-problems.md#p14-amount-of-time-for-binary-tree-to-be-infected-leetcode-2385-medium) | [LeetCode 2385](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) | Medium | Tree BFS Problems |
+| [Reverse Odd Levels of Binary Tree](../07-trees/04-tree-bfs-problems.md#p10-reverse-odd-levels-of-binary-tree-leetcode-2415-medium) | [LeetCode 2415](https://leetcode.com/problems/reverse-odd-levels-of-binary-tree/) | Medium | Tree BFS Problems |
+| [Minimum Number of Operations to Sort a Binary Tree by Level](../05-core-patterns/10-cyclic-sort.md#p6-minimum-number-of-operations-to-sort-a-binary-tree-by-level-leetcode-2471-medium) | [LeetCode 2471](https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/) | Medium | Cyclic Sort and Index as Hash |
+| [Build a tree from a level-order array](../07-trees/01-binary-tree-from-zero.md#p3-build-a-tree-from-a-level-order-array-classic-medium) | Classic | Medium | Binary Trees From Zero |
+| [Check whether a tree is full, complete or perfect](../07-trees/01-binary-tree-from-zero.md#p4-check-whether-a-tree-is-full-complete-or-perfect-classic-medium) | Classic | Medium | Binary Trees From Zero |
+| [Diagonal traversal](../07-trees/02-tree-traversals.md#p5-diagonal-traversal-classic-medium) | Classic | Medium | Tree Traversals |
+| [Top view and bottom view of a binary tree](../07-trees/02-tree-traversals.md#p4-top-view-and-bottom-view-of-a-binary-tree-classic-medium) | Classic | Medium | Tree Traversals |
+| [Tree diameter with two BFS runs](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p1-tree-diameter-with-two-bfs-runs-classic-medium) | Classic | Medium | LCA and Binary Lifting |
+| [Height of Binary Tree After Subtree Removal Queries](../07-trees/04-tree-bfs-problems.md#p16-height-of-binary-tree-after-subtree-removal-queries-leetcode-2458-hard) | [LeetCode 2458](https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/) | Hard | Tree BFS Problems |
+| [Find Minimum Diameter After Merging Two Trees](../07-trees/04-tree-bfs-problems.md#p15-find-minimum-diameter-after-merging-two-trees-leetcode-3203-hard) | [LeetCode 3203](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/) | Hard | Tree BFS Problems |
 
 ## Tree construction
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Convert Sorted Array to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p1-convert-sorted-array-to-binary-search-tree-leetcode-108-easy) | [LeetCode 108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Easy | Tree Construction and Serialization |
+| [Unique Binary Search Trees II](../07-trees/06-bst-from-zero.md#p14-unique-binary-search-trees-ii-leetcode-95-medium) | [LeetCode 95](https://leetcode.com/problems/unique-binary-search-trees-ii/) | Medium | Binary Search Trees From Zero |
+| [Construct Binary Tree from Preorder and Inorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p3-construct-binary-tree-from-preorder-and-inorder-traversal-leetcode-105-medium) | [LeetCode 105](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Construct Binary Tree from Inorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p4-construct-binary-tree-from-inorder-and-postorder-traversal-leetcode-106-medium) | [LeetCode 106](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Convert Sorted List to Binary Search Tree](../07-trees/05-tree-construction-and-serialization.md#p5-convert-sorted-list-to-binary-search-tree-leetcode-109-medium) | [LeetCode 109](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | Medium | Tree Construction and Serialization |
+| [Serialize and Deserialize BST](../07-trees/05-tree-construction-and-serialization.md#p9-serialize-and-deserialize-bst-leetcode-449-medium) | [LeetCode 449](https://leetcode.com/problems/serialize-and-deserialize-bst/) | Medium | Tree Construction and Serialization |
+| [Maximum Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p2-maximum-binary-tree-leetcode-654-medium) | [LeetCode 654](https://leetcode.com/problems/maximum-binary-tree/) | Medium | Tree Construction and Serialization |
+| [Construct Binary Tree from Preorder and Postorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p6-construct-binary-tree-from-preorder-and-postorder-traversal-leetcode-889-medium) | [LeetCode 889](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Construct Binary Search Tree from Preorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p7-construct-binary-search-tree-from-preorder-traversal-leetcode-1008-medium) | [LeetCode 1008](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) | Medium | Tree Construction and Serialization |
 | [Balance a Binary Search Tree](../07-trees/07-avl-tree.md#p6-balance-a-binary-search-tree-leetcode-1382-medium) | [LeetCode 1382](https://leetcode.com/problems/balance-a-binary-search-tree/) | Medium | AVL Trees |
+| [Build a tree from a level-order array](../07-trees/01-binary-tree-from-zero.md#p3-build-a-tree-from-a-level-order-array-classic-medium) | Classic | Medium | Binary Trees From Zero |
+| [Build and evaluate an expression tree](../07-trees/05-tree-construction-and-serialization.md#p8-build-and-evaluate-an-expression-tree-classic-medium) | Classic | Medium | Tree Construction and Serialization |
 | [Merge Two AVL Trees](../07-trees/07-avl-tree.md#p7-merge-two-avl-trees-classic-medium) | Classic | Medium | AVL Trees |
+| [Serialize and Deserialize Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p11-serialize-and-deserialize-binary-tree-leetcode-297-hard) | [LeetCode 297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | Hard | Tree Construction and Serialization |
+| [Encode N-ary Tree to Binary Tree](../07-trees/14-n-ary-trees.md#p8-encode-n-ary-tree-to-binary-tree-leetcode-431-hard-premium) | [LeetCode 431](https://leetcode.com/problems/encode-n-ary-tree-to-binary-tree/) (Premium) | Hard | N-ary and General Trees |
+| [Recover a Tree From Preorder Traversal](../07-trees/02-tree-traversals.md#p12-recover-a-tree-from-preorder-traversal-leetcode-1028-hard) | [LeetCode 1028](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) | Hard | Tree Traversals |
+| [Merge BSTs to Create Single BST](../07-trees/05-tree-construction-and-serialization.md#p12-merge-bsts-to-create-single-bst-leetcode-1932-hard) | [LeetCode 1932](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) | Hard | Tree Construction and Serialization |
 
 ## BST property
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Find Mode in Binary Search Tree](../07-trees/06-bst-from-zero.md#p5-find-mode-in-binary-search-tree-leetcode-501-easy) | [LeetCode 501](https://leetcode.com/problems/find-mode-in-binary-search-tree/) | Easy | Binary Search Trees From Zero |
+| [Minimum Absolute Difference in BST](../07-trees/06-bst-from-zero.md#p4-minimum-absolute-difference-in-bst-leetcode-530-easy) | [LeetCode 530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) | Easy | Binary Search Trees From Zero |
+| [Search in a Binary Search Tree](../07-trees/06-bst-from-zero.md#p1-search-in-a-binary-search-tree-leetcode-700-easy) | [LeetCode 700](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Easy | Binary Search Trees From Zero |
+| [Range Sum of BST](../07-trees/06-bst-from-zero.md#p3-range-sum-of-bst-leetcode-938-easy) | [LeetCode 938](https://leetcode.com/problems/range-sum-of-bst/) | Easy | Binary Search Trees From Zero |
 | [Floor and Ceiling in an AVL Tree](../07-trees/07-avl-tree.md#p2-floor-and-ceiling-in-an-avl-tree-classic-easy) | Classic | Easy | AVL Trees |
+| [Validate Binary Search Tree](../07-trees/06-bst-from-zero.md#p6-validate-binary-search-tree-leetcode-98-medium) | [LeetCode 98](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Recover Binary Search Tree](../07-trees/06-bst-from-zero.md#p12-recover-binary-search-tree-leetcode-99-medium) | [LeetCode 99](https://leetcode.com/problems/recover-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Kth Smallest Element in a BST](../07-trees/06-bst-from-zero.md#p7-kth-smallest-element-in-a-bst-leetcode-230-medium) | [LeetCode 230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | Binary Search Trees From Zero |
+| [Lowest Common Ancestor of a Binary Search Tree](../07-trees/06-bst-from-zero.md#p9-lowest-common-ancestor-of-a-binary-search-tree-leetcode-235-medium) | [LeetCode 235](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Largest BST Subtree](../07-trees/06-bst-from-zero.md#p15-largest-bst-subtree-leetcode-333-medium-premium) | [LeetCode 333](https://leetcode.com/problems/largest-bst-subtree/) (Premium) | Medium | Binary Search Trees From Zero |
+| [Serialize and Deserialize BST](../07-trees/05-tree-construction-and-serialization.md#p9-serialize-and-deserialize-bst-leetcode-449-medium) | [LeetCode 449](https://leetcode.com/problems/serialize-and-deserialize-bst/) | Medium | Tree Construction and Serialization |
+| [Delete Node in a BST](../07-trees/06-bst-from-zero.md#p10-delete-node-in-a-bst-leetcode-450-medium) | [LeetCode 450](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | Binary Search Trees From Zero |
+| [Convert BST to Greater Tree](../07-trees/06-bst-from-zero.md#p8-convert-bst-to-greater-tree-leetcode-538-medium) | [LeetCode 538](https://leetcode.com/problems/convert-bst-to-greater-tree/) | Medium | Binary Search Trees From Zero |
+| [Trim a Binary Search Tree](../07-trees/06-bst-from-zero.md#p11-trim-a-binary-search-tree-leetcode-669-medium) | [LeetCode 669](https://leetcode.com/problems/trim-a-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Insert into a Binary Search Tree](../07-trees/06-bst-from-zero.md#p2-insert-into-a-binary-search-tree-leetcode-701-medium) | [LeetCode 701](https://leetcode.com/problems/insert-into-a-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Construct Binary Search Tree from Preorder Traversal](../07-trees/05-tree-construction-and-serialization.md#p7-construct-binary-search-tree-from-preorder-traversal-leetcode-1008-medium) | [LeetCode 1008](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) | Medium | Tree Construction and Serialization |
+| [Maximum Sum BST in Binary Tree](../07-trees/06-bst-from-zero.md#p16-maximum-sum-bst-in-binary-tree-leetcode-1373-hard) | [LeetCode 1373](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) | Hard | Binary Search Trees From Zero |
+| [Merge BSTs to Create Single BST](../07-trees/05-tree-construction-and-serialization.md#p12-merge-bsts-to-create-single-bst-leetcode-1932-hard) | [LeetCode 1932](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) | Hard | Tree Construction and Serialization |
 
 ## Self-balancing tree
 
@@ -310,19 +1283,183 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Minimum Nodes in an AVL Tree of Height h](../07-trees/07-avl-tree.md#p1-minimum-nodes-in-an-avl-tree-of-height-h-classic-easy) | Classic | Easy | AVL Trees |
 | [AVL Deletion With Rebalancing](../07-trees/07-avl-tree.md#p5-avl-deletion-with-rebalancing-classic-medium) | Classic | Medium | AVL Trees |
 | [AVL Insertion With All Four Rotations](../07-trees/07-avl-tree.md#p4-avl-insertion-with-all-four-rotations-classic-medium) | Classic | Medium | AVL Trees |
+| [B-Tree Insert and Search](../07-trees/10-b-tree-and-b-plus-tree.md#p1-b-tree-insert-and-search-classic-medium) | Classic | Medium | B-Trees and B+ Trees |
+| [AA tree insert](../07-trees/15-more-tree-types.md#p2-aa-tree-insert-classic-hard) | Classic | Hard | More Tree Types |
+| [B+ Tree Insert and Range Scan](../07-trees/10-b-tree-and-b-plus-tree.md#p2-b-tree-insert-and-range-scan-classic-hard) | Classic | Hard | B-Trees and B+ Trees |
+| [Implicit treap: reverse a range](../07-trees/09-splay-tree-and-treap.md#p3-implicit-treap-reverse-a-range-classic-hard) | Classic | Hard | Splay Trees and Treaps |
+| [Interval tree: find all overlapping intervals](../12-advanced-data-structures/12-spatial-data-structures.md#p3-interval-tree-find-all-overlapping-intervals-classic-hard) | Classic | Hard | Spatial Data Structures |
+| [Left-leaning red-black tree insert](../07-trees/15-more-tree-types.md#p1-left-leaning-red-black-tree-insert-classic-hard) | Classic | Hard | More Tree Types |
+| [Red-black insertion with all fix-up cases](../07-trees/08-red-black-tree.md#p1-red-black-insertion-with-all-fix-up-cases-classic-hard) | Classic | Hard | Red-Black Trees |
+| [Treap with split and merge](../07-trees/09-splay-tree-and-treap.md#p2-treap-with-split-and-merge-classic-hard) | Classic | Hard | Splay Trees and Treaps |
+| [B-Tree Delete](../07-trees/10-b-tree-and-b-plus-tree.md#p3-b-tree-delete-classic-advanced) | Classic | Advanced | B-Trees and B+ Trees |
 | [Join and Split AVL Trees](../07-trees/07-avl-tree.md#p10-join-and-split-avl-trees-classic-advanced) | Classic | Advanced | AVL Trees |
+| [Red-black deletion with all fix-up cases](../07-trees/08-red-black-tree.md#p2-red-black-deletion-with-all-fix-up-cases-classic-advanced) | Classic | Advanced | Red-Black Trees |
+| [Splay tree](../07-trees/09-splay-tree-and-treap.md#p4-splay-tree-classic-advanced) | Classic | Advanced | Splay Trees and Treaps |
+
+## Trie
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Implement Trie (Prefix Tree)](../07-trees/13-trie.md#p1-implement-trie-prefix-tree-leetcode-208-medium) | [LeetCode 208](https://leetcode.com/problems/implement-trie-prefix-tree/) | Medium | Trie (Prefix Tree) |
+| [Design Add and Search Words Data Structure](../07-trees/13-trie.md#p5-design-add-and-search-words-data-structure-leetcode-211-medium) | [LeetCode 211](https://leetcode.com/problems/design-add-and-search-words-data-structure/) | Medium | Trie (Prefix Tree) |
+| [Maximum XOR of Two Numbers in an Array](../07-trees/13-trie.md#p7-maximum-xor-of-two-numbers-in-an-array-leetcode-421-medium) | [LeetCode 421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | Medium | Trie (Prefix Tree) |
+| [Replace Words](../07-trees/13-trie.md#p3-replace-words-leetcode-648-medium) | [LeetCode 648](https://leetcode.com/problems/replace-words/) | Medium | Trie (Prefix Tree) |
+| [Map Sum Pairs](../07-trees/13-trie.md#p4-map-sum-pairs-leetcode-677-medium) | [LeetCode 677](https://leetcode.com/problems/map-sum-pairs/) | Medium | Trie (Prefix Tree) |
+| [Longest Word in Dictionary](../07-trees/13-trie.md#p2-longest-word-in-dictionary-leetcode-720-medium) | [LeetCode 720](https://leetcode.com/problems/longest-word-in-dictionary/) | Medium | Trie (Prefix Tree) |
+| [Search Suggestions System](../07-trees/13-trie.md#p6-search-suggestions-system-leetcode-1268-medium) | [LeetCode 1268](https://leetcode.com/problems/search-suggestions-system/) | Medium | Trie (Prefix Tree) |
+| [Word Search II](../07-trees/13-trie.md#p9-word-search-ii-leetcode-212-hard) | [LeetCode 212](https://leetcode.com/problems/word-search-ii/) | Hard | Trie (Prefix Tree) |
+| [Palindrome Pairs](../07-trees/13-trie.md#p12-palindrome-pairs-leetcode-336-hard) | [LeetCode 336](https://leetcode.com/problems/palindrome-pairs/) | Hard | Trie (Prefix Tree) |
+| [K-th Smallest in Lexicographical Order](../07-trees/13-trie.md#p13-k-th-smallest-in-lexicographical-order-leetcode-440-hard) | [LeetCode 440](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) | Hard | Trie (Prefix Tree) |
+| [Concatenated Words](../07-trees/13-trie.md#p11-concatenated-words-leetcode-472-hard) | [LeetCode 472](https://leetcode.com/problems/concatenated-words/) | Hard | Trie (Prefix Tree) |
+| [Design In-Memory File System](../13-design-problems/05-system-style-design.md#p12-design-in-memory-file-system-leetcode-588-hard-premium) | [LeetCode 588](https://leetcode.com/problems/design-in-memory-file-system/) (Premium) | Hard | System-Style Design Problems |
+| [Design Search Autocomplete System](../13-design-problems/05-system-style-design.md#p13-design-search-autocomplete-system-leetcode-642-hard-premium) | [LeetCode 642](https://leetcode.com/problems/design-search-autocomplete-system/) (Premium) | Hard | System-Style Design Problems |
+| [Prefix and Suffix Search](../07-trees/13-trie.md#p10-prefix-and-suffix-search-leetcode-745-hard) | [LeetCode 745](https://leetcode.com/problems/prefix-and-suffix-search/) | Hard | Trie (Prefix Tree) |
+| [Maximum XOR With an Element From Array](../07-trees/13-trie.md#p8-maximum-xor-with-an-element-from-array-leetcode-1707-hard) | [LeetCode 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) | Hard | Trie (Prefix Tree) |
+| [Minimum Cost to Convert String II](../08-graphs/10-floyd-warshall-and-all-pairs.md#p6-minimum-cost-to-convert-string-ii-leetcode-2977-hard) | [LeetCode 2977](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) | Hard | Floyd-Warshall and All-Pairs Paths |
+
+## Graph DFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Clone Graph](../08-graphs/02-bfs-and-dfs.md#p5-clone-graph-leetcode-133-medium) | [LeetCode 133](https://leetcode.com/problems/clone-graph/) | Medium | BFS and DFS |
+| [Number of Provinces](../08-graphs/02-bfs-and-dfs.md#p3-number-of-provinces-leetcode-547-medium) | [LeetCode 547](https://leetcode.com/problems/number-of-provinces/) | Medium | BFS and DFS |
+| [Keys and Rooms](../08-graphs/02-bfs-and-dfs.md#p2-keys-and-rooms-leetcode-841-medium) | [LeetCode 841](https://leetcode.com/problems/keys-and-rooms/) | Medium | BFS and DFS |
+| [Reorder Routes to Make All Paths Lead to the City Zero](../08-graphs/02-bfs-and-dfs.md#p7-reorder-routes-to-make-all-paths-lead-to-the-city-zero-leetcode-1466-medium) | [LeetCode 1466](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/) | Medium | BFS and DFS |
+| [Word Ladder II](../08-graphs/04-bfs-shortest-path-patterns.md#p19-word-ladder-ii-leetcode-126-hard) | [LeetCode 126](https://leetcode.com/problems/word-ladder-ii/) | Hard | BFS Shortest Path Patterns |
+| [Minimize Malware Spread](../08-graphs/02-bfs-and-dfs.md#p8-minimize-malware-spread-leetcode-924-hard) | [LeetCode 924](https://leetcode.com/problems/minimize-malware-spread/) | Hard | BFS and DFS |
+
+## Graph BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Find if Path Exists in Graph](../08-graphs/02-bfs-and-dfs.md#p1-find-if-path-exists-in-graph-leetcode-1971-easy) | [LeetCode 1971](https://leetcode.com/problems/find-if-path-exists-in-graph/) | Easy | BFS and DFS |
+| [Number of Connected Components in an Undirected Graph](../08-graphs/02-bfs-and-dfs.md#p4-number-of-connected-components-in-an-undirected-graph-leetcode-323-medium-premium) | [LeetCode 323](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/) (Premium) | Medium | BFS and DFS |
+| [All Nodes Distance K in Binary Tree](../07-trees/04-tree-bfs-problems.md#p13-all-nodes-distance-k-in-binary-tree-leetcode-863-medium) | [LeetCode 863](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | Medium | Tree BFS Problems |
+| [Web Crawler Multithreaded](../13-design-problems/06-concurrency-basics.md#p9-web-crawler-multithreaded-leetcode-1242-medium-premium) | [LeetCode 1242](https://leetcode.com/problems/web-crawler-multithreaded/) (Premium) | Medium | Concurrency Basics |
+| [Amount of Time for Binary Tree to Be Infected](../07-trees/04-tree-bfs-problems.md#p14-amount-of-time-for-binary-tree-to-be-infected-leetcode-2385-medium) | [LeetCode 2385](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) | Medium | Tree BFS Problems |
+| [Find All People With Secret](../08-graphs/02-bfs-and-dfs.md#p9-find-all-people-with-secret-leetcode-2092-hard) | [LeetCode 2092](https://leetcode.com/problems/find-all-people-with-secret/) | Hard | BFS and DFS |
+| [Shortest Cycle in a Graph](../08-graphs/05-cycle-detection-and-bipartite.md#p8-shortest-cycle-in-a-graph-leetcode-2608-hard) | [LeetCode 2608](https://leetcode.com/problems/shortest-cycle-in-a-graph/) | Hard | Cycle Detection and Bipartite Graphs |
+| [Find Minimum Diameter After Merging Two Trees](../07-trees/04-tree-bfs-problems.md#p15-find-minimum-diameter-after-merging-two-trees-leetcode-3203-hard) | [LeetCode 3203](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/) | Hard | Tree BFS Problems |
+
+## Grid DFS or BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Flood Fill](../08-graphs/03-grid-graphs.md#p1-flood-fill-leetcode-733-easy) | [LeetCode 733](https://leetcode.com/problems/flood-fill/) | Easy | Grid Graphs |
+| [Surrounded Regions](../08-graphs/03-grid-graphs.md#p8-surrounded-regions-leetcode-130-medium) | [LeetCode 130](https://leetcode.com/problems/surrounded-regions/) | Medium | Grid Graphs |
+| [Number of Islands](../08-graphs/03-grid-graphs.md#p3-number-of-islands-leetcode-200-medium) | [LeetCode 200](https://leetcode.com/problems/number-of-islands/) | Medium | Grid Graphs |
+| [Pacific Atlantic Water Flow](../08-graphs/03-grid-graphs.md#p9-pacific-atlantic-water-flow-leetcode-417-medium) | [LeetCode 417](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | Grid Graphs |
+| [Number of Distinct Islands](../08-graphs/03-grid-graphs.md#p11-number-of-distinct-islands-leetcode-694-medium-premium) | [LeetCode 694](https://leetcode.com/problems/number-of-distinct-islands/) (Premium) | Medium | Grid Graphs |
+| [Max Area of Island](../08-graphs/03-grid-graphs.md#p4-max-area-of-island-leetcode-695-medium) | [LeetCode 695](https://leetcode.com/problems/max-area-of-island/) | Medium | Grid Graphs |
+| [Shortest Bridge](../08-graphs/04-bfs-shortest-path-patterns.md#p8-shortest-bridge-leetcode-934-medium) | [LeetCode 934](https://leetcode.com/problems/shortest-bridge/) | Medium | BFS Shortest Path Patterns |
+| [Number of Enclaves](../08-graphs/03-grid-graphs.md#p5-number-of-enclaves-leetcode-1020-medium) | [LeetCode 1020](https://leetcode.com/problems/number-of-enclaves/) | Medium | Grid Graphs |
+| [Number of Closed Islands](../08-graphs/03-grid-graphs.md#p6-number-of-closed-islands-leetcode-1254-medium) | [LeetCode 1254](https://leetcode.com/problems/number-of-closed-islands/) | Medium | Grid Graphs |
+| [Count Sub Islands](../08-graphs/03-grid-graphs.md#p7-count-sub-islands-leetcode-1905-medium) | [LeetCode 1905](https://leetcode.com/problems/count-sub-islands/) | Medium | Grid Graphs |
+| [Robot Room Cleaner](../05-core-patterns/23-interactive-problems.md#p4-robot-room-cleaner-leetcode-489-hard-premium) | [LeetCode 489](https://leetcode.com/problems/robot-room-cleaner/) (Premium) | Hard | Interactive Problems |
+| [Making A Large Island](../08-graphs/03-grid-graphs.md#p12-making-a-large-island-leetcode-827-hard) | [LeetCode 827](https://leetcode.com/problems/making-a-large-island/) | Hard | Grid Graphs |
+
+## BFS shortest path
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimum Genetic Mutation](../08-graphs/04-bfs-shortest-path-patterns.md#p4-minimum-genetic-mutation-leetcode-433-medium) | [LeetCode 433](https://leetcode.com/problems/minimum-genetic-mutation/) | Medium | BFS Shortest Path Patterns |
+| [Snakes and Ladders](../08-graphs/04-bfs-shortest-path-patterns.md#p5-snakes-and-ladders-leetcode-909-medium) | [LeetCode 909](https://leetcode.com/problems/snakes-and-ladders/) | Medium | BFS Shortest Path Patterns |
+| [Shortest Path in Binary Matrix](../08-graphs/04-bfs-shortest-path-patterns.md#p1-shortest-path-in-binary-matrix-leetcode-1091-medium) | [LeetCode 1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | Medium | BFS Shortest Path Patterns |
+| [Minimum Knight Moves](../08-graphs/04-bfs-shortest-path-patterns.md#p9-minimum-knight-moves-leetcode-1197-medium-premium) | [LeetCode 1197](https://leetcode.com/problems/minimum-knight-moves/) (Premium) | Medium | BFS Shortest Path Patterns |
+| [Word Ladder II](../08-graphs/04-bfs-shortest-path-patterns.md#p19-word-ladder-ii-leetcode-126-hard) | [LeetCode 126](https://leetcode.com/problems/word-ladder-ii/) | Hard | BFS Shortest Path Patterns |
+| [Bus Routes](../08-graphs/04-bfs-shortest-path-patterns.md#p13-bus-routes-leetcode-815-hard) | [LeetCode 815](https://leetcode.com/problems/bus-routes/) | Hard | BFS Shortest Path Patterns |
+| [Jump Game IV](../08-graphs/04-bfs-shortest-path-patterns.md#p12-jump-game-iv-leetcode-1345-hard) | [LeetCode 1345](https://leetcode.com/problems/jump-game-iv/) | Hard | BFS Shortest Path Patterns |
+| [Minimum Number of Visited Cells in a Grid](../08-graphs/04-bfs-shortest-path-patterns.md#p20-minimum-number-of-visited-cells-in-a-grid-leetcode-2617-hard) | [LeetCode 2617](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/) | Hard | BFS Shortest Path Patterns |
 
 ## Multi-source BFS
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Walls and Gates](../08-graphs/03-grid-graphs.md#p10-walls-and-gates-leetcode-286-medium-premium) | [LeetCode 286](https://leetcode.com/problems/walls-and-gates/) (Premium) | Medium | Grid Graphs |
+| [01 Matrix](../08-graphs/04-bfs-shortest-path-patterns.md#p3-01-matrix-leetcode-542-medium) | [LeetCode 542](https://leetcode.com/problems/01-matrix/) | Medium | BFS Shortest Path Patterns |
+| [Shortest Bridge](../08-graphs/04-bfs-shortest-path-patterns.md#p8-shortest-bridge-leetcode-934-medium) | [LeetCode 934](https://leetcode.com/problems/shortest-bridge/) | Medium | BFS Shortest Path Patterns |
+| [Rotting Oranges](../08-graphs/04-bfs-shortest-path-patterns.md#p2-rotting-oranges-leetcode-994-medium) | [LeetCode 994](https://leetcode.com/problems/rotting-oranges/) | Medium | BFS Shortest Path Patterns |
 | [Find the Safest Path in a Grid](../08-graphs/08-dijkstra.md#p6-find-the-safest-path-in-a-grid-leetcode-2812-medium) | [LeetCode 2812](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) | Medium | Dijkstra's Algorithm |
+| [Shortest Path Visiting All Nodes](../08-graphs/04-bfs-shortest-path-patterns.md#p17-shortest-path-visiting-all-nodes-leetcode-847-hard) | [LeetCode 847](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | Hard | BFS Shortest Path Patterns |
+
+## 0-1 BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimum Cost to Make at Least One Valid Path in a Grid](../08-graphs/04-bfs-shortest-path-patterns.md#p16-minimum-cost-to-make-at-least-one-valid-path-in-a-grid-leetcode-1368-hard) | [LeetCode 1368](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/) | Hard | BFS Shortest Path Patterns |
+| [Minimum Obstacle Removal to Reach Corner](../08-graphs/04-bfs-shortest-path-patterns.md#p15-minimum-obstacle-removal-to-reach-corner-leetcode-2290-hard) | [LeetCode 2290](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) | Hard | BFS Shortest Path Patterns |
+
+## State-space BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Open the Lock](../08-graphs/04-bfs-shortest-path-patterns.md#p6-open-the-lock-leetcode-752-medium) | [LeetCode 752](https://leetcode.com/problems/open-the-lock/) | Medium | BFS Shortest Path Patterns |
+| [Shortest Path with Alternating Colors](../08-graphs/04-bfs-shortest-path-patterns.md#p7-shortest-path-with-alternating-colors-leetcode-1129-medium) | [LeetCode 1129](https://leetcode.com/problems/shortest-path-with-alternating-colors/) | Medium | BFS Shortest Path Patterns |
+| [Sliding Puzzle](../08-graphs/04-bfs-shortest-path-patterns.md#p11-sliding-puzzle-leetcode-773-hard) | [LeetCode 773](https://leetcode.com/problems/sliding-puzzle/) | Hard | BFS Shortest Path Patterns |
+| [Shortest Path Visiting All Nodes](../08-graphs/04-bfs-shortest-path-patterns.md#p17-shortest-path-visiting-all-nodes-leetcode-847-hard) | [LeetCode 847](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | Hard | BFS Shortest Path Patterns |
+| [Shortest Path to Get All Keys](../08-graphs/04-bfs-shortest-path-patterns.md#p18-shortest-path-to-get-all-keys-leetcode-864-hard) | [LeetCode 864](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | Hard | BFS Shortest Path Patterns |
+| [Shortest Path in a Grid with Obstacles Elimination](../08-graphs/04-bfs-shortest-path-patterns.md#p14-shortest-path-in-a-grid-with-obstacles-elimination-leetcode-1293-hard) | [LeetCode 1293](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | Hard | BFS Shortest Path Patterns |
+
+## Topological sort
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Course Schedule](../08-graphs/06-topological-sort.md#p1-course-schedule-leetcode-207-medium) | [LeetCode 207](https://leetcode.com/problems/course-schedule/) | Medium | Topological Sort |
+| [Course Schedule II](../08-graphs/06-topological-sort.md#p2-course-schedule-ii-leetcode-210-medium) | [LeetCode 210](https://leetcode.com/problems/course-schedule-ii/) | Medium | Topological Sort |
+| [Minimum Height Trees](../08-graphs/06-topological-sort.md#p5-minimum-height-trees-leetcode-310-medium) | [LeetCode 310](https://leetcode.com/problems/minimum-height-trees/) | Medium | Topological Sort |
+| [Sequence Reconstruction](../08-graphs/06-topological-sort.md#p6-sequence-reconstruction-leetcode-444-medium-premium) | [LeetCode 444](https://leetcode.com/problems/sequence-reconstruction/) (Premium) | Medium | Topological Sort |
+| [Parallel Courses](../08-graphs/06-topological-sort.md#p3-parallel-courses-leetcode-1136-medium-premium) | [LeetCode 1136](https://leetcode.com/problems/parallel-courses/) (Premium) | Medium | Topological Sort |
+| [Find All Possible Recipes from Given Supplies](../08-graphs/06-topological-sort.md#p4-find-all-possible-recipes-from-given-supplies-leetcode-2115-medium) | [LeetCode 2115](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) | Medium | Topological Sort |
+| [Alien Dictionary](../08-graphs/06-topological-sort.md#p7-alien-dictionary-leetcode-269-hard-premium) | [LeetCode 269](https://leetcode.com/problems/alien-dictionary/) (Premium) | Hard | Topological Sort |
+| [Sort Items by Groups Respecting Dependencies](../08-graphs/06-topological-sort.md#p11-sort-items-by-groups-respecting-dependencies-leetcode-1203-hard) | [LeetCode 1203](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) | Hard | Topological Sort |
+| [Build a Matrix With Conditions](../08-graphs/06-topological-sort.md#p10-build-a-matrix-with-conditions-leetcode-2392-hard) | [LeetCode 2392](https://leetcode.com/problems/build-a-matrix-with-conditions/) | Hard | Topological Sort |
+
+## Union-Find
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Evaluate Division](../08-graphs/07-union-find.md#p8-evaluate-division-leetcode-399-medium) | [LeetCode 399](https://leetcode.com/problems/evaluate-division/) | Medium | Union-Find (Disjoint Set Union) |
+| [Redundant Connection](../08-graphs/05-cycle-detection-and-bipartite.md#p3-redundant-connection-leetcode-684-medium) | [LeetCode 684](https://leetcode.com/problems/redundant-connection/) | Medium | Cycle Detection and Bipartite Graphs |
+| [Accounts Merge](../08-graphs/07-union-find.md#p5-accounts-merge-leetcode-721-medium) | [LeetCode 721](https://leetcode.com/problems/accounts-merge/) | Medium | Union-Find (Disjoint Set Union) |
+| [Most Stones Removed with Same Row or Column](../08-graphs/07-union-find.md#p3-most-stones-removed-with-same-row-or-column-leetcode-947-medium) | [LeetCode 947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Medium | Union-Find (Disjoint Set Union) |
+| [Regions Cut By Slashes](../08-graphs/07-union-find.md#p6-regions-cut-by-slashes-leetcode-959-medium) | [LeetCode 959](https://leetcode.com/problems/regions-cut-by-slashes/) | Medium | Union-Find (Disjoint Set Union) |
+| [Satisfiability of Equality Equations](../08-graphs/07-union-find.md#p1-satisfiability-of-equality-equations-leetcode-990-medium) | [LeetCode 990](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Medium | Union-Find (Disjoint Set Union) |
+| [Connecting Cities With Minimum Cost](../08-graphs/11-minimum-spanning-tree.md#p3-connecting-cities-with-minimum-cost-leetcode-1135-medium-premium) | [LeetCode 1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) (Premium) | Medium | Minimum Spanning Trees |
+| [Smallest String With Swaps](../08-graphs/07-union-find.md#p4-smallest-string-with-swaps-leetcode-1202-medium) | [LeetCode 1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Medium | Union-Find (Disjoint Set Union) |
+| [Number of Operations to Make Network Connected](../08-graphs/07-union-find.md#p2-number-of-operations-to-make-network-connected-leetcode-1319-medium) | [LeetCode 1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | Union-Find (Disjoint Set Union) |
+| [Check for an Euler path or circuit](../08-graphs/14-euler-and-hamiltonian-paths.md#p1-check-for-an-euler-path-or-circuit-classic-medium) | Classic | Medium | Euler and Hamiltonian Paths |
+| [Job sequencing with deadlines](../06-recursion-backtracking-greedy/07-greedy-classics.md#p6-job-sequencing-with-deadlines-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Kruskal's algorithm](../08-graphs/11-minimum-spanning-tree.md#p1-kruskals-algorithm-classic-medium) | Classic | Medium | Minimum Spanning Trees |
+| [Number of Islands II](../08-graphs/03-grid-graphs.md#p13-number-of-islands-ii-leetcode-305-hard-premium) | [LeetCode 305](https://leetcode.com/problems/number-of-islands-ii/) (Premium) | Hard | Grid Graphs |
+| [Redundant Connection II](../08-graphs/07-union-find.md#p11-redundant-connection-ii-leetcode-685-hard) | [LeetCode 685](https://leetcode.com/problems/redundant-connection-ii/) | Hard | Union-Find (Disjoint Set Union) |
+| [Bricks Falling When Hit](../08-graphs/07-union-find.md#p13-bricks-falling-when-hit-leetcode-803-hard) | [LeetCode 803](https://leetcode.com/problems/bricks-falling-when-hit/) | Hard | Union-Find (Disjoint Set Union) |
+| [Similar String Groups](../08-graphs/07-union-find.md#p7-similar-string-groups-leetcode-839-hard) | [LeetCode 839](https://leetcode.com/problems/similar-string-groups/) | Hard | Union-Find (Disjoint Set Union) |
+| [Largest Component Size by Common Factor](../11-math-geometry-games/02-primes-and-sieve.md#p7-largest-component-size-by-common-factor-leetcode-952-hard) | [LeetCode 952](https://leetcode.com/problems/largest-component-size-by-common-factor/) | Hard | Primes and the Sieve |
+| [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](../08-graphs/11-minimum-spanning-tree.md#p7-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-leetcode-1489-hard) | [LeetCode 1489](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) | Hard | Minimum Spanning Trees |
+| [Remove Max Number of Edges to Keep Graph Fully Traversable](../08-graphs/07-union-find.md#p9-remove-max-number-of-edges-to-keep-graph-fully-traversable-leetcode-1579-hard) | [LeetCode 1579](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) | Hard | Union-Find (Disjoint Set Union) |
+| [Checking Existence of Edge Length Limited Paths](../08-graphs/07-union-find.md#p10-checking-existence-of-edge-length-limited-paths-leetcode-1697-hard) | [LeetCode 1697](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) | Hard | Union-Find (Disjoint Set Union) |
+| [Number of Good Paths](../08-graphs/07-union-find.md#p12-number-of-good-paths-leetcode-2421-hard) | [LeetCode 2421](https://leetcode.com/problems/number-of-good-paths/) | Hard | Union-Find (Disjoint Set Union) |
+| [Boruvka's algorithm](../08-graphs/11-minimum-spanning-tree.md#p6-boruvkas-algorithm-classic-hard) | Classic | Hard | Minimum Spanning Trees |
+| [Parallel binary search](../05-core-patterns/20-offline-query-processing.md#p5-parallel-binary-search-classic-advanced) | Classic | Advanced | Offline Query Processing |
 
 ## Cycle detection
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Graph Valid Tree](../08-graphs/05-cycle-detection-and-bipartite.md#p2-graph-valid-tree-leetcode-261-medium-premium) | [LeetCode 261](https://leetcode.com/problems/graph-valid-tree/) (Premium) | Medium | Cycle Detection and Bipartite Graphs |
+| [Find Eventual Safe States](../08-graphs/05-cycle-detection-and-bipartite.md#p6-find-eventual-safe-states-leetcode-802-medium) | [LeetCode 802](https://leetcode.com/problems/find-eventual-safe-states/) | Medium | Cycle Detection and Bipartite Graphs |
+| [Prison Cells After N Days](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p11-prison-cells-after-n-days-leetcode-957-medium) | [LeetCode 957](https://leetcode.com/problems/prison-cells-after-n-days/) | Medium | Simulation, Enumeration and Brainteasers |
+| [All Paths from Source Lead to Destination](../08-graphs/05-cycle-detection-and-bipartite.md#p7-all-paths-from-source-lead-to-destination-leetcode-1059-medium-premium) | [LeetCode 1059](https://leetcode.com/problems/all-paths-from-source-lead-to-destination/) (Premium) | Medium | Cycle Detection and Bipartite Graphs |
 | [Count Visited Nodes in a Directed Graph](../05-core-patterns/03-fast-and-slow-pointers.md#p14-count-visited-nodes-in-a-directed-graph-leetcode-2876-hard) | [LeetCode 2876](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) | Hard | Fast and Slow Pointers |
+| [Find the Negative Cycle Itself](../08-graphs/09-bellman-ford-and-spfa.md#p5-find-the-negative-cycle-itself-classic-hard) | Classic | Hard | Bellman-Ford and SPFA |
+
+## Bipartite check
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Is Graph Bipartite](../08-graphs/05-cycle-detection-and-bipartite.md#p4-is-graph-bipartite-leetcode-785-medium) | [LeetCode 785](https://leetcode.com/problems/is-graph-bipartite/) | Medium | Cycle Detection and Bipartite Graphs |
+| [Possible Bipartition](../08-graphs/05-cycle-detection-and-bipartite.md#p5-possible-bipartition-leetcode-886-medium) | [LeetCode 886](https://leetcode.com/problems/possible-bipartition/) | Medium | Cycle Detection and Bipartite Graphs |
+| [Divide Nodes Into the Maximum Number of Groups](../08-graphs/05-cycle-detection-and-bipartite.md#p9-divide-nodes-into-the-maximum-number-of-groups-leetcode-2493-hard) | [LeetCode 2493](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) | Hard | Cycle Detection and Bipartite Graphs |
 
 ## Dijkstra
 
@@ -335,18 +1472,166 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Number of Ways to Arrive at Destination](../08-graphs/08-dijkstra.md#p7-number-of-ways-to-arrive-at-destination-leetcode-1976-medium) | [LeetCode 1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) | Medium | Dijkstra's Algorithm |
 | [Find the Safest Path in a Grid](../08-graphs/08-dijkstra.md#p6-find-the-safest-path-in-a-grid-leetcode-2812-medium) | [LeetCode 2812](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) | Medium | Dijkstra's Algorithm |
 | [Recover the Shortest Path With a Parent Array](../08-graphs/08-dijkstra.md#p2-recover-the-shortest-path-with-a-parent-array-classic-medium) | Classic | Medium | Dijkstra's Algorithm |
+| [Trapping Rain Water II](../08-graphs/18-graph-modeling-tricks.md#p2-trapping-rain-water-ii-leetcode-407-hard) | [LeetCode 407](https://leetcode.com/problems/trapping-rain-water-ii/) | Hard | Graph Modeling Tricks |
 | [Swim in Rising Water](../08-graphs/08-dijkstra.md#p9-swim-in-rising-water-leetcode-778-hard) | [LeetCode 778](https://leetcode.com/problems/swim-in-rising-water/) | Hard | Dijkstra's Algorithm |
 | [Reachable Nodes In Subdivided Graph](../08-graphs/08-dijkstra.md#p11-reachable-nodes-in-subdivided-graph-leetcode-882-hard) | [LeetCode 882](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/) | Hard | Dijkstra's Algorithm |
 | [Minimum Cost to Reach Destination in Time](../08-graphs/08-dijkstra.md#p12-minimum-cost-to-reach-destination-in-time-leetcode-1928-hard) | [LeetCode 1928](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) | Hard | Dijkstra's Algorithm |
 | [Second Minimum Time to Reach Destination](../08-graphs/08-dijkstra.md#p14-second-minimum-time-to-reach-destination-leetcode-2045-hard) | [LeetCode 2045](https://leetcode.com/problems/second-minimum-time-to-reach-destination/) | Hard | Dijkstra's Algorithm |
 | [Minimum Weighted Subgraph With the Required Paths](../08-graphs/08-dijkstra.md#p10-minimum-weighted-subgraph-with-the-required-paths-leetcode-2203-hard) | [LeetCode 2203](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) | Hard | Dijkstra's Algorithm |
 | [Minimum Time to Visit a Cell In a Grid](../08-graphs/08-dijkstra.md#p13-minimum-time-to-visit-a-cell-in-a-grid-leetcode-2577-hard) | [LeetCode 2577](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) | Hard | Dijkstra's Algorithm |
+| [Johnson's algorithm](../08-graphs/10-floyd-warshall-and-all-pairs.md#p7-johnsons-algorithm-classic-advanced) | Classic | Advanced | Floyd-Warshall and All-Pairs Paths |
 
 ## A* search
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [A* Search on a Grid](../08-graphs/08-dijkstra.md#p8-a-search-on-a-grid-classic-medium) | Classic | Medium | Dijkstra's Algorithm |
+
+## Bellman-Ford
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Cheapest Flights Within K Stops](../08-graphs/09-bellman-ford-and-spfa.md#p2-cheapest-flights-within-k-stops-leetcode-787-medium) | [LeetCode 787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | Bellman-Ford and SPFA |
+| [Bellman-Ford With Negative Cycle Detection](../08-graphs/09-bellman-ford-and-spfa.md#p1-bellman-ford-with-negative-cycle-detection-classic-medium) | Classic | Medium | Bellman-Ford and SPFA |
+| [Currency Arbitrage Detection](../08-graphs/09-bellman-ford-and-spfa.md#p4-currency-arbitrage-detection-classic-medium) | Classic | Medium | Bellman-Ford and SPFA |
+| [SPFA](../08-graphs/09-bellman-ford-and-spfa.md#p3-spfa-classic-medium) | Classic | Medium | Bellman-Ford and SPFA |
+| [Find the Negative Cycle Itself](../08-graphs/09-bellman-ford-and-spfa.md#p5-find-the-negative-cycle-itself-classic-hard) | Classic | Hard | Bellman-Ford and SPFA |
+| [Johnson's algorithm](../08-graphs/10-floyd-warshall-and-all-pairs.md#p7-johnsons-algorithm-classic-advanced) | Classic | Advanced | Floyd-Warshall and All-Pairs Paths |
+
+## Floyd-Warshall
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Transitive closure](../08-graphs/10-floyd-warshall-and-all-pairs.md#p1-transitive-closure-classic-easy) | Classic | Easy | Floyd-Warshall and All-Pairs Paths |
+| [Find the City With the Smallest Number of Neighbors at a Threshold Distance](../08-graphs/10-floyd-warshall-and-all-pairs.md#p3-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance-leetcode-1334-medium) | [LeetCode 1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Medium | Floyd-Warshall and All-Pairs Paths |
+| [Course Schedule IV](../08-graphs/10-floyd-warshall-and-all-pairs.md#p2-course-schedule-iv-leetcode-1462-medium) | [LeetCode 1462](https://leetcode.com/problems/course-schedule-iv/) | Medium | Floyd-Warshall and All-Pairs Paths |
+| [Minimum Cost to Convert String I](../08-graphs/10-floyd-warshall-and-all-pairs.md#p4-minimum-cost-to-convert-string-i-leetcode-2976-medium) | [LeetCode 2976](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) | Medium | Floyd-Warshall and All-Pairs Paths |
+| [Floyd-Warshall with path reconstruction](../08-graphs/10-floyd-warshall-and-all-pairs.md#p5-floyd-warshall-with-path-reconstruction-classic-medium) | Classic | Medium | Floyd-Warshall and All-Pairs Paths |
+| [Design Graph With Shortest Path Calculator](../08-graphs/18-graph-modeling-tricks.md#p1-design-graph-with-shortest-path-calculator-leetcode-2642-hard) | [LeetCode 2642](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) | Hard | Graph Modeling Tricks |
+| [Minimum Cost to Convert String II](../08-graphs/10-floyd-warshall-and-all-pairs.md#p6-minimum-cost-to-convert-string-ii-leetcode-2977-hard) | [LeetCode 2977](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) | Hard | Floyd-Warshall and All-Pairs Paths |
+
+## Minimum spanning tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Connecting Cities With Minimum Cost](../08-graphs/11-minimum-spanning-tree.md#p3-connecting-cities-with-minimum-cost-leetcode-1135-medium-premium) | [LeetCode 1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) (Premium) | Medium | Minimum Spanning Trees |
+| [Min Cost to Connect All Points](../08-graphs/11-minimum-spanning-tree.md#p4-min-cost-to-connect-all-points-leetcode-1584-medium) | [LeetCode 1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | Minimum Spanning Trees |
+| [Kruskal's algorithm](../08-graphs/11-minimum-spanning-tree.md#p1-kruskals-algorithm-classic-medium) | Classic | Medium | Minimum Spanning Trees |
+| [Prim's algorithm](../08-graphs/11-minimum-spanning-tree.md#p2-prims-algorithm-classic-medium) | Classic | Medium | Minimum Spanning Trees |
+| [Optimize Water Distribution in a Village](../08-graphs/11-minimum-spanning-tree.md#p5-optimize-water-distribution-in-a-village-leetcode-1168-hard-premium) | [LeetCode 1168](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) (Premium) | Hard | Minimum Spanning Trees |
+| [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](../08-graphs/11-minimum-spanning-tree.md#p7-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree-leetcode-1489-hard) | [LeetCode 1489](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) | Hard | Minimum Spanning Trees |
+| [Boruvka's algorithm](../08-graphs/11-minimum-spanning-tree.md#p6-boruvkas-algorithm-classic-hard) | Classic | Hard | Minimum Spanning Trees |
+| [Metric TSP with an MST](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p5-metric-tsp-with-an-mst-classic-hard) | Classic | Hard | NP-Hard Problems and Approximation |
+
+## Strongly connected components
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Kosaraju's algorithm](../08-graphs/12-strongly-connected-components.md#p1-kosarajus-algorithm-classic-medium) | Classic | Medium | Strongly Connected Components |
+| [2-SAT with Tarjan or Kosaraju](../08-graphs/17-two-sat.md#p1-2-sat-with-tarjan-or-kosaraju-classic-hard) | Classic | Hard | 2-SAT |
+| [Assign a binary choice to each team with conflicts](../08-graphs/17-two-sat.md#p2-assign-a-binary-choice-to-each-team-with-conflicts-classic-hard) | Classic | Hard | 2-SAT |
+| [Minimum edges to add to make a graph strongly connected](../08-graphs/12-strongly-connected-components.md#p4-minimum-edges-to-add-to-make-a-graph-strongly-connected-classic-hard) | Classic | Hard | Strongly Connected Components |
+| [Tarjan's SCC algorithm](../08-graphs/12-strongly-connected-components.md#p2-tarjans-scc-algorithm-classic-hard) | Classic | Hard | Strongly Connected Components |
+
+## Bridges and articulation points
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Critical Connections in a Network](../08-graphs/13-bridges-and-articulation-points.md#p1-critical-connections-in-a-network-leetcode-1192-hard) | [LeetCode 1192](https://leetcode.com/problems/critical-connections-in-a-network/) | Hard | Bridges and Articulation Points |
+| [Minimum Number of Days to Disconnect Island](../08-graphs/13-bridges-and-articulation-points.md#p3-minimum-number-of-days-to-disconnect-island-leetcode-1568-hard) | [LeetCode 1568](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) | Hard | Bridges and Articulation Points |
+| [Articulation points](../08-graphs/13-bridges-and-articulation-points.md#p2-articulation-points-classic-hard) | Classic | Hard | Bridges and Articulation Points |
+| [Biconnected components](../08-graphs/13-bridges-and-articulation-points.md#p4-biconnected-components-classic-advanced) | Classic | Advanced | Bridges and Articulation Points |
+
+## Euler path
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Check for an Euler path or circuit](../08-graphs/14-euler-and-hamiltonian-paths.md#p1-check-for-an-euler-path-or-circuit-classic-medium) | Classic | Medium | Euler and Hamiltonian Paths |
+| [Reconstruct Itinerary](../08-graphs/14-euler-and-hamiltonian-paths.md#p2-reconstruct-itinerary-leetcode-332-hard) | [LeetCode 332](https://leetcode.com/problems/reconstruct-itinerary/) | Hard | Euler and Hamiltonian Paths |
+| [Cracking the Safe](../08-graphs/14-euler-and-hamiltonian-paths.md#p4-cracking-the-safe-leetcode-753-hard) | [LeetCode 753](https://leetcode.com/problems/cracking-the-safe/) | Hard | Euler and Hamiltonian Paths |
+| [Valid Arrangement of Pairs](../08-graphs/14-euler-and-hamiltonian-paths.md#p3-valid-arrangement-of-pairs-leetcode-2097-hard) | [LeetCode 2097](https://leetcode.com/problems/valid-arrangement-of-pairs/) | Hard | Euler and Hamiltonian Paths |
+
+## Network flow
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Edmonds-Karp](../08-graphs/15-network-flow.md#p2-edmonds-karp-classic-medium) | Classic | Medium | Network Flow |
+| [Ford-Fulkerson with DFS](../08-graphs/15-network-flow.md#p1-ford-fulkerson-with-dfs-classic-medium) | Classic | Medium | Network Flow |
+| [Dinic's algorithm](../08-graphs/15-network-flow.md#p4-dinics-algorithm-classic-hard) | Classic | Hard | Network Flow |
+| [Max-flow min-cut: find the cut](../08-graphs/15-network-flow.md#p3-max-flow-min-cut-find-the-cut-classic-hard) | Classic | Hard | Network Flow |
+| [Project selection](../08-graphs/15-network-flow.md#p5-project-selection-classic-hard) | Classic | Hard | Network Flow |
+| [Min-cost max-flow](../08-graphs/15-network-flow.md#p6-min-cost-max-flow-classic-advanced) | Classic | Advanced | Network Flow |
+
+## Bipartite matching
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Number of Accepted Invitations](../08-graphs/16-bipartite-matching.md#p2-maximum-number-of-accepted-invitations-leetcode-1820-medium-premium) | [LeetCode 1820](https://leetcode.com/problems/maximum-number-of-accepted-invitations/) (Premium) | Medium | Bipartite Matching |
+| [Kuhn's algorithm](../08-graphs/16-bipartite-matching.md#p1-kuhns-algorithm-classic-medium) | Classic | Medium | Bipartite Matching |
+| [Hopcroft-Karp](../08-graphs/16-bipartite-matching.md#p6-hopcroft-karp-classic-hard) | Classic | Hard | Bipartite Matching |
+| [Hungarian algorithm](../08-graphs/16-bipartite-matching.md#p7-hungarian-algorithm-classic-advanced) | Classic | Advanced | Bipartite Matching |
+
+## 2-SAT
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [2-SAT with Tarjan or Kosaraju](../08-graphs/17-two-sat.md#p1-2-sat-with-tarjan-or-kosaraju-classic-hard) | Classic | Hard | 2-SAT |
+| [Assign a binary choice to each team with conflicts](../08-graphs/17-two-sat.md#p2-assign-a-binary-choice-to-each-team-with-conflicts-classic-hard) | Classic | Hard | 2-SAT |
+
+## 1D DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Climbing Stairs](../09-dynamic-programming/02-one-dimensional-dp.md#p1-climbing-stairs-leetcode-70-easy) | [LeetCode 70](https://leetcode.com/problems/climbing-stairs/) | Easy | 1D Dynamic Programming |
+| [Counting Bits](../05-core-patterns/17-bit-manipulation.md#p5-counting-bits-leetcode-338-easy) | [LeetCode 338](https://leetcode.com/problems/counting-bits/) | Easy | Bit Manipulation |
+| [Fibonacci Number](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p6-fibonacci-number-leetcode-509-easy) | [LeetCode 509](https://leetcode.com/problems/fibonacci-number/) | Easy | Recursion From Zero |
+| [Min Cost Climbing Stairs](../09-dynamic-programming/02-one-dimensional-dp.md#p3-min-cost-climbing-stairs-leetcode-746-easy) | [LeetCode 746](https://leetcode.com/problems/min-cost-climbing-stairs/) | Easy | 1D Dynamic Programming |
+| [N-th Tribonacci Number](../09-dynamic-programming/02-one-dimensional-dp.md#p2-n-th-tribonacci-number-leetcode-1137-easy) | [LeetCode 1137](https://leetcode.com/problems/n-th-tribonacci-number/) | Easy | 1D Dynamic Programming |
+| [Maximum Repeating Substring](../10-string-algorithms/02-kmp.md#p2-maximum-repeating-substring-leetcode-1668-easy) | [LeetCode 1668](https://leetcode.com/problems/maximum-repeating-substring/) | Easy | KMP String Matching |
+| [Fibonacci in four ways](../09-dynamic-programming/01-dp-from-zero.md#p1-fibonacci-in-four-ways-classic-easy) | Classic | Easy | Dynamic Programming From Zero |
+| [Decode Ways](../09-dynamic-programming/02-one-dimensional-dp.md#p7-decode-ways-leetcode-91-medium) | [LeetCode 91](https://leetcode.com/problems/decode-ways/) | Medium | 1D Dynamic Programming |
+| [Word Break](../09-dynamic-programming/02-one-dimensional-dp.md#p10-word-break-leetcode-139-medium) | [LeetCode 139](https://leetcode.com/problems/word-break/) | Medium | 1D Dynamic Programming |
+| [House Robber](../09-dynamic-programming/02-one-dimensional-dp.md#p4-house-robber-leetcode-198-medium) | [LeetCode 198](https://leetcode.com/problems/house-robber/) | Medium | 1D Dynamic Programming |
+| [House Robber II](../09-dynamic-programming/02-one-dimensional-dp.md#p5-house-robber-ii-leetcode-213-medium) | [LeetCode 213](https://leetcode.com/problems/house-robber-ii/) | Medium | 1D Dynamic Programming |
+| [Perfect Squares](../09-dynamic-programming/02-one-dimensional-dp.md#p9-perfect-squares-leetcode-279-medium) | [LeetCode 279](https://leetcode.com/problems/perfect-squares/) | Medium | 1D Dynamic Programming |
+| [Integer Break](../09-dynamic-programming/02-one-dimensional-dp.md#p8-integer-break-leetcode-343-medium) | [LeetCode 343](https://leetcode.com/problems/integer-break/) | Medium | 1D Dynamic Programming |
+| [Delete and Earn](../09-dynamic-programming/02-one-dimensional-dp.md#p6-delete-and-earn-leetcode-740-medium) | [LeetCode 740](https://leetcode.com/problems/delete-and-earn/) | Medium | 1D Dynamic Programming |
+| [Domino and Tromino Tiling](../09-dynamic-programming/02-one-dimensional-dp.md#p14-domino-and-tromino-tiling-leetcode-790-medium) | [LeetCode 790](https://leetcode.com/problems/domino-and-tromino-tiling/) | Medium | 1D Dynamic Programming |
+| [Partition Array for Maximum Sum](../09-dynamic-programming/02-one-dimensional-dp.md#p11-partition-array-for-maximum-sum-leetcode-1043-medium) | [LeetCode 1043](https://leetcode.com/problems/partition-array-for-maximum-sum/) | Medium | 1D Dynamic Programming |
+| [Egg Drop With 2 Eggs and N Floors](../09-dynamic-programming/16-dp-state-design-tricks.md#p1-egg-drop-with-2-eggs-and-n-floors-leetcode-1884-medium) | [LeetCode 1884](https://leetcode.com/problems/egg-drop-with-2-eggs-and-n-floors/) | Medium | DP State Design Tricks |
+| [Solving Questions With Brainpower](../09-dynamic-programming/02-one-dimensional-dp.md#p13-solving-questions-with-brainpower-leetcode-2140-medium) | [LeetCode 2140](https://leetcode.com/problems/solving-questions-with-brainpower/) | Medium | 1D Dynamic Programming |
+| [Grundy numbers for a subtraction game](../11-math-geometry-games/08-game-theory.md#p4-grundy-numbers-for-a-subtraction-game-classic-medium) | Classic | Medium | Game Theory |
+| [Minimum steps to reduce a number to one](../09-dynamic-programming/01-dp-from-zero.md#p2-minimum-steps-to-reduce-a-number-to-one-classic-medium) | Classic | Medium | Dynamic Programming From Zero |
+| [Word Wrap](../09-dynamic-programming/02-one-dimensional-dp.md#p12-word-wrap-classic-medium) | Classic | Medium | 1D Dynamic Programming |
+| [Word Break II](../09-dynamic-programming/02-one-dimensional-dp.md#p17-word-break-ii-leetcode-140-hard) | [LeetCode 140](https://leetcode.com/problems/word-break-ii/) | Hard | 1D Dynamic Programming |
+| [Frog Jump](../09-dynamic-programming/01-dp-from-zero.md#p5-frog-jump-leetcode-403-hard) | [LeetCode 403](https://leetcode.com/problems/frog-jump/) | Hard | Dynamic Programming From Zero |
+| [Concatenated Words](../07-trees/13-trie.md#p11-concatenated-words-leetcode-472-hard) | [LeetCode 472](https://leetcode.com/problems/concatenated-words/) | Hard | Trie (Prefix Tree) |
+| [Maximum Profit in Job Scheduling](../09-dynamic-programming/02-one-dimensional-dp.md#p15-maximum-profit-in-job-scheduling-leetcode-1235-hard) | [LeetCode 1235](https://leetcode.com/problems/maximum-profit-in-job-scheduling/) | Hard | 1D Dynamic Programming |
+| [Minimum Difficulty of a Job Schedule](../09-dynamic-programming/02-one-dimensional-dp.md#p18-minimum-difficulty-of-a-job-schedule-leetcode-1335-hard) | [LeetCode 1335](https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/) | Hard | 1D Dynamic Programming |
+| [Stone Game III](../11-math-geometry-games/08-game-theory.md#p8-stone-game-iii-leetcode-1406-hard) | [LeetCode 1406](https://leetcode.com/problems/stone-game-iii/) | Hard | Game Theory |
+| [Stone Game IV](../11-math-geometry-games/08-game-theory.md#p7-stone-game-iv-leetcode-1510-hard) | [LeetCode 1510](https://leetcode.com/problems/stone-game-iv/) | Hard | Game Theory |
+| [Minimum Cost to Split an Array](../09-dynamic-programming/02-one-dimensional-dp.md#p16-minimum-cost-to-split-an-array-leetcode-2547-hard) | [LeetCode 2547](https://leetcode.com/problems/minimum-cost-to-split-an-array/) | Hard | 1D Dynamic Programming |
+| [Minimum Cost to Convert String II](../08-graphs/10-floyd-warshall-and-all-pairs.md#p6-minimum-cost-to-convert-string-ii-leetcode-2977-hard) | [LeetCode 2977](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) | Hard | Floyd-Warshall and All-Pairs Paths |
+| [Construct String with Minimum Cost](../10-string-algorithms/05-aho-corasick.md#p4-construct-string-with-minimum-cost-leetcode-3213-hard) | [LeetCode 3213](https://leetcode.com/problems/construct-string-with-minimum-cost/) | Hard | Aho-Corasick |
+
+## Grid DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Unique Paths](../09-dynamic-programming/03-grid-dp.md#p1-unique-paths-leetcode-62-medium) | [LeetCode 62](https://leetcode.com/problems/unique-paths/) | Medium | Grid DP |
+| [Unique Paths II](../09-dynamic-programming/03-grid-dp.md#p2-unique-paths-ii-leetcode-63-medium) | [LeetCode 63](https://leetcode.com/problems/unique-paths-ii/) | Medium | Grid DP |
+| [Minimum Path Sum](../09-dynamic-programming/03-grid-dp.md#p3-minimum-path-sum-leetcode-64-medium) | [LeetCode 64](https://leetcode.com/problems/minimum-path-sum/) | Medium | Grid DP |
+| [Interleaving String](../09-dynamic-programming/07-lcs-and-edit-distance.md#p8-interleaving-string-leetcode-97-medium) | [LeetCode 97](https://leetcode.com/problems/interleaving-string/) | Medium | LCS and Edit Distance |
+| [Triangle](../09-dynamic-programming/03-grid-dp.md#p4-triangle-leetcode-120-medium) | [LeetCode 120](https://leetcode.com/problems/triangle/) | Medium | Grid DP |
+| [Maximal Square](../09-dynamic-programming/03-grid-dp.md#p6-maximal-square-leetcode-221-medium) | [LeetCode 221](https://leetcode.com/problems/maximal-square/) | Medium | Grid DP |
+| [Out of Boundary Paths](../09-dynamic-programming/14-counting-and-probability-dp.md#p2-out-of-boundary-paths-leetcode-576-medium) | [LeetCode 576](https://leetcode.com/problems/out-of-boundary-paths/) | Medium | Counting and Probability DP |
+| [Minimum Falling Path Sum](../09-dynamic-programming/03-grid-dp.md#p5-minimum-falling-path-sum-leetcode-931-medium) | [LeetCode 931](https://leetcode.com/problems/minimum-falling-path-sum/) | Medium | Grid DP |
+| [Count Square Submatrices with All Ones](../09-dynamic-programming/03-grid-dp.md#p7-count-square-submatrices-with-all-ones-leetcode-1277-medium) | [LeetCode 1277](https://leetcode.com/problems/count-square-submatrices-with-all-ones/) | Medium | Grid DP |
+| [Maximum Number of Points with Cost](../09-dynamic-programming/03-grid-dp.md#p8-maximum-number-of-points-with-cost-leetcode-1937-medium) | [LeetCode 1937](https://leetcode.com/problems/maximum-number-of-points-with-cost/) | Medium | Grid DP |
+| [Print the actual path from a DP table](../09-dynamic-programming/01-dp-from-zero.md#p3-print-the-actual-path-from-a-dp-table-classic-medium) | Classic | Medium | Dynamic Programming From Zero |
+| [Dungeon Game](../09-dynamic-programming/03-grid-dp.md#p9-dungeon-game-leetcode-174-hard) | [LeetCode 174](https://leetcode.com/problems/dungeon-game/) | Hard | Grid DP |
+| [Cherry Pickup](../09-dynamic-programming/03-grid-dp.md#p11-cherry-pickup-leetcode-741-hard) | [LeetCode 741](https://leetcode.com/problems/cherry-pickup/) | Hard | Grid DP |
+| [Cherry Pickup II](../09-dynamic-programming/03-grid-dp.md#p10-cherry-pickup-ii-leetcode-1463-hard) | [LeetCode 1463](https://leetcode.com/problems/cherry-pickup-ii/) | Hard | Grid DP |
 
 ## 0/1 knapsack
 
@@ -359,28 +1644,537 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Target Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p6-target-sum-leetcode-494-medium) | [LeetCode 494](https://leetcode.com/problems/target-sum/) | Medium | 0/1 Knapsack |
 | [Last Stone Weight II](../09-dynamic-programming/04-zero-one-knapsack.md#p5-last-stone-weight-ii-leetcode-1049-medium) | [LeetCode 1049](https://leetcode.com/problems/last-stone-weight-ii/) | Medium | 0/1 Knapsack |
 | [Length of the Longest Subsequence That Sums to Target](../09-dynamic-programming/04-zero-one-knapsack.md#p7-length-of-the-longest-subsequence-that-sums-to-target-leetcode-2915-medium) | [LeetCode 2915](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/) | Medium | 0/1 Knapsack |
+| [Bounded Knapsack With Binary Splitting](../09-dynamic-programming/05-unbounded-knapsack.md#p7-bounded-knapsack-with-binary-splitting-classic-medium) | Classic | Medium | Unbounded Knapsack |
 | [Count Subsets With a Given Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p3-count-subsets-with-a-given-sum-classic-medium) | Classic | Medium | 0/1 Knapsack |
 | [Knapsack With a Huge Capacity](../09-dynamic-programming/04-zero-one-knapsack.md#p10-knapsack-with-a-huge-capacity-classic-medium) | Classic | Medium | 0/1 Knapsack |
 | [Recover the Chosen Items](../09-dynamic-programming/04-zero-one-knapsack.md#p8-recover-the-chosen-items-classic-medium) | Classic | Medium | 0/1 Knapsack |
 | [Profitable Schemes](../09-dynamic-programming/04-zero-one-knapsack.md#p12-profitable-schemes-leetcode-879-hard) | [LeetCode 879](https://leetcode.com/problems/profitable-schemes/) | Hard | 0/1 Knapsack |
 | [Tallest Billboard](../09-dynamic-programming/04-zero-one-knapsack.md#p15-tallest-billboard-leetcode-956-hard) | [LeetCode 956](https://leetcode.com/problems/tallest-billboard/) | Hard | 0/1 Knapsack |
+| [Minimum Skips to Arrive at Meeting On Time](../09-dynamic-programming/16-dp-state-design-tricks.md#p3-minimum-skips-to-arrive-at-meeting-on-time-leetcode-1883-hard) | [LeetCode 1883](https://leetcode.com/problems/minimum-skips-to-arrive-at-meeting-on-time/) | Hard | DP State Design Tricks |
 | [Maximum Value of K Coins From Piles](../09-dynamic-programming/04-zero-one-knapsack.md#p11-maximum-value-of-k-coins-from-piles-leetcode-2218-hard) | [LeetCode 2218](https://leetcode.com/problems/maximum-value-of-k-coins-from-piles/) | Hard | 0/1 Knapsack |
 | [Painting the Walls](../09-dynamic-programming/04-zero-one-knapsack.md#p13-painting-the-walls-leetcode-2742-hard) | [LeetCode 2742](https://leetcode.com/problems/painting-the-walls/) | Hard | 0/1 Knapsack |
 | [Maximum Total Reward Using Operations II](../09-dynamic-programming/04-zero-one-knapsack.md#p14-maximum-total-reward-using-operations-ii-leetcode-3181-hard) | [LeetCode 3181](https://leetcode.com/problems/maximum-total-reward-using-operations-ii/) | Hard | 0/1 Knapsack |
+| [Tree knapsack: pick k connected nodes for the maximum value](../09-dynamic-programming/11-tree-dp.md#p7-tree-knapsack-pick-k-connected-nodes-for-the-maximum-value-classic-advanced) | Classic | Advanced | Tree DP |
+
+## Unbounded knapsack
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Unbounded Knapsack](../09-dynamic-programming/05-unbounded-knapsack.md#p1-unbounded-knapsack-classic-easy) | Classic | Easy | Unbounded Knapsack |
+| [Coin Change](../09-dynamic-programming/05-unbounded-knapsack.md#p3-coin-change-leetcode-322-medium) | [LeetCode 322](https://leetcode.com/problems/coin-change/) | Medium | Unbounded Knapsack |
+| [Combination Sum IV](../09-dynamic-programming/05-unbounded-knapsack.md#p5-combination-sum-iv-leetcode-377-medium) | [LeetCode 377](https://leetcode.com/problems/combination-sum-iv/) | Medium | Unbounded Knapsack |
+| [Coin Change II](../09-dynamic-programming/05-unbounded-knapsack.md#p4-coin-change-ii-leetcode-518-medium) | [LeetCode 518](https://leetcode.com/problems/coin-change-ii/) | Medium | Unbounded Knapsack |
+| [Minimum Cost For Tickets](../09-dynamic-programming/05-unbounded-knapsack.md#p6-minimum-cost-for-tickets-leetcode-983-medium) | [LeetCode 983](https://leetcode.com/problems/minimum-cost-for-tickets/) | Medium | Unbounded Knapsack |
+| [Rod Cutting](../09-dynamic-programming/05-unbounded-knapsack.md#p2-rod-cutting-classic-medium) | Classic | Medium | Unbounded Knapsack |
+| [Form Largest Integer With Digits That Add up to Target](../09-dynamic-programming/05-unbounded-knapsack.md#p8-form-largest-integer-with-digits-that-add-up-to-target-leetcode-1449-hard) | [LeetCode 1449](https://leetcode.com/problems/form-largest-integer-with-digits-that-add-up-to-target/) | Hard | Unbounded Knapsack |
+
+## LIS DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Longest Increasing Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p1-longest-increasing-subsequence-leetcode-300-medium) | [LeetCode 300](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Increasing Triplet Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p2-increasing-triplet-subsequence-leetcode-334-medium) | [LeetCode 334](https://leetcode.com/problems/increasing-triplet-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Largest Divisible Subset](../09-dynamic-programming/06-longest-increasing-subsequence.md#p7-largest-divisible-subset-leetcode-368-medium) | [LeetCode 368](https://leetcode.com/problems/largest-divisible-subset/) | Medium | Longest Increasing Subsequence |
+| [Maximum Length of Pair Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p5-maximum-length-of-pair-chain-leetcode-646-medium) | [LeetCode 646](https://leetcode.com/problems/maximum-length-of-pair-chain/) | Medium | Longest Increasing Subsequence |
+| [Number of Longest Increasing Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p9-number-of-longest-increasing-subsequence-leetcode-673-medium) | [LeetCode 673](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Longest Arithmetic Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p8-longest-arithmetic-subsequence-leetcode-1027-medium) | [LeetCode 1027](https://leetcode.com/problems/longest-arithmetic-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Longest String Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p6-longest-string-chain-leetcode-1048-medium) | [LeetCode 1048](https://leetcode.com/problems/longest-string-chain/) | Medium | Longest Increasing Subsequence |
+| [Longest Arithmetic Subsequence of Given Difference](../09-dynamic-programming/06-longest-increasing-subsequence.md#p3-longest-arithmetic-subsequence-of-given-difference-leetcode-1218-medium) | [LeetCode 1218](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/) | Medium | Longest Increasing Subsequence |
+| [Russian Doll Envelopes](../09-dynamic-programming/06-longest-increasing-subsequence.md#p12-russian-doll-envelopes-leetcode-354-hard) | [LeetCode 354](https://leetcode.com/problems/russian-doll-envelopes/) | Hard | Longest Increasing Subsequence |
+| [Minimum Number of Removals to Make Mountain Array](../09-dynamic-programming/06-longest-increasing-subsequence.md#p11-minimum-number-of-removals-to-make-mountain-array-leetcode-1671-hard) | [LeetCode 1671](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/) | Hard | Longest Increasing Subsequence |
+| [Minimum Operations to Make a Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p13-minimum-operations-to-make-a-subsequence-leetcode-1713-hard) | [LeetCode 1713](https://leetcode.com/problems/minimum-operations-to-make-a-subsequence/) | Hard | Longest Increasing Subsequence |
+| [Find the Longest Valid Obstacle Course at Each Position](../09-dynamic-programming/06-longest-increasing-subsequence.md#p10-find-the-longest-valid-obstacle-course-at-each-position-leetcode-1964-hard) | [LeetCode 1964](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/) | Hard | Longest Increasing Subsequence |
+
+## LCS DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Edit Distance](../09-dynamic-programming/07-lcs-and-edit-distance.md#p7-edit-distance-leetcode-72-medium) | [LeetCode 72](https://leetcode.com/problems/edit-distance/) | Medium | LCS and Edit Distance |
+| [Interleaving String](../09-dynamic-programming/07-lcs-and-edit-distance.md#p8-interleaving-string-leetcode-97-medium) | [LeetCode 97](https://leetcode.com/problems/interleaving-string/) | Medium | LCS and Edit Distance |
+| [Delete Operation for Two Strings](../09-dynamic-programming/07-lcs-and-edit-distance.md#p4-delete-operation-for-two-strings-leetcode-583-medium) | [LeetCode 583](https://leetcode.com/problems/delete-operation-for-two-strings/) | Medium | LCS and Edit Distance |
+| [Minimum ASCII Delete Sum for Two Strings](../09-dynamic-programming/07-lcs-and-edit-distance.md#p6-minimum-ascii-delete-sum-for-two-strings-leetcode-712-medium) | [LeetCode 712](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/) | Medium | LCS and Edit Distance |
+| [Maximum Length of Repeated Subarray](../09-dynamic-programming/07-lcs-and-edit-distance.md#p2-maximum-length-of-repeated-subarray-leetcode-718-medium) | [LeetCode 718](https://leetcode.com/problems/maximum-length-of-repeated-subarray/) | Medium | LCS and Edit Distance |
+| [Uncrossed Lines](../09-dynamic-programming/07-lcs-and-edit-distance.md#p3-uncrossed-lines-leetcode-1035-medium) | [LeetCode 1035](https://leetcode.com/problems/uncrossed-lines/) | Medium | LCS and Edit Distance |
+| [Longest Common Subsequence](../09-dynamic-programming/07-lcs-and-edit-distance.md#p1-longest-common-subsequence-leetcode-1143-medium) | [LeetCode 1143](https://leetcode.com/problems/longest-common-subsequence/) | Medium | LCS and Edit Distance |
+| [Longest repeating subsequence](../09-dynamic-programming/07-lcs-and-edit-distance.md#p5-longest-repeating-subsequence-classic-medium) | Classic | Medium | LCS and Edit Distance |
+| [Regular Expression Matching](../09-dynamic-programming/07-lcs-and-edit-distance.md#p12-regular-expression-matching-leetcode-10-hard) | [LeetCode 10](https://leetcode.com/problems/regular-expression-matching/) | Hard | LCS and Edit Distance |
+| [Wildcard Matching](../09-dynamic-programming/07-lcs-and-edit-distance.md#p11-wildcard-matching-leetcode-44-hard) | [LeetCode 44](https://leetcode.com/problems/wildcard-matching/) | Hard | LCS and Edit Distance |
+| [Distinct Subsequences](../09-dynamic-programming/07-lcs-and-edit-distance.md#p10-distinct-subsequences-leetcode-115-hard) | [LeetCode 115](https://leetcode.com/problems/distinct-subsequences/) | Hard | LCS and Edit Distance |
+| [Shortest Common Supersequence](../09-dynamic-programming/07-lcs-and-edit-distance.md#p9-shortest-common-supersequence-leetcode-1092-hard) | [LeetCode 1092](https://leetcode.com/problems/shortest-common-supersequence/) | Hard | LCS and Edit Distance |
+
+## Palindrome DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Longest Palindromic Subsequence](../09-dynamic-programming/08-palindrome-dp.md#p1-longest-palindromic-subsequence-leetcode-516-medium) | [LeetCode 516](https://leetcode.com/problems/longest-palindromic-subsequence/) | Medium | Palindrome DP |
+| [Palindrome Partitioning II](../09-dynamic-programming/08-palindrome-dp.md#p3-palindrome-partitioning-ii-leetcode-132-hard) | [LeetCode 132](https://leetcode.com/problems/palindrome-partitioning-ii/) | Hard | Palindrome DP |
+| [Count Different Palindromic Subsequences](../09-dynamic-programming/08-palindrome-dp.md#p5-count-different-palindromic-subsequences-leetcode-730-hard) | [LeetCode 730](https://leetcode.com/problems/count-different-palindromic-subsequences/) | Hard | Palindrome DP |
+| [Palindrome Partitioning III](../09-dynamic-programming/08-palindrome-dp.md#p4-palindrome-partitioning-iii-leetcode-1278-hard) | [LeetCode 1278](https://leetcode.com/problems/palindrome-partitioning-iii/) | Hard | Palindrome DP |
+| [Minimum Insertion Steps to Make a String Palindrome](../09-dynamic-programming/08-palindrome-dp.md#p2-minimum-insertion-steps-to-make-a-string-palindrome-leetcode-1312-hard) | [LeetCode 1312](https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/) | Hard | Palindrome DP |
+
+## Interval DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Guess Number Higher or Lower II](../09-dynamic-programming/09-interval-dp.md#p3-guess-number-higher-or-lower-ii-leetcode-375-medium) | [LeetCode 375](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) | Medium | Interval DP |
+| [Predict the Winner](../11-math-geometry-games/08-game-theory.md#p5-predict-the-winner-leetcode-486-medium) | [LeetCode 486](https://leetcode.com/problems/predict-the-winner/) | Medium | Game Theory |
+| [Minimum Score Triangulation of Polygon](../09-dynamic-programming/09-interval-dp.md#p2-minimum-score-triangulation-of-polygon-leetcode-1039-medium) | [LeetCode 1039](https://leetcode.com/problems/minimum-score-triangulation-of-polygon/) | Medium | Interval DP |
+| [Matrix chain multiplication](../09-dynamic-programming/09-interval-dp.md#p1-matrix-chain-multiplication-classic-medium) | Classic | Medium | Interval DP |
+| [Scramble String](../09-dynamic-programming/09-interval-dp.md#p9-scramble-string-leetcode-87-hard) | [LeetCode 87](https://leetcode.com/problems/scramble-string/) | Hard | Interval DP |
+| [Burst Balloons](../09-dynamic-programming/09-interval-dp.md#p7-burst-balloons-leetcode-312-hard) | [LeetCode 312](https://leetcode.com/problems/burst-balloons/) | Hard | Interval DP |
+| [Remove Boxes](../09-dynamic-programming/09-interval-dp.md#p11-remove-boxes-leetcode-546-hard) | [LeetCode 546](https://leetcode.com/problems/remove-boxes/) | Hard | Interval DP |
+| [Strange Printer](../09-dynamic-programming/09-interval-dp.md#p8-strange-printer-leetcode-664-hard) | [LeetCode 664](https://leetcode.com/problems/strange-printer/) | Hard | Interval DP |
+| [Minimum Cost to Merge Stones](../09-dynamic-programming/09-interval-dp.md#p10-minimum-cost-to-merge-stones-leetcode-1000-hard) | [LeetCode 1000](https://leetcode.com/problems/minimum-cost-to-merge-stones/) | Hard | Interval DP |
+| [Minimum Cost to Cut a Stick](../09-dynamic-programming/09-interval-dp.md#p4-minimum-cost-to-cut-a-stick-leetcode-1547-hard) | [LeetCode 1547](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/) | Hard | Interval DP |
+| [Boolean parenthesization](../09-dynamic-programming/09-interval-dp.md#p6-boolean-parenthesization-classic-hard) | Classic | Hard | Interval DP |
+| [Optimal binary search tree](../09-dynamic-programming/09-interval-dp.md#p5-optimal-binary-search-tree-classic-hard) | Classic | Hard | Interval DP |
+| [Knuth optimization](../09-dynamic-programming/15-dp-optimizations.md#p8-knuth-optimization-classic-advanced) | Classic | Advanced | DP Optimizations |
+
+## State machine DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Paint House](../09-dynamic-programming/10-state-machine-dp.md#p3-paint-house-leetcode-256-medium-premium) | [LeetCode 256](https://leetcode.com/problems/paint-house/) (Premium) | Medium | State Machine DP |
+| [Best Time to Buy and Sell Stock with Cooldown](../09-dynamic-programming/10-state-machine-dp.md#p2-best-time-to-buy-and-sell-stock-with-cooldown-leetcode-309-medium) | [LeetCode 309](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | Medium | State Machine DP |
+| [Wiggle Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p4-wiggle-subsequence-leetcode-376-medium) | [LeetCode 376](https://leetcode.com/problems/wiggle-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Best Time to Buy and Sell Stock with Transaction Fee](../09-dynamic-programming/10-state-machine-dp.md#p1-best-time-to-buy-and-sell-stock-with-transaction-fee-leetcode-714-medium) | [LeetCode 714](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/) | Medium | State Machine DP |
+| [Maximum Alternating Subsequence Sum](../09-dynamic-programming/10-state-machine-dp.md#p4-maximum-alternating-subsequence-sum-leetcode-1911-medium) | [LeetCode 1911](https://leetcode.com/problems/maximum-alternating-subsequence-sum/) | Medium | State Machine DP |
+| [Best Time to Buy and Sell Stock III](../09-dynamic-programming/10-state-machine-dp.md#p5-best-time-to-buy-and-sell-stock-iii-leetcode-123-hard) | [LeetCode 123](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) | Hard | State Machine DP |
+| [Best Time to Buy and Sell Stock IV](../09-dynamic-programming/10-state-machine-dp.md#p6-best-time-to-buy-and-sell-stock-iv-leetcode-188-hard) | [LeetCode 188](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/) | Hard | State Machine DP |
+| [Paint House II](../09-dynamic-programming/10-state-machine-dp.md#p7-paint-house-ii-leetcode-265-hard-premium) | [LeetCode 265](https://leetcode.com/problems/paint-house-ii/) (Premium) | Hard | State Machine DP |
+| [Student Attendance Record II](../09-dynamic-programming/10-state-machine-dp.md#p8-student-attendance-record-ii-leetcode-552-hard) | [LeetCode 552](https://leetcode.com/problems/student-attendance-record-ii/) | Hard | State Machine DP |
+| [Count Vowels Permutation](../09-dynamic-programming/14-counting-and-probability-dp.md#p4-count-vowels-permutation-leetcode-1220-hard) | [LeetCode 1220](https://leetcode.com/problems/count-vowels-permutation/) | Hard | Counting and Probability DP |
+
+## Tree DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Largest BST Subtree](../07-trees/06-bst-from-zero.md#p15-largest-bst-subtree-leetcode-333-medium-premium) | [LeetCode 333](https://leetcode.com/problems/largest-bst-subtree/) (Premium) | Medium | Binary Search Trees From Zero |
+| [House Robber III](../09-dynamic-programming/11-tree-dp.md#p2-house-robber-iii-leetcode-337-medium) | [LeetCode 337](https://leetcode.com/problems/house-robber-iii/) | Medium | Tree DP |
+| [Tree Diameter](../09-dynamic-programming/11-tree-dp.md#p1-tree-diameter-leetcode-1245-medium-premium) | [LeetCode 1245](https://leetcode.com/problems/tree-diameter/) (Premium) | Medium | Tree DP |
+| [Diameter of N-Ary Tree](../07-trees/14-n-ary-trees.md#p7-diameter-of-n-ary-tree-leetcode-1522-medium-premium) | [LeetCode 1522](https://leetcode.com/problems/diameter-of-n-ary-tree/) (Premium) | Medium | N-ary and General Trees |
+| [Binary Tree Cameras](../09-dynamic-programming/11-tree-dp.md#p4-binary-tree-cameras-leetcode-968-hard) | [LeetCode 968](https://leetcode.com/problems/binary-tree-cameras/) | Hard | Tree DP |
+| [Maximum Sum BST in Binary Tree](../07-trees/06-bst-from-zero.md#p16-maximum-sum-bst-in-binary-tree-leetcode-1373-hard) | [LeetCode 1373](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) | Hard | Binary Search Trees From Zero |
+| [Count Ways to Build Rooms in an Ant Colony](../11-math-geometry-games/03-modular-arithmetic.md#p8-count-ways-to-build-rooms-in-an-ant-colony-leetcode-1916-hard) | [LeetCode 1916](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) | Hard | Modular Arithmetic |
+| [Longest Path With Different Adjacent Characters](../09-dynamic-programming/11-tree-dp.md#p3-longest-path-with-different-adjacent-characters-leetcode-2246-hard) | [LeetCode 2246](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) | Hard | Tree DP |
+| [Difference Between Maximum and Minimum Price Sum](../09-dynamic-programming/11-tree-dp.md#p6-difference-between-maximum-and-minimum-price-sum-leetcode-2538-hard) | [LeetCode 2538](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/) | Hard | Tree DP |
+| [Tree knapsack: pick k connected nodes for the maximum value](../09-dynamic-programming/11-tree-dp.md#p7-tree-knapsack-pick-k-connected-nodes-for-the-maximum-value-classic-advanced) | Classic | Advanced | Tree DP |
+
+## Bitmask DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Can I Win](../11-math-geometry-games/08-game-theory.md#p10-can-i-win-leetcode-464-medium) | [LeetCode 464](https://leetcode.com/problems/can-i-win/) | Medium | Game Theory |
+| [Beautiful Arrangement](../09-dynamic-programming/12-bitmask-dp.md#p2-beautiful-arrangement-leetcode-526-medium) | [LeetCode 526](https://leetcode.com/problems/beautiful-arrangement/) | Medium | Bitmask DP |
+| [Partition to K Equal Sum Subsets](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p7-partition-to-k-equal-sum-subsets-leetcode-698-medium) | [LeetCode 698](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) | Medium | Backtracking: Constraint Search |
+| [Campus Bikes II](../08-graphs/16-bipartite-matching.md#p4-campus-bikes-ii-leetcode-1066-medium-premium) | [LeetCode 1066](https://leetcode.com/problems/campus-bikes-ii/) (Premium) | Medium | Bipartite Matching |
+| [Maximum Compatibility Score Sum](../08-graphs/16-bipartite-matching.md#p3-maximum-compatibility-score-sum-leetcode-1947-medium) | [LeetCode 1947](https://leetcode.com/problems/maximum-compatibility-score-sum/) | Medium | Bipartite Matching |
+| [Minimum Number of Work Sessions to Finish the Tasks](../09-dynamic-programming/12-bitmask-dp.md#p3-minimum-number-of-work-sessions-to-finish-the-tasks-leetcode-1986-medium) | [LeetCode 1986](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks/) | Medium | Bitmask DP |
+| [Assign n tasks to n people at minimum cost](../09-dynamic-programming/12-bitmask-dp.md#p1-assign-n-tasks-to-n-people-at-minimum-cost-classic-medium) | Classic | Medium | Bitmask DP |
+| [Stickers to Spell Word](../09-dynamic-programming/12-bitmask-dp.md#p7-stickers-to-spell-word-leetcode-691-hard) | [LeetCode 691](https://leetcode.com/problems/stickers-to-spell-word/) | Hard | Bitmask DP |
+| [Find the Shortest Superstring](../08-graphs/14-euler-and-hamiltonian-paths.md#p6-find-the-shortest-superstring-leetcode-943-hard) | [LeetCode 943](https://leetcode.com/problems/find-the-shortest-superstring/) | Hard | Euler and Hamiltonian Paths |
+| [Smallest Sufficient Team](../09-dynamic-programming/12-bitmask-dp.md#p6-smallest-sufficient-team-leetcode-1125-hard) | [LeetCode 1125](https://leetcode.com/problems/smallest-sufficient-team/) | Hard | Bitmask DP |
+| [Maximum Students Taking Exam](../09-dynamic-programming/12-bitmask-dp.md#p11-maximum-students-taking-exam-leetcode-1349-hard) | [LeetCode 1349](https://leetcode.com/problems/maximum-students-taking-exam/) | Hard | Bitmask DP |
+| [Number of Ways to Wear Different Hats to Each Other](../09-dynamic-programming/12-bitmask-dp.md#p8-number-of-ways-to-wear-different-hats-to-each-other-leetcode-1434-hard) | [LeetCode 1434](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/) | Hard | Bitmask DP |
+| [Parallel Courses II](../09-dynamic-programming/12-bitmask-dp.md#p10-parallel-courses-ii-leetcode-1494-hard) | [LeetCode 1494](https://leetcode.com/problems/parallel-courses-ii/) | Hard | Bitmask DP |
+| [Distribute Repeating Integers](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p6-distribute-repeating-integers-leetcode-1655-hard) | [LeetCode 1655](https://leetcode.com/problems/distribute-repeating-integers/) | Hard | NP-Hard Problems and Approximation |
+| [Find Minimum Time to Finish All Jobs](../09-dynamic-programming/12-bitmask-dp.md#p9-find-minimum-time-to-finish-all-jobs-leetcode-1723-hard) | [LeetCode 1723](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) | Hard | Bitmask DP |
+| [Hamiltonian path with bitmask DP](../08-graphs/14-euler-and-hamiltonian-paths.md#p5-hamiltonian-path-with-bitmask-dp-classic-hard) | Classic | Hard | Euler and Hamiltonian Paths |
+| [Travelling salesman](../09-dynamic-programming/12-bitmask-dp.md#p4-travelling-salesman-classic-hard) | Classic | Hard | Bitmask DP |
+
+## Digit DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count numbers in a range whose digit sum is divisible by k](../09-dynamic-programming/13-digit-dp.md#p2-count-numbers-in-a-range-whose-digit-sum-is-divisible-by-k-classic-medium) | Classic | Medium | Digit DP |
+| [Number of Digit One](../09-dynamic-programming/13-digit-dp.md#p5-number-of-digit-one-leetcode-233-hard) | [LeetCode 233](https://leetcode.com/problems/number-of-digit-one/) | Hard | Digit DP |
+| [Non-negative Integers without Consecutive Ones](../09-dynamic-programming/13-digit-dp.md#p4-non-negative-integers-without-consecutive-ones-leetcode-600-hard) | [LeetCode 600](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Hard | Digit DP |
+| [Numbers At Most N Given Digit Set](../09-dynamic-programming/13-digit-dp.md#p3-numbers-at-most-n-given-digit-set-leetcode-902-hard) | [LeetCode 902](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/) | Hard | Digit DP |
+| [Numbers With Repeated Digits](../09-dynamic-programming/13-digit-dp.md#p7-numbers-with-repeated-digits-leetcode-1012-hard) | [LeetCode 1012](https://leetcode.com/problems/numbers-with-repeated-digits/) | Hard | Digit DP |
+| [Find All Good Strings](../10-string-algorithms/08-finite-automata-and-regex.md#p4-find-all-good-strings-leetcode-1397-hard) | [LeetCode 1397](https://leetcode.com/problems/find-all-good-strings/) | Hard | Finite Automata and Regex |
+| [Count Special Integers](../09-dynamic-programming/13-digit-dp.md#p6-count-special-integers-leetcode-2376-hard) | [LeetCode 2376](https://leetcode.com/problems/count-special-integers/) | Hard | Digit DP |
+| [Count of Integers](../09-dynamic-programming/13-digit-dp.md#p8-count-of-integers-leetcode-2719-hard) | [LeetCode 2719](https://leetcode.com/problems/count-of-integers/) | Hard | Digit DP |
 
 ## Counting DP
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Unique Binary Search Trees](../07-trees/06-bst-from-zero.md#p13-unique-binary-search-trees-leetcode-96-medium) | [LeetCode 96](https://leetcode.com/problems/unique-binary-search-trees/) | Medium | Binary Search Trees From Zero |
 | [Target Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p6-target-sum-leetcode-494-medium) | [LeetCode 494](https://leetcode.com/problems/target-sum/) | Medium | 0/1 Knapsack |
+| [Out of Boundary Paths](../09-dynamic-programming/14-counting-and-probability-dp.md#p2-out-of-boundary-paths-leetcode-576-medium) | [LeetCode 576](https://leetcode.com/problems/out-of-boundary-paths/) | Medium | Counting and Probability DP |
+| [Number of Longest Increasing Subsequence](../09-dynamic-programming/06-longest-increasing-subsequence.md#p9-number-of-longest-increasing-subsequence-leetcode-673-medium) | [LeetCode 673](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) | Medium | Longest Increasing Subsequence |
+| [Knight Dialer](../11-math-geometry-games/05-matrix-exponentiation.md#p3-knight-dialer-leetcode-935-medium) | [LeetCode 935](https://leetcode.com/problems/knight-dialer/) | Medium | Matrix Exponentiation |
+| [Number of Dice Rolls With Target Sum](../09-dynamic-programming/14-counting-and-probability-dp.md#p1-number-of-dice-rolls-with-target-sum-leetcode-1155-medium) | [LeetCode 1155](https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/) | Medium | Counting and Probability DP |
+| [Number of Ways to Reach a Position After Exactly k Steps](../09-dynamic-programming/14-counting-and-probability-dp.md#p3-number-of-ways-to-reach-a-position-after-exactly-k-steps-leetcode-2400-medium) | [LeetCode 2400](https://leetcode.com/problems/number-of-ways-to-reach-a-position-after-exactly-k-steps/) | Medium | Counting and Probability DP |
+| [Catalan numbers](../11-math-geometry-games/04-combinatorics.md#p6-catalan-numbers-classic-medium) | Classic | Medium | Combinatorics |
 | [Count Subsets With a Given Sum](../09-dynamic-programming/04-zero-one-knapsack.md#p3-count-subsets-with-a-given-sum-classic-medium) | Classic | Medium | 0/1 Knapsack |
+| [Derangements](../11-math-geometry-games/04-combinatorics.md#p7-derangements-classic-medium) | Classic | Medium | Combinatorics |
+| [K Inverse Pairs Array](../09-dynamic-programming/14-counting-and-probability-dp.md#p9-k-inverse-pairs-array-leetcode-629-hard) | [LeetCode 629](https://leetcode.com/problems/k-inverse-pairs-array/) | Hard | Counting and Probability DP |
 | [Profitable Schemes](../09-dynamic-programming/04-zero-one-knapsack.md#p12-profitable-schemes-leetcode-879-hard) | [LeetCode 879](https://leetcode.com/problems/profitable-schemes/) | Hard | 0/1 Knapsack |
+| [Valid Permutations for DI Sequence](../09-dynamic-programming/14-counting-and-probability-dp.md#p10-valid-permutations-for-di-sequence-leetcode-903-hard) | [LeetCode 903](https://leetcode.com/problems/valid-permutations-for-di-sequence/) | Hard | Counting and Probability DP |
+| [Distinct Subsequences II](../09-dynamic-programming/14-counting-and-probability-dp.md#p8-distinct-subsequences-ii-leetcode-940-hard) | [LeetCode 940](https://leetcode.com/problems/distinct-subsequences-ii/) | Hard | Counting and Probability DP |
+| [Count Vowels Permutation](../09-dynamic-programming/14-counting-and-probability-dp.md#p4-count-vowels-permutation-leetcode-1220-hard) | [LeetCode 1220](https://leetcode.com/problems/count-vowels-permutation/) | Hard | Counting and Probability DP |
+| [Dice Roll Simulation](../09-dynamic-programming/16-dp-state-design-tricks.md#p2-dice-roll-simulation-leetcode-1223-hard) | [LeetCode 1223](https://leetcode.com/problems/dice-roll-simulation/) | Hard | DP State Design Tricks |
+| [Number of Ways to Stay in the Same Place After Some Steps](../09-dynamic-programming/01-dp-from-zero.md#p4-number-of-ways-to-stay-in-the-same-place-after-some-steps-leetcode-1269-hard) | [LeetCode 1269](https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/) | Hard | Dynamic Programming From Zero |
+| [Number of Ways to Paint N × 3 Grid](../11-math-geometry-games/05-matrix-exponentiation.md#p4-number-of-ways-to-paint-n--3-grid-leetcode-1411-hard) | [LeetCode 1411](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/) | Hard | Matrix Exponentiation |
+| [Number of Ways to Rearrange Sticks With K Sticks Visible](../11-math-geometry-games/04-combinatorics.md#p10-number-of-ways-to-rearrange-sticks-with-k-sticks-visible-leetcode-1866-hard) | [LeetCode 1866](https://leetcode.com/problems/number-of-ways-to-rearrange-sticks-with-k-sticks-visible/) | Hard | Combinatorics |
+| [Number of Ways to Earn Points](../09-dynamic-programming/05-unbounded-knapsack.md#p9-number-of-ways-to-earn-points-leetcode-2585-hard) | [LeetCode 2585](https://leetcode.com/problems/number-of-ways-to-earn-points/) | Hard | Unbounded Knapsack |
+
+## Probability DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Knight Probability in Chessboard](../09-dynamic-programming/14-counting-and-probability-dp.md#p5-knight-probability-in-chessboard-leetcode-688-medium) | [LeetCode 688](https://leetcode.com/problems/knight-probability-in-chessboard/) | Medium | Counting and Probability DP |
+| [Soup Servings](../09-dynamic-programming/14-counting-and-probability-dp.md#p7-soup-servings-leetcode-808-medium) | [LeetCode 808](https://leetcode.com/problems/soup-servings/) | Medium | Counting and Probability DP |
+| [New 21 Game](../09-dynamic-programming/14-counting-and-probability-dp.md#p6-new-21-game-leetcode-837-medium) | [LeetCode 837](https://leetcode.com/problems/new-21-game/) | Medium | Counting and Probability DP |
+
+## DP optimization
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Jump Game VI](../05-core-patterns/13-monotonic-queue.md#p3-jump-game-vi-leetcode-1696-medium) | [LeetCode 1696](https://leetcode.com/problems/jump-game-vi/) | Medium | Monotonic Queue |
+| [Minimum Number of Coins for Fruits](../09-dynamic-programming/15-dp-optimizations.md#p1-minimum-number-of-coins-for-fruits-leetcode-2944-medium) | [LeetCode 2944](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/) | Medium | DP Optimizations |
+| [Super Egg Drop](../09-dynamic-programming/16-dp-state-design-tricks.md#p4-super-egg-drop-leetcode-887-hard) | [LeetCode 887](https://leetcode.com/problems/super-egg-drop/) | Hard | DP State Design Tricks |
+| [Constrained Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p3-constrained-subsequence-sum-leetcode-1425-hard) | [LeetCode 1425](https://leetcode.com/problems/constrained-subsequence-sum/) | Hard | DP Optimizations |
+| [Longest Increasing Subsequence II](../09-dynamic-programming/15-dp-optimizations.md#p4-longest-increasing-subsequence-ii-leetcode-2407-hard) | [LeetCode 2407](https://leetcode.com/problems/longest-increasing-subsequence-ii/) | Hard | DP Optimizations |
+| [Maximum Balanced Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p5-maximum-balanced-subsequence-sum-leetcode-2926-hard) | [LeetCode 2926](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) | Hard | DP Optimizations |
+| [Convex hull trick](../09-dynamic-programming/15-dp-optimizations.md#p6-convex-hull-trick-classic-hard) | Classic | Hard | DP Optimizations |
+| [Divide and conquer optimization](../09-dynamic-programming/15-dp-optimizations.md#p7-divide-and-conquer-optimization-classic-hard) | Classic | Hard | DP Optimizations |
+| [Knuth optimization](../09-dynamic-programming/15-dp-optimizations.md#p8-knuth-optimization-classic-advanced) | Classic | Advanced | DP Optimizations |
+
+## KMP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Find the Index of the First Occurrence in a String](../10-string-algorithms/02-kmp.md#p1-find-the-index-of-the-first-occurrence-in-a-string-leetcode-28-easy) | [LeetCode 28](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) | Easy | KMP String Matching |
+| [Repeated Substring Pattern](../10-string-algorithms/02-kmp.md#p3-repeated-substring-pattern-leetcode-459-easy) | [LeetCode 459](https://leetcode.com/problems/repeated-substring-pattern/) | Easy | KMP String Matching |
+| [Maximum Repeating Substring](../10-string-algorithms/02-kmp.md#p2-maximum-repeating-substring-leetcode-1668-easy) | [LeetCode 1668](https://leetcode.com/problems/maximum-repeating-substring/) | Easy | KMP String Matching |
+| [Repeated String Match](../10-string-algorithms/02-kmp.md#p4-repeated-string-match-leetcode-686-medium) | [LeetCode 686](https://leetcode.com/problems/repeated-string-match/) | Medium | KMP String Matching |
+| [Build a KMP automaton](../10-string-algorithms/08-finite-automata-and-regex.md#p1-build-a-kmp-automaton-classic-medium) | Classic | Medium | Finite Automata and Regex |
+| [Longest Happy Prefix](../10-string-algorithms/02-kmp.md#p6-longest-happy-prefix-leetcode-1392-hard) | [LeetCode 1392](https://leetcode.com/problems/longest-happy-prefix/) | Hard | KMP String Matching |
+| [Find All Good Strings](../10-string-algorithms/08-finite-automata-and-regex.md#p4-find-all-good-strings-leetcode-1397-hard) | [LeetCode 1397](https://leetcode.com/problems/find-all-good-strings/) | Hard | Finite Automata and Regex |
+| [String Transformation](../11-math-geometry-games/05-matrix-exponentiation.md#p5-string-transformation-leetcode-2851-hard) | [LeetCode 2851](https://leetcode.com/problems/string-transformation/) | Hard | Matrix Exponentiation |
+| [Number of Subarrays That Match a Pattern II](../10-string-algorithms/02-kmp.md#p7-number-of-subarrays-that-match-a-pattern-ii-leetcode-3036-hard) | [LeetCode 3036](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) | Hard | KMP String Matching |
+
+## Z-algorithm
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Pattern search with the Z array](../10-string-algorithms/03-z-algorithm.md#p1-pattern-search-with-the-z-array-classic-easy) | Classic | Easy | Z-Algorithm |
+| [Count how often each prefix occurs](../10-string-algorithms/03-z-algorithm.md#p2-count-how-often-each-prefix-occurs-classic-medium) | Classic | Medium | Z-Algorithm |
+| [Sum of Scores of Built Strings](../10-string-algorithms/03-z-algorithm.md#p3-sum-of-scores-of-built-strings-leetcode-2223-hard) | [LeetCode 2223](https://leetcode.com/problems/sum-of-scores-of-built-strings/) | Hard | Z-Algorithm |
+| [Minimum Time to Revert Word to Initial State II](../10-string-algorithms/03-z-algorithm.md#p4-minimum-time-to-revert-word-to-initial-state-ii-leetcode-3031-hard) | [LeetCode 3031](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) | Hard | Z-Algorithm |
+
+## Rolling hash
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Repeated DNA Sequences](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p1-repeated-dna-sequences-leetcode-187-medium) | [LeetCode 187](https://leetcode.com/problems/repeated-dna-sequences/) | Medium | Rabin-Karp and Rolling Hash |
+| [Rabin-Karp multiple pattern search](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p2-rabin-karp-multiple-pattern-search-classic-medium) | Classic | Medium | Rabin-Karp and Rolling Hash |
+| [Longest Duplicate Substring](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p4-longest-duplicate-substring-leetcode-1044-hard) | [LeetCode 1044](https://leetcode.com/problems/longest-duplicate-substring/) | Hard | Rabin-Karp and Rolling Hash |
+| [Distinct Echo Substrings](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p3-distinct-echo-substrings-leetcode-1316-hard) | [LeetCode 1316](https://leetcode.com/problems/distinct-echo-substrings/) | Hard | Rabin-Karp and Rolling Hash |
+| [Longest Common Subpath](../10-string-algorithms/04-rabin-karp-and-rolling-hash.md#p5-longest-common-subpath-leetcode-1923-hard) | [LeetCode 1923](https://leetcode.com/problems/longest-common-subpath/) | Hard | Rabin-Karp and Rolling Hash |
+
+## Manacher
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Shortest Palindrome](../10-string-algorithms/01-palindromes-and-manacher.md#p6-shortest-palindrome-leetcode-214-hard) | [LeetCode 214](https://leetcode.com/problems/shortest-palindrome/) | Hard | Palindromes and Manacher's Algorithm |
+| [Maximum Product of the Length of Two Palindromic Substrings](../10-string-algorithms/01-palindromes-and-manacher.md#p7-maximum-product-of-the-length-of-two-palindromic-substrings-leetcode-1960-hard) | [LeetCode 1960](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) | Hard | Palindromes and Manacher's Algorithm |
+| [Manacher's algorithm](../10-string-algorithms/01-palindromes-and-manacher.md#p5-manachers-algorithm-classic-hard) | Classic | Hard | Palindromes and Manacher's Algorithm |
+
+## Expand around center
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Longest Palindromic Substring](../10-string-algorithms/01-palindromes-and-manacher.md#p3-longest-palindromic-substring-leetcode-5-medium) | [LeetCode 5](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | Palindromes and Manacher's Algorithm |
+| [Palindromic Substrings](../10-string-algorithms/01-palindromes-and-manacher.md#p4-palindromic-substrings-leetcode-647-medium) | [LeetCode 647](https://leetcode.com/problems/palindromic-substrings/) | Medium | Palindromes and Manacher's Algorithm |
+
+## Aho-Corasick
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count words from a dictionary in a stream](../10-string-algorithms/05-aho-corasick.md#p2-count-words-from-a-dictionary-in-a-stream-classic-medium) | Classic | Medium | Aho-Corasick |
+| [Find all occurrences of a dictionary in a text](../10-string-algorithms/05-aho-corasick.md#p1-find-all-occurrences-of-a-dictionary-in-a-text-classic-medium) | Classic | Medium | Aho-Corasick |
+| [Stream of Characters](../10-string-algorithms/05-aho-corasick.md#p3-stream-of-characters-leetcode-1032-hard) | [LeetCode 1032](https://leetcode.com/problems/stream-of-characters/) | Hard | Aho-Corasick |
+| [Construct String with Minimum Cost](../10-string-algorithms/05-aho-corasick.md#p4-construct-string-with-minimum-cost-leetcode-3213-hard) | [LeetCode 3213](https://leetcode.com/problems/construct-string-with-minimum-cost/) | Hard | Aho-Corasick |
+
+## Suffix array
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count distinct substrings](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p4-count-distinct-substrings-classic-medium) | Classic | Medium | Suffix Arrays and LCP |
+| [Kasai LCP](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p2-kasai-lcp-classic-medium) | Classic | Medium | Suffix Arrays and LCP |
+| [Longest repeated substring](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p3-longest-repeated-substring-classic-medium) | Classic | Medium | Suffix Arrays and LCP |
+| [Suffix array by doubling](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p1-suffix-array-by-doubling-classic-medium) | Classic | Medium | Suffix Arrays and LCP |
+| [Last Substring in Lexicographical Order](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p7-last-substring-in-lexicographical-order-leetcode-1163-hard) | [LeetCode 1163](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | Hard | Suffix Arrays and LCP |
+| [Burrows-Wheeler transform](../10-string-algorithms/09-data-compression.md#p4-burrows-wheeler-transform-classic-hard) | Classic | Hard | Data Compression |
+| [Lexicographically smallest rotation](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p6-lexicographically-smallest-rotation-classic-hard) | Classic | Hard | Suffix Arrays and LCP |
+| [Longest common substring of two strings](../10-string-algorithms/06-suffix-arrays-and-lcp.md#p5-longest-common-substring-of-two-strings-classic-hard) | Classic | Hard | Suffix Arrays and LCP |
+
+## Suffix automaton
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Build a suffix automaton](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md#p1-build-a-suffix-automaton-classic-hard) | Classic | Hard | Suffix Automaton and Suffix Tree |
+| [Count distinct substrings with an automaton](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md#p2-count-distinct-substrings-with-an-automaton-classic-hard) | Classic | Hard | Suffix Automaton and Suffix Tree |
+| [Longest common substring with an automaton](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md#p3-longest-common-substring-with-an-automaton-classic-hard) | Classic | Hard | Suffix Automaton and Suffix Tree |
+| [k-th lexicographic substring](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md#p4-k-th-lexicographic-substring-classic-advanced) | Classic | Advanced | Suffix Automaton and Suffix Tree |
+
+## Number theory
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Palindrome Number](../11-math-geometry-games/01-number-basics.md#p2-palindrome-number-leetcode-9-easy) | [LeetCode 9](https://leetcode.com/problems/palindrome-number/) | Easy | Number Basics |
+| [Excel Sheet Column Title](../11-math-geometry-games/01-number-basics.md#p5-excel-sheet-column-title-leetcode-168-easy) | [LeetCode 168](https://leetcode.com/problems/excel-sheet-column-title/) | Easy | Number Basics |
+| [Excel Sheet Column Number](../11-math-geometry-games/01-number-basics.md#p4-excel-sheet-column-number-leetcode-171-easy) | [LeetCode 171](https://leetcode.com/problems/excel-sheet-column-number/) | Easy | Number Basics |
+| [Add Digits](../11-math-geometry-games/01-number-basics.md#p3-add-digits-leetcode-258-easy) | [LeetCode 258](https://leetcode.com/problems/add-digits/) | Easy | Number Basics |
+| [Ugly Number](../11-math-geometry-games/01-number-basics.md#p6-ugly-number-leetcode-263-easy) | [LeetCode 263](https://leetcode.com/problems/ugly-number/) | Easy | Number Basics |
+| [Greatest Common Divisor of Strings](../11-math-geometry-games/01-number-basics.md#p7-greatest-common-divisor-of-strings-leetcode-1071-easy) | [LeetCode 1071](https://leetcode.com/problems/greatest-common-divisor-of-strings/) | Easy | Number Basics |
+| [Base conversion](../11-math-geometry-games/01-number-basics.md#p8-base-conversion-classic-easy) | Classic | Easy | Number Basics |
+| [Greatest Common Divisor](../06-recursion-backtracking-greedy/01-recursion-from-zero.md#p5-greatest-common-divisor-classic-easy) | Classic | Easy | Recursion From Zero |
+| [Inclusion-exclusion: count numbers divisible by a or b](../11-math-geometry-games/04-combinatorics.md#p3-inclusion-exclusion-count-numbers-divisible-by-a-or-b-classic-easy) | Classic | Easy | Combinatorics |
+| [Reverse Integer](../11-math-geometry-games/01-number-basics.md#p9-reverse-integer-leetcode-7-medium) | [LeetCode 7](https://leetcode.com/problems/reverse-integer/) | Medium | Number Basics |
+| [Factorial Trailing Zeroes](../11-math-geometry-games/01-number-basics.md#p10-factorial-trailing-zeroes-leetcode-172-medium) | [LeetCode 172](https://leetcode.com/problems/factorial-trailing-zeroes/) | Medium | Number Basics |
+| [Count Primes](../11-math-geometry-games/02-primes-and-sieve.md#p1-count-primes-leetcode-204-medium) | [LeetCode 204](https://leetcode.com/problems/count-primes/) | Medium | Primes and the Sieve |
+| [Water and Jug Problem](../11-math-geometry-games/01-number-basics.md#p13-water-and-jug-problem-leetcode-365-medium) | [LeetCode 365](https://leetcode.com/problems/water-and-jug-problem/) | Medium | Number Basics |
+| [Distinct Prime Factors of Product of Array](../11-math-geometry-games/02-primes-and-sieve.md#p2-distinct-prime-factors-of-product-of-array-leetcode-2521-medium) | [LeetCode 2521](https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/) | Medium | Primes and the Sieve |
+| [Closest Prime Numbers in Range](../11-math-geometry-games/02-primes-and-sieve.md#p4-closest-prime-numbers-in-range-leetcode-2523-medium) | [LeetCode 2523](https://leetcode.com/problems/closest-prime-numbers-in-range/) | Medium | Primes and the Sieve |
+| [Euler's totient](../11-math-geometry-games/02-primes-and-sieve.md#p5-eulers-totient-classic-medium) | Classic | Medium | Primes and the Sieve |
+| [Extended Euclid](../11-math-geometry-games/01-number-basics.md#p12-extended-euclid-classic-medium) | Classic | Medium | Number Basics |
+| [Prime factorization with a smallest prime factor sieve](../11-math-geometry-games/02-primes-and-sieve.md#p3-prime-factorization-with-a-smallest-prime-factor-sieve-classic-medium) | Classic | Medium | Primes and the Sieve |
+| [Range GCD With a Sparse Table](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p2-range-gcd-with-a-sparse-table-classic-medium) | Classic | Medium | Sparse Table and Range Minimum Queries |
+| [Sum of floor(n / i) with floor blocks](../11-math-geometry-games/11-gcd-counting-and-mobius.md#p2-sum-of-floorn--i-with-floor-blocks-classic-medium) | Classic | Medium | GCD Counting and Mobius Inversion |
+| [Smallest Good Base](../11-math-geometry-games/01-number-basics.md#p14-smallest-good-base-leetcode-483-hard) | [LeetCode 483](https://leetcode.com/problems/smallest-good-base/) | Hard | Number Basics |
+| [Find the Closest Palindrome](../11-math-geometry-games/01-number-basics.md#p15-find-the-closest-palindrome-leetcode-564-hard) | [LeetCode 564](https://leetcode.com/problems/find-the-closest-palindrome/) | Hard | Number Basics |
+| [Largest Component Size by Common Factor](../11-math-geometry-games/02-primes-and-sieve.md#p7-largest-component-size-by-common-factor-leetcode-952-hard) | [LeetCode 952](https://leetcode.com/problems/largest-component-size-by-common-factor/) | Hard | Primes and the Sieve |
+| [Segmented sieve](../11-math-geometry-games/02-primes-and-sieve.md#p6-segmented-sieve-classic-hard) | Classic | Hard | Primes and the Sieve |
+| [Miller-Rabin primality test](../11-math-geometry-games/02-primes-and-sieve.md#p8-miller-rabin-primality-test-classic-advanced) | Classic | Advanced | Primes and the Sieve |
+
+## Modular arithmetic
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Fast modular exponentiation](../11-math-geometry-games/03-modular-arithmetic.md#p1-fast-modular-exponentiation-classic-easy) | Classic | Easy | Modular Arithmetic |
+| [Super Pow](../11-math-geometry-games/03-modular-arithmetic.md#p5-super-pow-leetcode-372-medium) | [LeetCode 372](https://leetcode.com/problems/super-pow/) | Medium | Modular Arithmetic |
+| [Smallest Integer Divisible by K](../11-math-geometry-games/03-modular-arithmetic.md#p4-smallest-integer-divisible-by-k-leetcode-1015-medium) | [LeetCode 1015](https://leetcode.com/problems/smallest-integer-divisible-by-k/) | Medium | Modular Arithmetic |
+| [Count Good Numbers](../11-math-geometry-games/03-modular-arithmetic.md#p2-count-good-numbers-leetcode-1922-medium) | [LeetCode 1922](https://leetcode.com/problems/count-good-numbers/) | Medium | Modular Arithmetic |
+| [Count Collisions of Monkeys on a Polygon](../11-math-geometry-games/03-modular-arithmetic.md#p3-count-collisions-of-monkeys-on-a-polygon-leetcode-2550-medium) | [LeetCode 2550](https://leetcode.com/problems/count-collisions-of-monkeys-on-a-polygon/) | Medium | Modular Arithmetic |
+| [Modular inverse](../11-math-geometry-games/03-modular-arithmetic.md#p6-modular-inverse-classic-medium) | Classic | Medium | Modular Arithmetic |
+| [nCr modulo a prime](../11-math-geometry-games/04-combinatorics.md#p5-ncr-modulo-a-prime-classic-medium) | Classic | Medium | Combinatorics |
+| [RSA on small primes](../11-math-geometry-games/12-advanced-number-theory.md#p2-rsa-on-small-primes-classic-medium) | Classic | Medium | Advanced Number Theory |
+| [Solve a linear congruence](../11-math-geometry-games/12-advanced-number-theory.md#p1-solve-a-linear-congruence-classic-medium) | Classic | Medium | Advanced Number Theory |
+| [Fancy Sequence](../13-design-problems/05-system-style-design.md#p14-fancy-sequence-leetcode-1622-hard) | [LeetCode 1622](https://leetcode.com/problems/fancy-sequence/) | Hard | System-Style Design Problems |
+| [Count Ways to Build Rooms in an Ant Colony](../11-math-geometry-games/03-modular-arithmetic.md#p8-count-ways-to-build-rooms-in-an-ant-colony-leetcode-1916-hard) | [LeetCode 1916](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) | Hard | Modular Arithmetic |
+| [Chinese remainder theorem](../11-math-geometry-games/03-modular-arithmetic.md#p7-chinese-remainder-theorem-classic-hard) | Classic | Hard | Modular Arithmetic |
+
+## Combinatorics
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Pascal's Triangle](../11-math-geometry-games/04-combinatorics.md#p1-pascals-triangle-leetcode-118-easy) | [LeetCode 118](https://leetcode.com/problems/pascals-triangle/) | Easy | Combinatorics |
+| [Pascal's Triangle II](../11-math-geometry-games/04-combinatorics.md#p2-pascals-triangle-ii-leetcode-119-easy) | [LeetCode 119](https://leetcode.com/problems/pascals-triangle-ii/) | Easy | Combinatorics |
+| [Count Numbers with Unique Digits](../09-dynamic-programming/13-digit-dp.md#p1-count-numbers-with-unique-digits-leetcode-357-medium) | [LeetCode 357](https://leetcode.com/problems/count-numbers-with-unique-digits/) | Medium | Digit DP |
+| [Count Sorted Vowel Strings](../11-math-geometry-games/04-combinatorics.md#p4-count-sorted-vowel-strings-leetcode-1641-medium) | [LeetCode 1641](https://leetcode.com/problems/count-sorted-vowel-strings/) | Medium | Combinatorics |
+| [Find Triangular Sum of an Array](../11-math-geometry-games/04-combinatorics.md#p8-find-triangular-sum-of-an-array-leetcode-2221-medium) | [LeetCode 2221](https://leetcode.com/problems/find-triangular-sum-of-an-array/) | Medium | Combinatorics |
+| [Number of Ways to Reach a Position After Exactly k Steps](../09-dynamic-programming/14-counting-and-probability-dp.md#p3-number-of-ways-to-reach-a-position-after-exactly-k-steps-leetcode-2400-medium) | [LeetCode 2400](https://leetcode.com/problems/number-of-ways-to-reach-a-position-after-exactly-k-steps/) | Medium | Counting and Probability DP |
+| [Catalan numbers](../11-math-geometry-games/04-combinatorics.md#p6-catalan-numbers-classic-medium) | Classic | Medium | Combinatorics |
+| [nCr modulo a prime](../11-math-geometry-games/04-combinatorics.md#p5-ncr-modulo-a-prime-classic-medium) | Classic | Medium | Combinatorics |
+| [Number of Ways to Reorder Array to Get Same BST](../11-math-geometry-games/04-combinatorics.md#p11-number-of-ways-to-reorder-array-to-get-same-bst-leetcode-1569-hard) | [LeetCode 1569](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) | Hard | Combinatorics |
+| [Kth Smallest Instructions](../11-math-geometry-games/04-combinatorics.md#p9-kth-smallest-instructions-leetcode-1643-hard) | [LeetCode 1643](https://leetcode.com/problems/kth-smallest-instructions/) | Hard | Combinatorics |
+| [Number of Ways to Rearrange Sticks With K Sticks Visible](../11-math-geometry-games/04-combinatorics.md#p10-number-of-ways-to-rearrange-sticks-with-k-sticks-visible-leetcode-1866-hard) | [LeetCode 1866](https://leetcode.com/problems/number-of-ways-to-rearrange-sticks-with-k-sticks-visible/) | Hard | Combinatorics |
+| [Count Ways to Build Rooms in an Ant Colony](../11-math-geometry-games/03-modular-arithmetic.md#p8-count-ways-to-build-rooms-in-an-ant-colony-leetcode-1916-hard) | [LeetCode 1916](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) | Hard | Modular Arithmetic |
+| [Count spanning trees with Kirchhoff's theorem](../08-graphs/19-cuts-and-general-matching.md#p2-count-spanning-trees-with-kirchhoffs-theorem-classic-hard) | Classic | Hard | Cuts, General Matching and Graph Theory |
+
+## Matrix exponentiation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Knight Dialer](../11-math-geometry-games/05-matrix-exponentiation.md#p3-knight-dialer-leetcode-935-medium) | [LeetCode 935](https://leetcode.com/problems/knight-dialer/) | Medium | Matrix Exponentiation |
+| [Count Paths of Length k in a Graph](../11-math-geometry-games/05-matrix-exponentiation.md#p2-count-paths-of-length-k-in-a-graph-classic-medium) | Classic | Medium | Matrix Exponentiation |
+| [n-th Fibonacci Number in O(log n)](../11-math-geometry-games/05-matrix-exponentiation.md#p1-n-th-fibonacci-number-in-olog-n-classic-medium) | Classic | Medium | Matrix Exponentiation |
+| [Power of a matrix idea](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p2-power-of-a-matrix-idea-classic-medium) | Classic | Medium | Divide and Conquer |
+| [Number of Ways to Paint N × 3 Grid](../11-math-geometry-games/05-matrix-exponentiation.md#p4-number-of-ways-to-paint-n--3-grid-leetcode-1411-hard) | [LeetCode 1411](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/) | Hard | Matrix Exponentiation |
+| [String Transformation](../11-math-geometry-games/05-matrix-exponentiation.md#p5-string-transformation-leetcode-2851-hard) | [LeetCode 2851](https://leetcode.com/problems/string-transformation/) | Hard | Matrix Exponentiation |
+
+## Randomized algorithm
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Insert Delete GetRandom O(1)](../13-design-problems/04-hashing-and-randomized-design.md#p7-insert-delete-getrandom-o1-leetcode-380-medium) | [LeetCode 380](https://leetcode.com/problems/insert-delete-getrandom-o1/) | Medium | Hashing and Randomized Design |
+| [Linked List Random Node](../11-math-geometry-games/06-randomized-algorithms.md#p2-linked-list-random-node-leetcode-382-medium) | [LeetCode 382](https://leetcode.com/problems/linked-list-random-node/) | Medium | Randomized Algorithms |
+| [Shuffle an Array](../11-math-geometry-games/06-randomized-algorithms.md#p1-shuffle-an-array-leetcode-384-medium) | [LeetCode 384](https://leetcode.com/problems/shuffle-an-array/) | Medium | Randomized Algorithms |
+| [Random Pick Index](../11-math-geometry-games/06-randomized-algorithms.md#p3-random-pick-index-leetcode-398-medium) | [LeetCode 398](https://leetcode.com/problems/random-pick-index/) | Medium | Randomized Algorithms |
+| [Implement Rand10() Using Rand7()](../11-math-geometry-games/06-randomized-algorithms.md#p5-implement-rand10-using-rand7-leetcode-470-medium) | [LeetCode 470](https://leetcode.com/problems/implement-rand10-using-rand7/) | Medium | Randomized Algorithms |
+| [Random Flip Matrix](../11-math-geometry-games/06-randomized-algorithms.md#p6-random-flip-matrix-leetcode-519-medium) | [LeetCode 519](https://leetcode.com/problems/random-flip-matrix/) | Medium | Randomized Algorithms |
+| [Random Pick with Weight](../11-math-geometry-games/06-randomized-algorithms.md#p4-random-pick-with-weight-leetcode-528-medium) | [LeetCode 528](https://leetcode.com/problems/random-pick-with-weight/) | Medium | Randomized Algorithms |
+| [Insert Delete GetRandom O(1) - Duplicates allowed](../13-design-problems/04-hashing-and-randomized-design.md#p10-insert-delete-getrandom-o1---duplicates-allowed-leetcode-381-hard) | [LeetCode 381](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | Hard | Hashing and Randomized Design |
+| [Random Pick with Blacklist](../11-math-geometry-games/06-randomized-algorithms.md#p7-random-pick-with-blacklist-leetcode-710-hard) | [LeetCode 710](https://leetcode.com/problems/random-pick-with-blacklist/) | Hard | Randomized Algorithms |
+| [Smallest enclosing circle by random insertion](../11-math-geometry-games/06-randomized-algorithms.md#p8-smallest-enclosing-circle-by-random-insertion-classic-hard) | Classic | Hard | Randomized Algorithms |
+| [Pollard rho factorization](../11-math-geometry-games/12-advanced-number-theory.md#p4-pollard-rho-factorization-classic-advanced) | Classic | Advanced | Advanced Number Theory |
+
+## Geometry
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Rectangle Overlap](../11-math-geometry-games/07-computational-geometry.md#p1-rectangle-overlap-leetcode-836-easy) | [LeetCode 836](https://leetcode.com/problems/rectangle-overlap/) | Easy | Computational Geometry |
+| [Shoelace formula](../11-math-geometry-games/07-computational-geometry.md#p2-shoelace-formula-classic-easy) | Classic | Easy | Computational Geometry |
+| [Rectangle Area](../11-math-geometry-games/07-computational-geometry.md#p3-rectangle-area-leetcode-223-medium) | [LeetCode 223](https://leetcode.com/problems/rectangle-area/) | Medium | Computational Geometry |
+| [Valid Square](../11-math-geometry-games/07-computational-geometry.md#p4-valid-square-leetcode-593-medium) | [LeetCode 593](https://leetcode.com/problems/valid-square/) | Medium | Computational Geometry |
+| [Minimum Area Rectangle II](../11-math-geometry-games/07-computational-geometry.md#p8-minimum-area-rectangle-ii-leetcode-963-medium) | [LeetCode 963](https://leetcode.com/problems/minimum-area-rectangle-ii/) | Medium | Computational Geometry |
+| [Circle and Rectangle Overlapping](../11-math-geometry-games/07-computational-geometry.md#p5-circle-and-rectangle-overlapping-leetcode-1401-medium) | [LeetCode 1401](https://leetcode.com/problems/circle-and-rectangle-overlapping/) | Medium | Computational Geometry |
+| [Point in polygon](../11-math-geometry-games/07-computational-geometry.md#p7-point-in-polygon-classic-medium) | Classic | Medium | Computational Geometry |
+| [Segment intersection](../11-math-geometry-games/07-computational-geometry.md#p6-segment-intersection-classic-medium) | Classic | Medium | Computational Geometry |
+| [Max Points on a Line](../11-math-geometry-games/07-computational-geometry.md#p11-max-points-on-a-line-leetcode-149-hard) | [LeetCode 149](https://leetcode.com/problems/max-points-on-a-line/) | Hard | Computational Geometry |
+| [Erect the Fence](../11-math-geometry-games/07-computational-geometry.md#p10-erect-the-fence-leetcode-587-hard) | [LeetCode 587](https://leetcode.com/problems/erect-the-fence/) | Hard | Computational Geometry |
+| [Closest pair of points](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p7-closest-pair-of-points-classic-hard) | Classic | Hard | Divide and Conquer |
+| [Convex hull](../11-math-geometry-games/07-computational-geometry.md#p9-convex-hull-classic-hard) | Classic | Hard | Computational Geometry |
+| [Smallest enclosing circle by random insertion](../11-math-geometry-games/06-randomized-algorithms.md#p8-smallest-enclosing-circle-by-random-insertion-classic-hard) | Classic | Hard | Randomized Algorithms |
+
+## Game theory
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Nim Game](../11-math-geometry-games/08-game-theory.md#p1-nim-game-leetcode-292-easy) | [LeetCode 292](https://leetcode.com/problems/nim-game/) | Easy | Game Theory |
+| [Divisor Game](../11-math-geometry-games/08-game-theory.md#p2-divisor-game-leetcode-1025-easy) | [LeetCode 1025](https://leetcode.com/problems/divisor-game/) | Easy | Game Theory |
+| [Nim](../11-math-geometry-games/08-game-theory.md#p3-nim-classic-easy) | Classic | Easy | Game Theory |
+| [Can I Win](../11-math-geometry-games/08-game-theory.md#p10-can-i-win-leetcode-464-medium) | [LeetCode 464](https://leetcode.com/problems/can-i-win/) | Medium | Game Theory |
+| [Predict the Winner](../11-math-geometry-games/08-game-theory.md#p5-predict-the-winner-leetcode-486-medium) | [LeetCode 486](https://leetcode.com/problems/predict-the-winner/) | Medium | Game Theory |
+| [Stone Game](../11-math-geometry-games/08-game-theory.md#p6-stone-game-leetcode-877-medium) | [LeetCode 877](https://leetcode.com/problems/stone-game/) | Medium | Game Theory |
+| [Stone Game II](../11-math-geometry-games/08-game-theory.md#p9-stone-game-ii-leetcode-1140-medium) | [LeetCode 1140](https://leetcode.com/problems/stone-game-ii/) | Medium | Game Theory |
+| [Grundy numbers for a subtraction game](../11-math-geometry-games/08-game-theory.md#p4-grundy-numbers-for-a-subtraction-game-classic-medium) | Classic | Medium | Game Theory |
+| [Stone Game III](../11-math-geometry-games/08-game-theory.md#p8-stone-game-iii-leetcode-1406-hard) | [LeetCode 1406](https://leetcode.com/problems/stone-game-iii/) | Hard | Game Theory |
+| [Stone Game IV](../11-math-geometry-games/08-game-theory.md#p7-stone-game-iv-leetcode-1510-hard) | [LeetCode 1510](https://leetcode.com/problems/stone-game-iv/) | Hard | Game Theory |
+
+## Segment tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Range Sum Query - Mutable](../12-advanced-data-structures/01-segment-tree.md#p1-range-sum-query---mutable-leetcode-307-medium) | [LeetCode 307](https://leetcode.com/problems/range-sum-query-mutable/) | Medium | Segment Tree |
+| [Merge sort tree: count values at most x in a range](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p3-merge-sort-tree-count-values-at-most-x-in-a-range-classic-medium) | Classic | Medium | Segment Tree With Lazy Propagation |
+| [Range minimum query with point updates](../12-advanced-data-structures/01-segment-tree.md#p2-range-minimum-query-with-point-updates-classic-medium) | Classic | Medium | Segment Tree |
+| [Falling Squares](../12-advanced-data-structures/01-segment-tree.md#p4-falling-squares-leetcode-699-hard) | [LeetCode 699](https://leetcode.com/problems/falling-squares/) | Hard | Segment Tree |
+| [Rectangle Area II](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p6-rectangle-area-ii-leetcode-850-hard) | [LeetCode 850](https://leetcode.com/problems/rectangle-area-ii/) | Hard | Segment Tree With Lazy Propagation |
+| [Online Majority Element In Subarray](../12-advanced-data-structures/01-segment-tree.md#p5-online-majority-element-in-subarray-leetcode-1157-hard) | [LeetCode 1157](https://leetcode.com/problems/online-majority-element-in-subarray/) | Hard | Segment Tree |
+| [Longest Increasing Subsequence II](../09-dynamic-programming/15-dp-optimizations.md#p4-longest-increasing-subsequence-ii-leetcode-2407-hard) | [LeetCode 2407](https://leetcode.com/problems/longest-increasing-subsequence-ii/) | Hard | DP Optimizations |
+| [Maximum subarray sum in a range with updates](../12-advanced-data-structures/01-segment-tree.md#p3-maximum-subarray-sum-in-a-range-with-updates-classic-hard) | Classic | Hard | Segment Tree |
+| [Path maximum with heavy-light decomposition](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md#p2-path-maximum-with-heavy-light-decomposition-classic-hard) | Classic | Hard | Heavy-Light and Centroid Decomposition |
+
+## Lazy segment tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Range add and range sum](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p1-range-add-and-range-sum-classic-medium) | Classic | Medium | Segment Tree With Lazy Propagation |
+| [Range assign and range minimum](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p2-range-assign-and-range-minimum-classic-medium) | Classic | Medium | Segment Tree With Lazy Propagation |
+| [Range Module](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p5-range-module-leetcode-715-hard) | [LeetCode 715](https://leetcode.com/problems/range-module/) | Hard | Segment Tree With Lazy Propagation |
+| [Handling Sum Queries After Update](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p4-handling-sum-queries-after-update-leetcode-2569-hard) | [LeetCode 2569](https://leetcode.com/problems/handling-sum-queries-after-update/) | Hard | Segment Tree With Lazy Propagation |
+
+## Fenwick tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Range Sum Query 2D - Mutable](../12-advanced-data-structures/03-fenwick-tree.md#p1-range-sum-query-2d---mutable-leetcode-308-medium-premium) | [LeetCode 308](https://leetcode.com/problems/range-sum-query-2d-mutable/) (Premium) | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Count distinct values in ranges with an offline Fenwick tree](../05-core-patterns/20-offline-query-processing.md#p2-count-distinct-values-in-ranges-with-an-offline-fenwick-tree-classic-medium) | Classic | Medium | Offline Query Processing |
+| [k-th smallest with binary descent](../12-advanced-data-structures/03-fenwick-tree.md#p3-k-th-smallest-with-binary-descent-classic-medium) | Classic | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Range update and range query with two Fenwick trees](../12-advanced-data-structures/03-fenwick-tree.md#p2-range-update-and-range-query-with-two-fenwick-trees-classic-medium) | Classic | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Create Sorted Array through Instructions](../12-advanced-data-structures/03-fenwick-tree.md#p4-create-sorted-array-through-instructions-leetcode-1649-hard) | [LeetCode 1649](https://leetcode.com/problems/create-sorted-array-through-instructions/) | Hard | Fenwick Tree (Binary Indexed Tree) |
+| [Finding MK Average](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p4-finding-mk-average-leetcode-1825-hard) | [LeetCode 1825](https://leetcode.com/problems/finding-mk-average/) | Hard | Order Statistics and Policy-Based Trees |
+| [Count Good Triplets in an Array](../12-advanced-data-structures/03-fenwick-tree.md#p5-count-good-triplets-in-an-array-leetcode-2179-hard) | [LeetCode 2179](https://leetcode.com/problems/count-good-triplets-in-an-array/) | Hard | Fenwick Tree (Binary Indexed Tree) |
+| [Make Array Empty](../12-advanced-data-structures/03-fenwick-tree.md#p6-make-array-empty-leetcode-2659-hard) | [LeetCode 2659](https://leetcode.com/problems/make-array-empty/) | Hard | Fenwick Tree (Binary Indexed Tree) |
+| [Maximum Sum Queries](../05-core-patterns/20-offline-query-processing.md#p4-maximum-sum-queries-leetcode-2736-hard) | [LeetCode 2736](https://leetcode.com/problems/maximum-sum-queries/) | Hard | Offline Query Processing |
+| [Maximum Balanced Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p5-maximum-balanced-subsequence-sum-leetcode-2926-hard) | [LeetCode 2926](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) | Hard | DP Optimizations |
+
+## Sparse table
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Range Minimum Query With a Sparse Table](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p1-range-minimum-query-with-a-sparse-table-classic-easy) | Classic | Easy | Sparse Table and Range Minimum Queries |
+| [Longest Subarray Whose GCD Is Greater Than 1](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p3-longest-subarray-whose-gcd-is-greater-than-1-classic-medium) | Classic | Medium | Sparse Table and Range Minimum Queries |
+| [Range GCD With a Sparse Table](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p2-range-gcd-with-a-sparse-table-classic-medium) | Classic | Medium | Sparse Table and Range Minimum Queries |
+| [Find a Value of a Mysterious Function Closest to Target](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p4-find-a-value-of-a-mysterious-function-closest-to-target-leetcode-1521-hard) | [LeetCode 1521](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) | Hard | Sparse Table and Range Minimum Queries |
+| [LCA with Euler tour and sparse table](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p4-lca-with-euler-tour-and-sparse-table-classic-hard) | Classic | Hard | LCA and Binary Lifting |
+
+## Sqrt decomposition
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Jump search](../04-sorting-searching/08-other-searches.md#p1-jump-search-classic-easy) | Classic | Easy | Other Searching Algorithms |
+| [Range sum with sqrt decomposition](../12-advanced-data-structures/05-sqrt-decomposition-and-mos-algorithm.md#p1-range-sum-with-sqrt-decomposition-classic-medium) | Classic | Medium | Sqrt Decomposition and Mo's Algorithm |
+
+## Mo's algorithm
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count distinct values in a range with Mo's algorithm](../12-advanced-data-structures/05-sqrt-decomposition-and-mos-algorithm.md#p2-count-distinct-values-in-a-range-with-mos-algorithm-classic-hard) | Classic | Hard | Sqrt Decomposition and Mo's Algorithm |
+
+## Persistent segment tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [k-th smallest value in a range](../12-advanced-data-structures/06-persistent-data-structures.md#p4-k-th-smallest-value-in-a-range-classic-hard) | Classic | Hard | Persistent Data Structures |
+| [Persistent segment tree](../12-advanced-data-structures/06-persistent-data-structures.md#p3-persistent-segment-tree-classic-hard) | Classic | Hard | Persistent Data Structures |
 
 ## Order statistics tree
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Count inversions with pb_ds](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p1-count-inversions-with-pb_ds-classic-easy) | Classic | Easy | Order Statistics and Policy-Based Trees |
+| [Sliding window median with pb_ds](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p2-sliding-window-median-with-pb_ds-classic-medium) | Classic | Medium | Order Statistics and Policy-Based Trees |
+| [Finding MK Average](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p4-finding-mk-average-leetcode-1825-hard) | [LeetCode 1825](https://leetcode.com/problems/finding-mk-average/) | Hard | Order Statistics and Policy-Based Trees |
 | [Count of Smaller Elements With an Augmented AVL Tree](../07-trees/07-avl-tree.md#p9-count-of-smaller-elements-with-an-augmented-avl-tree-classic-hard) | Classic | Hard | AVL Trees |
+| [Order statistic tree with subtree sizes](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p3-order-statistic-tree-with-subtree-sizes-classic-hard) | Classic | Hard | Order Statistics and Policy-Based Trees |
+
+## Skip list
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Design Skiplist](../12-advanced-data-structures/08-skip-list.md#p1-design-skiplist-leetcode-1206-hard) | [LeetCode 1206](https://leetcode.com/problems/design-skiplist/) | Hard | Skip List |
+
+## Binary lifting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [LCA with binary lifting](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p3-lca-with-binary-lifting-classic-medium) | Classic | Medium | LCA and Binary Lifting |
+| [Kth Ancestor of a Tree Node](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p2-kth-ancestor-of-a-tree-node-leetcode-1483-hard) | [LeetCode 1483](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) | Hard | LCA and Binary Lifting |
+| [Maximize Value of Function in a Ball Passing Game](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p8-maximize-value-of-function-in-a-ball-passing-game-leetcode-2836-hard) | [LeetCode 2836](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/) | Hard | LCA and Binary Lifting |
+| [Minimum Edge Weight Equilibrium Queries in a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p7-minimum-edge-weight-equilibrium-queries-in-a-tree-leetcode-2846-hard) | [LeetCode 2846](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/) | Hard | LCA and Binary Lifting |
+
+## Heavy-light decomposition
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Path maximum with heavy-light decomposition](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md#p2-path-maximum-with-heavy-light-decomposition-classic-hard) | Classic | Hard | Heavy-Light and Centroid Decomposition |
+
+## Centroid decomposition
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count paths of length k with centroid decomposition](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md#p3-count-paths-of-length-k-with-centroid-decomposition-classic-hard) | Classic | Hard | Heavy-Light and Centroid Decomposition |
+
+## Probabilistic data structure
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Bloom filter](../12-advanced-data-structures/11-probabilistic-data-structures.md#p1-bloom-filter-classic-easy) | Classic | Easy | Probabilistic Data Structures |
+| [Count-min sketch](../12-advanced-data-structures/11-probabilistic-data-structures.md#p2-count-min-sketch-classic-medium) | Classic | Medium | Probabilistic Data Structures |
+| [HyperLogLog](../12-advanced-data-structures/11-probabilistic-data-structures.md#p4-hyperloglog-classic-hard) | Classic | Hard | Probabilistic Data Structures |
+
+## Spatial data structure
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Construct Quad Tree](../12-advanced-data-structures/12-spatial-data-structures.md#p1-construct-quad-tree-leetcode-427-medium) | [LeetCode 427](https://leetcode.com/problems/construct-quad-tree/) | Medium | Spatial Data Structures |
+| [Logical OR of Two Binary Grids Represented as Quad-Trees](../12-advanced-data-structures/12-spatial-data-structures.md#p2-logical-or-of-two-binary-grids-represented-as-quad-trees-leetcode-558-medium) | [LeetCode 558](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) | Medium | Spatial Data Structures |
+| [Interval tree: find all overlapping intervals](../12-advanced-data-structures/12-spatial-data-structures.md#p3-interval-tree-find-all-overlapping-intervals-classic-hard) | Classic | Hard | Spatial Data Structures |
+| [k-d tree nearest neighbor](../12-advanced-data-structures/12-spatial-data-structures.md#p4-k-d-tree-nearest-neighbor-classic-hard) | Classic | Hard | Spatial Data Structures |
+
+## Design: hash map plus linked list
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [LRU Cache](../13-design-problems/01-lru-and-lfu-cache.md#p1-lru-cache-leetcode-146-medium) | [LeetCode 146](https://leetcode.com/problems/lru-cache/) | Medium | LRU and LFU Cache |
+| [All O`one Data Structure](../13-design-problems/01-lru-and-lfu-cache.md#p3-all-oone-data-structure-leetcode-432-hard) | [LeetCode 432](https://leetcode.com/problems/all-oone-data-structure/) | Hard | LRU and LFU Cache |
+| [LFU Cache](../13-design-problems/01-lru-and-lfu-cache.md#p2-lfu-cache-leetcode-460-hard) | [LeetCode 460](https://leetcode.com/problems/lfu-cache/) | Hard | LRU and LFU Cache |
 
 ## Design: data structure
 
@@ -388,77 +2182,552 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 |---|---|---|---|
 | [Implement Stack using Queues](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p5-implement-stack-using-queues-leetcode-225-easy) | [LeetCode 225](https://leetcode.com/problems/implement-stack-using-queues/) | Easy | Queue From Zero |
 | [Implement Queue using Stacks](../03-linked-lists-stacks-queues/07-queue-from-zero.md#p4-implement-queue-using-stacks-leetcode-232-easy) | [LeetCode 232](https://leetcode.com/problems/implement-queue-using-stacks/) | Easy | Queue From Zero |
+| [Logger Rate Limiter](../13-design-problems/04-hashing-and-randomized-design.md#p1-logger-rate-limiter-leetcode-359-easy-premium) | [LeetCode 359](https://leetcode.com/problems/logger-rate-limiter/) (Premium) | Easy | Hashing and Randomized Design |
+| [Design Parking System](../13-design-problems/05-system-style-design.md#p1-design-parking-system-leetcode-1603-easy) | [LeetCode 1603](https://leetcode.com/problems/design-parking-system/) | Easy | System-Style Design Problems |
+| [Sliding window log rate limiter](../13-design-problems/05-system-style-design.md#p3-sliding-window-log-rate-limiter-classic-easy) | Classic | Easy | System-Style Design Problems |
 | [Min Stack](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p10-min-stack-leetcode-155-medium) | [LeetCode 155](https://leetcode.com/problems/min-stack/) | Medium | Stack From Zero |
+| [Range Sum Query 2D - Mutable](../12-advanced-data-structures/03-fenwick-tree.md#p1-range-sum-query-2d---mutable-leetcode-308-medium-premium) | [LeetCode 308](https://leetcode.com/problems/range-sum-query-2d-mutable/) (Premium) | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Design Tic-Tac-Toe](../13-design-problems/05-system-style-design.md#p2-design-tic-tac-toe-leetcode-348-medium-premium) | [LeetCode 348](https://leetcode.com/problems/design-tic-tac-toe/) (Premium) | Medium | System-Style Design Problems |
+| [Design Snake Game](../13-design-problems/05-system-style-design.md#p5-design-snake-game-leetcode-353-medium-premium) | [LeetCode 353](https://leetcode.com/problems/design-snake-game/) (Premium) | Medium | System-Style Design Problems |
+| [Design Twitter](../13-design-problems/05-system-style-design.md#p8-design-twitter-leetcode-355-medium) | [LeetCode 355](https://leetcode.com/problems/design-twitter/) | Medium | System-Style Design Problems |
+| [Design Hit Counter](../13-design-problems/04-hashing-and-randomized-design.md#p5-design-hit-counter-leetcode-362-medium-premium) | [LeetCode 362](https://leetcode.com/problems/design-hit-counter/) (Premium) | Medium | Hashing and Randomized Design |
+| [Insert Delete GetRandom O(1)](../13-design-problems/04-hashing-and-randomized-design.md#p7-insert-delete-getrandom-o1-leetcode-380-medium) | [LeetCode 380](https://leetcode.com/problems/insert-delete-getrandom-o1/) | Medium | Hashing and Randomized Design |
+| [Encode and Decode TinyURL](../13-design-problems/04-hashing-and-randomized-design.md#p3-encode-and-decode-tinyurl-leetcode-535-medium) | [LeetCode 535](https://leetcode.com/problems/encode-and-decode-tinyurl/) | Medium | Hashing and Randomized Design |
+| [Design Log Storage System](../13-design-problems/05-system-style-design.md#p6-design-log-storage-system-leetcode-635-medium-premium) | [LeetCode 635](https://leetcode.com/problems/design-log-storage-system/) (Premium) | Medium | System-Style Design Problems |
+| [My Calendar I](../05-core-patterns/09-merge-intervals.md#p8-my-calendar-i-leetcode-729-medium) | [LeetCode 729](https://leetcode.com/problems/my-calendar-i/) | Medium | Merge Intervals |
+| [My Calendar II](../05-core-patterns/07-difference-array-and-sweep-line.md#p11-my-calendar-ii-leetcode-731-medium) | [LeetCode 731](https://leetcode.com/problems/my-calendar-ii/) | Medium | Difference Arrays and Sweep Line |
+| [Exam Room](../13-design-problems/05-system-style-design.md#p10-exam-room-leetcode-855-medium) | [LeetCode 855](https://leetcode.com/problems/exam-room/) | Medium | System-Style Design Problems |
+| [Online Stock Span](../05-core-patterns/12-monotonic-stack.md#p7-online-stock-span-leetcode-901-medium) | [LeetCode 901](https://leetcode.com/problems/online-stock-span/) | Medium | Monotonic Stack |
+| [Time Based Key-Value Store](../13-design-problems/04-hashing-and-randomized-design.md#p6-time-based-key-value-store-leetcode-981-medium) | [LeetCode 981](https://leetcode.com/problems/time-based-key-value-store/) | Medium | Hashing and Randomized Design |
+| [Snapshot Array](../12-advanced-data-structures/06-persistent-data-structures.md#p2-snapshot-array-leetcode-1146-medium) | [LeetCode 1146](https://leetcode.com/problems/snapshot-array/) | Medium | Persistent Data Structures |
+| [Design a Stack With Increment Operation](../13-design-problems/02-stack-and-queue-design.md#p1-design-a-stack-with-increment-operation-leetcode-1381-medium) | [LeetCode 1381](https://leetcode.com/problems/design-a-stack-with-increment-operation/) | Medium | Stack and Queue Design Problems |
+| [Design Underground System](../13-design-problems/04-hashing-and-randomized-design.md#p4-design-underground-system-leetcode-1396-medium) | [LeetCode 1396](https://leetcode.com/problems/design-underground-system/) | Medium | Hashing and Randomized Design |
 | [Design Browser History](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p4-design-browser-history-leetcode-1472-medium) | [LeetCode 1472](https://leetcode.com/problems/design-browser-history/) | Medium | Doubly Linked List |
+| [Dot Product of Two Sparse Vectors](../13-design-problems/04-hashing-and-randomized-design.md#p2-dot-product-of-two-sparse-vectors-leetcode-1570-medium-premium) | [LeetCode 1570](https://leetcode.com/problems/dot-product-of-two-sparse-vectors/) (Premium) | Medium | Hashing and Randomized Design |
 | [Design Front Middle Back Queue](../03-linked-lists-stacks-queues/09-deque.md#p4-design-front-middle-back-queue-leetcode-1670-medium) | [LeetCode 1670](https://leetcode.com/problems/design-front-middle-back-queue/) | Medium | Deque: Double-Ended Queue |
+| [Seat Reservation Manager](../07-trees/11-heap-from-zero.md#p8-seat-reservation-manager-leetcode-1845-medium) | [LeetCode 1845](https://leetcode.com/problems/seat-reservation-manager/) | Medium | Heaps and Priority Queues From Zero |
+| [Detect Squares](../13-design-problems/04-hashing-and-randomized-design.md#p8-detect-squares-leetcode-2013-medium) | [LeetCode 2013](https://leetcode.com/problems/detect-squares/) | Medium | Hashing and Randomized Design |
+| [Stock Price Fluctuation](../13-design-problems/04-hashing-and-randomized-design.md#p9-stock-price-fluctuation-leetcode-2034-medium) | [LeetCode 2034](https://leetcode.com/problems/stock-price-fluctuation/) | Medium | Hashing and Randomized Design |
+| [Smallest Number in Infinite Set](../13-design-problems/02-stack-and-queue-design.md#p2-smallest-number-in-infinite-set-leetcode-2336-medium) | [LeetCode 2336](https://leetcode.com/problems/smallest-number-in-infinite-set/) | Medium | Stack and Queue Design Problems |
+| [Design a Food Rating System](../13-design-problems/05-system-style-design.md#p7-design-a-food-rating-system-leetcode-2353-medium) | [LeetCode 2353](https://leetcode.com/problems/design-a-food-rating-system/) | Medium | System-Style Design Problems |
+| [Design Memory Allocator](../13-design-problems/05-system-style-design.md#p9-design-memory-allocator-leetcode-2502-medium) | [LeetCode 2502](https://leetcode.com/problems/design-memory-allocator/) | Medium | System-Style Design Problems |
+| [Progressive task: a product catalog in four levels](../14-interview-practice/03-online-assessment-playbook.md#p2-progressive-task-a-product-catalog-in-four-levels-classic-medium) | Classic | Medium | Online Assessment Playbook |
+| [Token bucket rate limiter](../13-design-problems/05-system-style-design.md#p4-token-bucket-rate-limiter-classic-medium) | Classic | Medium | System-Style Design Problems |
+| [Serialize and Deserialize Binary Tree](../07-trees/05-tree-construction-and-serialization.md#p11-serialize-and-deserialize-binary-tree-leetcode-297-hard) | [LeetCode 297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | Hard | Tree Construction and Serialization |
+| [Data Stream as Disjoint Intervals](../05-core-patterns/09-merge-intervals.md#p10-data-stream-as-disjoint-intervals-leetcode-352-hard) | [LeetCode 352](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) | Hard | Merge Intervals |
+| [Insert Delete GetRandom O(1) - Duplicates allowed](../13-design-problems/04-hashing-and-randomized-design.md#p10-insert-delete-getrandom-o1---duplicates-allowed-leetcode-381-hard) | [LeetCode 381](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | Hard | Hashing and Randomized Design |
+| [Design In-Memory File System](../13-design-problems/05-system-style-design.md#p12-design-in-memory-file-system-leetcode-588-hard-premium) | [LeetCode 588](https://leetcode.com/problems/design-in-memory-file-system/) (Premium) | Hard | System-Style Design Problems |
+| [Design Search Autocomplete System](../13-design-problems/05-system-style-design.md#p13-design-search-autocomplete-system-leetcode-642-hard-premium) | [LeetCode 642](https://leetcode.com/problems/design-search-autocomplete-system/) (Premium) | Hard | System-Style Design Problems |
+| [Range Module](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p5-range-module-leetcode-715-hard) | [LeetCode 715](https://leetcode.com/problems/range-module/) | Hard | Segment Tree With Lazy Propagation |
+| [Max Stack](../13-design-problems/02-stack-and-queue-design.md#p4-max-stack-leetcode-716-hard-premium) | [LeetCode 716](https://leetcode.com/problems/max-stack/) (Premium) | Hard | Stack and Queue Design Problems |
+| [My Calendar III](../05-core-patterns/07-difference-array-and-sweep-line.md#p12-my-calendar-iii-leetcode-732-hard) | [LeetCode 732](https://leetcode.com/problems/my-calendar-iii/) | Hard | Difference Arrays and Sweep Line |
+| [Prefix and Suffix Search](../07-trees/13-trie.md#p10-prefix-and-suffix-search-leetcode-745-hard) | [LeetCode 745](https://leetcode.com/problems/prefix-and-suffix-search/) | Hard | Trie (Prefix Tree) |
+| [Maximum Frequency Stack](../13-design-problems/02-stack-and-queue-design.md#p3-maximum-frequency-stack-leetcode-895-hard) | [LeetCode 895](https://leetcode.com/problems/maximum-frequency-stack/) | Hard | Stack and Queue Design Problems |
+| [Dinner Plate Stacks](../13-design-problems/02-stack-and-queue-design.md#p5-dinner-plate-stacks-leetcode-1172-hard) | [LeetCode 1172](https://leetcode.com/problems/dinner-plate-stacks/) | Hard | Stack and Queue Design Problems |
+| [Fancy Sequence](../13-design-problems/05-system-style-design.md#p14-fancy-sequence-leetcode-1622-hard) | [LeetCode 1622](https://leetcode.com/problems/fancy-sequence/) | Hard | System-Style Design Problems |
+| [Finding MK Average](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p4-finding-mk-average-leetcode-1825-hard) | [LeetCode 1825](https://leetcode.com/problems/finding-mk-average/) | Hard | Order Statistics and Policy-Based Trees |
+| [Design Movie Rental System](../13-design-problems/04-hashing-and-randomized-design.md#p11-design-movie-rental-system-leetcode-1912-hard) | [LeetCode 1912](https://leetcode.com/problems/design-movie-rental-system/) | Hard | Hashing and Randomized Design |
+| [Design a Text Editor](../13-design-problems/05-system-style-design.md#p11-design-a-text-editor-leetcode-2296-hard) | [LeetCode 2296](https://leetcode.com/problems/design-a-text-editor/) | Hard | System-Style Design Problems |
+| [Design Graph With Shortest Path Calculator](../08-graphs/18-graph-modeling-tricks.md#p1-design-graph-with-shortest-path-calculator-leetcode-2642-hard) | [LeetCode 2642](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) | Hard | Graph Modeling Tricks |
+
+## Design: iterator
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Two Sum IV - Input is a BST](../13-design-problems/03-iterators.md#p7-two-sum-iv---input-is-a-bst-leetcode-653-easy) | [LeetCode 653](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/) | Easy | Iterators |
+| [Binary Search Tree Iterator](../13-design-problems/03-iterators.md#p5-binary-search-tree-iterator-leetcode-173-medium) | [LeetCode 173](https://leetcode.com/problems/binary-search-tree-iterator/) | Medium | Iterators |
+| [Flatten 2D Vector](../13-design-problems/03-iterators.md#p2-flatten-2d-vector-leetcode-251-medium-premium) | [LeetCode 251](https://leetcode.com/problems/flatten-2d-vector/) (Premium) | Medium | Iterators |
+| [Zigzag Iterator](../13-design-problems/03-iterators.md#p3-zigzag-iterator-leetcode-281-medium-premium) | [LeetCode 281](https://leetcode.com/problems/zigzag-iterator/) (Premium) | Medium | Iterators |
+| [Peeking Iterator](../13-design-problems/03-iterators.md#p1-peeking-iterator-leetcode-284-medium) | [LeetCode 284](https://leetcode.com/problems/peeking-iterator/) | Medium | Iterators |
+| [Flatten Nested List Iterator](../13-design-problems/03-iterators.md#p6-flatten-nested-list-iterator-leetcode-341-medium) | [LeetCode 341](https://leetcode.com/problems/flatten-nested-list-iterator/) | Medium | Iterators |
+| [RLE Iterator](../13-design-problems/03-iterators.md#p4-rle-iterator-leetcode-900-medium) | [LeetCode 900](https://leetcode.com/problems/rle-iterator/) | Medium | Iterators |
+| [Iterator with remove](../13-design-problems/03-iterators.md#p8-iterator-with-remove-classic-hard) | Classic | Hard | Iterators |
+| [Resumable iterator](../13-design-problems/03-iterators.md#p9-resumable-iterator-classic-hard) | Classic | Hard | Iterators |
 
 ## Data structure implementation
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Design HashSet](../02-arrays-strings-hashing/03-hash-tables-from-zero.md#p1-design-hashset-leetcode-705-easy) | [LeetCode 705](https://leetcode.com/problems/design-hashset/) | Easy | Hash Tables From Zero |
+| [Design HashMap](../02-arrays-strings-hashing/03-hash-tables-from-zero.md#p2-design-hashmap-leetcode-706-easy) | [LeetCode 706](https://leetcode.com/problems/design-hashmap/) | Easy | Hash Tables From Zero |
+| [Check whether an array is a heap](../07-trees/11-heap-from-zero.md#p1-check-whether-an-array-is-a-heap-classic-easy) | Classic | Easy | Heaps and Priority Queues From Zero |
+| [Persistent stack](../12-advanced-data-structures/06-persistent-data-structures.md#p1-persistent-stack-classic-easy) | Classic | Easy | Persistent Data Structures |
+| [Implement Trie (Prefix Tree)](../07-trees/13-trie.md#p1-implement-trie-prefix-tree-leetcode-208-medium) | [LeetCode 208](https://leetcode.com/problems/implement-trie-prefix-tree/) | Medium | Trie (Prefix Tree) |
 | [Design Linked List](../03-linked-lists-stacks-queues/01-singly-linked-list.md#p6-design-linked-list-leetcode-707-medium) | [LeetCode 707](https://leetcode.com/problems/design-linked-list/) | Medium | Singly Linked List |
+| [B-Tree Insert and Search](../07-trees/10-b-tree-and-b-plus-tree.md#p1-b-tree-insert-and-search-classic-medium) | Classic | Medium | B-Trees and B+ Trees |
+| [Build heap in O(n)](../07-trees/11-heap-from-zero.md#p4-build-heap-in-on-classic-medium) | Classic | Medium | Heaps and Priority Queues From Zero |
+| [Cursor-based linked list](../03-linked-lists-stacks-queues/10-array-based-lists-and-memory.md#p1-cursor-based-linked-list-classic-medium) | Classic | Medium | Array-Based Lists and Memory |
+| [Heap sort](../07-trees/11-heap-from-zero.md#p6-heap-sort-classic-medium) | Classic | Medium | Heaps and Priority Queues From Zero |
+| [Implement a min heap](../07-trees/11-heap-from-zero.md#p3-implement-a-min-heap-classic-medium) | Classic | Medium | Heaps and Priority Queues From Zero |
+| [Leftist heap](../07-trees/12-advanced-heaps.md#p1-leftist-heap-classic-medium) | Classic | Medium | Advanced Heaps |
+| [Merge two binary heaps](../07-trees/11-heap-from-zero.md#p5-merge-two-binary-heaps-classic-medium) | Classic | Medium | Heaps and Priority Queues From Zero |
+| [Sparse Matrix With Linked Lists](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p14-sparse-matrix-with-linked-lists-classic-medium) | Classic | Medium | Linked List Problems |
+| [Threaded binary tree](../07-trees/02-tree-traversals.md#p10-threaded-binary-tree-classic-medium) | Classic | Medium | Tree Traversals |
 | [Two Stacks in One Array](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p17-two-stacks-in-one-array-classic-medium) | Classic | Medium | Stack From Zero |
 | [XOR Linked List](../03-linked-lists-stacks-queues/02-doubly-linked-list.md#p7-xor-linked-list-classic-medium) | Classic | Medium | Doubly Linked List |
+| [AA tree insert](../07-trees/15-more-tree-types.md#p2-aa-tree-insert-classic-hard) | Classic | Hard | More Tree Types |
+| [B+ Tree Insert and Range Scan](../07-trees/10-b-tree-and-b-plus-tree.md#p2-b-tree-insert-and-range-scan-classic-hard) | Classic | Hard | B-Trees and B+ Trees |
+| [Binomial heap](../07-trees/12-advanced-heaps.md#p3-binomial-heap-classic-hard) | Classic | Hard | Advanced Heaps |
+| [Cuckoo hashing](../02-arrays-strings-hashing/08-advanced-hashing.md#p3-cuckoo-hashing-classic-hard) | Classic | Hard | Advanced Hashing |
+| [Indexed priority queue with decrease-key](../07-trees/11-heap-from-zero.md#p9-indexed-priority-queue-with-decrease-key-classic-hard) | Classic | Hard | Heaps and Priority Queues From Zero |
 | [K Queues in One Array](../03-linked-lists-stacks-queues/08-circular-queue.md#p11-k-queues-in-one-array-classic-hard) | Classic | Hard | Circular Queue and Ring Buffer |
 | [K Stacks in One Array](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p18-k-stacks-in-one-array-classic-hard) | Classic | Hard | Stack From Zero |
+| [Left-leaning red-black tree insert](../07-trees/15-more-tree-types.md#p1-left-leaning-red-black-tree-insert-classic-hard) | Classic | Hard | More Tree Types |
+| [Order statistic tree with subtree sizes](../12-advanced-data-structures/07-order-statistics-and-pbds.md#p3-order-statistic-tree-with-subtree-sizes-classic-hard) | Classic | Hard | Order Statistics and Policy-Based Trees |
+| [Pairing heap](../07-trees/12-advanced-heaps.md#p2-pairing-heap-classic-hard) | Classic | Hard | Advanced Heaps |
+| [Red-black insertion with all fix-up cases](../07-trees/08-red-black-tree.md#p1-red-black-insertion-with-all-fix-up-cases-classic-hard) | Classic | Hard | Red-Black Trees |
+| [Tournament tree (loser tree)](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p5-tournament-tree-loser-tree-classic-hard) | Classic | Hard | External Sorting and Sorting Networks |
+| [B-Tree Delete](../07-trees/10-b-tree-and-b-plus-tree.md#p3-b-tree-delete-classic-advanced) | Classic | Advanced | B-Trees and B+ Trees |
+| [Fibonacci heap](../07-trees/12-advanced-heaps.md#p4-fibonacci-heap-classic-advanced) | Classic | Advanced | Advanced Heaps |
+| [Red-black deletion with all fix-up cases](../07-trees/08-red-black-tree.md#p2-red-black-deletion-with-all-fix-up-cases-classic-advanced) | Classic | Advanced | Red-Black Trees |
+| [van Emde Boas tree](../07-trees/15-more-tree-types.md#p3-van-emde-boas-tree-classic-advanced) | Classic | Advanced | More Tree Types |
 
 ## Simulation
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Fizz Buzz](../11-math-geometry-games/01-number-basics.md#p1-fizz-buzz-leetcode-412-easy) | [LeetCode 412](https://leetcode.com/problems/fizz-buzz/) | Easy | Number Basics |
+| [Lemonade Change](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p2-lemonade-change-leetcode-860-easy) | [LeetCode 860](https://leetcode.com/problems/lemonade-change/) | Easy | Greedy Foundations |
+| [Find Winner on a Tic Tac Toe Game](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p1-find-winner-on-a-tic-tac-toe-game-leetcode-1275-easy) | [LeetCode 1275](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/) | Easy | Simulation, Enumeration and Brainteasers |
 | [Zigzag Conversion](../02-arrays-strings-hashing/02-strings-from-zero.md#p12-zigzag-conversion-leetcode-6-medium) | [LeetCode 6](https://leetcode.com/problems/zigzag-conversion/) | Medium | Strings From Zero |
+| [Fraction to Recurring Decimal](../11-math-geometry-games/01-number-basics.md#p11-fraction-to-recurring-decimal-leetcode-166-medium) | [LeetCode 166](https://leetcode.com/problems/fraction-to-recurring-decimal/) | Medium | Number Basics |
+| [Champagne Tower](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p5-champagne-tower-leetcode-799-medium) | [LeetCode 799](https://leetcode.com/problems/champagne-tower/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Robot Bounded In Circle](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p2-robot-bounded-in-circle-leetcode-1041-medium) | [LeetCode 1041](https://leetcode.com/problems/robot-bounded-in-circle/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Maximum Profit of Operating a Centennial Wheel](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p7-maximum-profit-of-operating-a-centennial-wheel-leetcode-1599-medium) | [LeetCode 1599](https://leetcode.com/problems/maximum-profit-of-operating-a-centennial-wheel/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Walking Robot Simulation II](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p6-walking-robot-simulation-ii-leetcode-2069-medium) | [LeetCode 2069](https://leetcode.com/problems/walking-robot-simulation-ii/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Josephus Problem With a List and With the Recurrence](../03-linked-lists-stacks-queues/03-circular-linked-lists.md#p4-josephus-problem-with-a-list-and-with-the-recurrence-classic-medium) | Classic | Medium | Circular Linked Lists |
+| [Progressive task: a product catalog in four levels](../14-interview-practice/03-online-assessment-playbook.md#p2-progressive-task-a-product-catalog-in-four-levels-classic-medium) | Classic | Medium | Online Assessment Playbook |
+| [Token bucket rate limiter](../13-design-problems/05-system-style-design.md#p4-token-bucket-rate-limiter-classic-medium) | Classic | Medium | System-Style Design Problems |
 | [Text Justification](../02-arrays-strings-hashing/02-strings-from-zero.md#p17-text-justification-leetcode-68-hard) | [LeetCode 68](https://leetcode.com/problems/text-justification/) | Hard | Strings From Zero |
 | [Count The Repetitions](../05-core-patterns/03-fast-and-slow-pointers.md#p15-count-the-repetitions-leetcode-466-hard) | [LeetCode 466](https://leetcode.com/problems/count-the-repetitions/) | Hard | Fast and Slow Pointers |
+
+## Contribution technique
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sum of All Odd Length Subarrays](../05-core-patterns/18-contribution-technique.md#p1-sum-of-all-odd-length-subarrays-leetcode-1588-easy) | [LeetCode 1588](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/) | Easy | Contribution Technique |
+| [Total Hamming Distance](../05-core-patterns/17-bit-manipulation.md#p9-total-hamming-distance-leetcode-477-medium) | [LeetCode 477](https://leetcode.com/problems/total-hamming-distance/) | Medium | Bit Manipulation |
+| [Sum of Subarray Minimums](../05-core-patterns/12-monotonic-stack.md#p12-sum-of-subarray-minimums-leetcode-907-medium) | [LeetCode 907](https://leetcode.com/problems/sum-of-subarray-minimums/) | Medium | Monotonic Stack |
+| [Vowels of All Substrings](../05-core-patterns/18-contribution-technique.md#p2-vowels-of-all-substrings-leetcode-2063-medium) | [LeetCode 2063](https://leetcode.com/problems/vowels-of-all-substrings/) | Medium | Contribution Technique |
+| [Sum of Subarray Ranges](../05-core-patterns/12-monotonic-stack.md#p13-sum-of-subarray-ranges-leetcode-2104-medium) | [LeetCode 2104](https://leetcode.com/problems/sum-of-subarray-ranges/) | Medium | Monotonic Stack |
+| [Bitwise XOR of All Pairings](../05-core-patterns/18-contribution-technique.md#p3-bitwise-xor-of-all-pairings-leetcode-2425-medium) | [LeetCode 2425](https://leetcode.com/problems/bitwise-xor-of-all-pairings/) | Medium | Contribution Technique |
+| [Count Unique Characters of All Substrings of a Given String](../05-core-patterns/18-contribution-technique.md#p5-count-unique-characters-of-all-substrings-of-a-given-string-leetcode-828-hard) | [LeetCode 828](https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/) | Hard | Contribution Technique |
+| [Sum of Subsequence Widths](../05-core-patterns/18-contribution-technique.md#p6-sum-of-subsequence-widths-leetcode-891-hard) | [LeetCode 891](https://leetcode.com/problems/sum-of-subsequence-widths/) | Hard | Contribution Technique |
+| [Count Good Triplets in an Array](../12-advanced-data-structures/03-fenwick-tree.md#p5-count-good-triplets-in-an-array-leetcode-2179-hard) | [LeetCode 2179](https://leetcode.com/problems/count-good-triplets-in-an-array/) | Hard | Fenwick Tree (Binary Indexed Tree) |
+| [Total Appeal of A String](../05-core-patterns/18-contribution-technique.md#p4-total-appeal-of-a-string-leetcode-2262-hard) | [LeetCode 2262](https://leetcode.com/problems/total-appeal-of-a-string/) | Hard | Contribution Technique |
+| [Sum of Total Strength of Wizards](../05-core-patterns/18-contribution-technique.md#p7-sum-of-total-strength-of-wizards-leetcode-2281-hard) | [LeetCode 2281](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) | Hard | Contribution Technique |
+
+## Meet in the middle
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [4Sum II](../02-arrays-strings-hashing/04-hashing-patterns.md#p12-4sum-ii-leetcode-454-medium) | [LeetCode 454](https://leetcode.com/problems/4sum-ii/) | Medium | Hashing Patterns |
+| [Count subsets with sum at most S](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p2-count-subsets-with-sum-at-most-s-classic-medium) | Classic | Medium | Meet in the Middle |
+| [Subset sum with n = 40](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p1-subset-sum-with-n--40-classic-medium) | Classic | Medium | Meet in the Middle |
+| [Split Array With Same Average](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p5-split-array-with-same-average-leetcode-805-hard) | [LeetCode 805](https://leetcode.com/problems/split-array-with-same-average/) | Hard | Meet in the Middle |
+| [Closest Subsequence Sum](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p3-closest-subsequence-sum-leetcode-1755-hard) | [LeetCode 1755](https://leetcode.com/problems/closest-subsequence-sum/) | Hard | Meet in the Middle |
+| [Partition Array Into Two Arrays to Minimize Sum Difference](../06-recursion-backtracking-greedy/08-meet-in-the-middle.md#p4-partition-array-into-two-arrays-to-minimize-sum-difference-leetcode-2035-hard) | [LeetCode 2035](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/) | Hard | Meet in the Middle |
+| [Baby-step giant-step](../11-math-geometry-games/12-advanced-number-theory.md#p3-baby-step-giant-step-classic-hard) | Classic | Hard | Advanced Number Theory |
+
+## Gaussian elimination
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count spanning trees with Kirchhoff's theorem](../08-graphs/19-cuts-and-general-matching.md#p2-count-spanning-trees-with-kirchhoffs-theorem-classic-hard) | Classic | Hard | Cuts, General Matching and Graph Theory |
+| [Gaussian elimination](../11-math-geometry-games/09-gaussian-elimination-and-xor-basis.md#p2-gaussian-elimination-classic-hard) | Classic | Hard | Gaussian Elimination and XOR Basis |
+| [Lights out with Gaussian elimination modulo 2](../11-math-geometry-games/09-gaussian-elimination-and-xor-basis.md#p3-lights-out-with-gaussian-elimination-modulo-2-classic-advanced) | Classic | Advanced | Gaussian Elimination and XOR Basis |
+
+## XOR basis
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum subset XOR with a linear basis](../11-math-geometry-games/09-gaussian-elimination-and-xor-basis.md#p1-maximum-subset-xor-with-a-linear-basis-classic-medium) | Classic | Medium | Gaussian Elimination and XOR Basis |
+
+## FFT
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Multiply two big numbers](../11-math-geometry-games/10-fft-and-ntt.md#p2-multiply-two-big-numbers-classic-hard) | Classic | Hard | FFT and NTT |
+| [Multiply two polynomials with FFT](../11-math-geometry-games/10-fft-and-ntt.md#p1-multiply-two-polynomials-with-fft-classic-hard) | Classic | Hard | FFT and NTT |
+| [Count pairs with each possible sum using NTT](../11-math-geometry-games/10-fft-and-ntt.md#p3-count-pairs-with-each-possible-sum-using-ntt-classic-advanced) | Classic | Advanced | FFT and NTT |
 
 ## Ordered set
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Design Log Storage System](../13-design-problems/05-system-style-design.md#p6-design-log-storage-system-leetcode-635-medium-premium) | [LeetCode 635](https://leetcode.com/problems/design-log-storage-system/) (Premium) | Medium | System-Style Design Problems |
+| [My Calendar I](../05-core-patterns/09-merge-intervals.md#p8-my-calendar-i-leetcode-729-medium) | [LeetCode 729](https://leetcode.com/problems/my-calendar-i/) | Medium | Merge Intervals |
+| [Exam Room](../13-design-problems/05-system-style-design.md#p10-exam-room-leetcode-855-medium) | [LeetCode 855](https://leetcode.com/problems/exam-room/) | Medium | System-Style Design Problems |
+| [Stock Price Fluctuation](../13-design-problems/04-hashing-and-randomized-design.md#p9-stock-price-fluctuation-leetcode-2034-medium) | [LeetCode 2034](https://leetcode.com/problems/stock-price-fluctuation/) | Medium | Hashing and Randomized Design |
+| [Smallest Number in Infinite Set](../13-design-problems/02-stack-and-queue-design.md#p2-smallest-number-in-infinite-set-leetcode-2336-medium) | [LeetCode 2336](https://leetcode.com/problems/smallest-number-in-infinite-set/) | Medium | Stack and Queue Design Problems |
+| [Design a Food Rating System](../13-design-problems/05-system-style-design.md#p7-design-a-food-rating-system-leetcode-2353-medium) | [LeetCode 2353](https://leetcode.com/problems/design-a-food-rating-system/) | Medium | System-Style Design Problems |
+| [Minimum Absolute Difference Between Elements With Constraint](../05-core-patterns/19-ordered-set-patterns.md#p1-minimum-absolute-difference-between-elements-with-constraint-leetcode-2817-medium) | [LeetCode 2817](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) | Medium | Ordered Set Patterns |
+| [Consistent hashing](../12-advanced-data-structures/11-probabilistic-data-structures.md#p3-consistent-hashing-classic-medium) | Classic | Medium | Probabilistic Data Structures |
+| [The Skyline Problem](../05-core-patterns/07-difference-array-and-sweep-line.md#p15-the-skyline-problem-leetcode-218-hard) | [LeetCode 218](https://leetcode.com/problems/the-skyline-problem/) | Hard | Difference Arrays and Sweep Line |
 | [Contains Duplicate III](../07-trees/07-avl-tree.md#p8-contains-duplicate-iii-leetcode-220-hard) | [LeetCode 220](https://leetcode.com/problems/contains-duplicate-iii/) | Hard | AVL Trees |
+| [Data Stream as Disjoint Intervals](../05-core-patterns/09-merge-intervals.md#p10-data-stream-as-disjoint-intervals-leetcode-352-hard) | [LeetCode 352](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) | Hard | Merge Intervals |
+| [Max Sum of Rectangle No Larger Than K](../05-core-patterns/06-prefix-sums.md#p15-max-sum-of-rectangle-no-larger-than-k-leetcode-363-hard) | [LeetCode 363](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) | Hard | Prefix Sums |
+| [Max Stack](../13-design-problems/02-stack-and-queue-design.md#p4-max-stack-leetcode-716-hard-premium) | [LeetCode 716](https://leetcode.com/problems/max-stack/) (Premium) | Hard | Stack and Queue Design Problems |
+| [Odd Even Jump](../05-core-patterns/19-ordered-set-patterns.md#p4-odd-even-jump-leetcode-975-hard) | [LeetCode 975](https://leetcode.com/problems/odd-even-jump/) | Hard | Ordered Set Patterns |
+| [Dinner Plate Stacks](../13-design-problems/02-stack-and-queue-design.md#p5-dinner-plate-stacks-leetcode-1172-hard) | [LeetCode 1172](https://leetcode.com/problems/dinner-plate-stacks/) | Hard | Stack and Queue Design Problems |
+| [Find Servers That Handled Most Number of Requests](../05-core-patterns/19-ordered-set-patterns.md#p3-find-servers-that-handled-most-number-of-requests-leetcode-1606-hard) | [LeetCode 1606](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) | Hard | Ordered Set Patterns |
+| [Minimize Deviation in Array](../05-core-patterns/19-ordered-set-patterns.md#p2-minimize-deviation-in-array-leetcode-1675-hard) | [LeetCode 1675](https://leetcode.com/problems/minimize-deviation-in-array/) | Hard | Ordered Set Patterns |
+| [Design Movie Rental System](../13-design-problems/04-hashing-and-randomized-design.md#p11-design-movie-rental-system-leetcode-1912-hard) | [LeetCode 1912](https://leetcode.com/problems/design-movie-rental-system/) | Hard | Hashing and Randomized Design |
+| [Minimum Number of Visited Cells in a Grid](../08-graphs/04-bfs-shortest-path-patterns.md#p20-minimum-number-of-visited-cells-in-a-grid-leetcode-2617-hard) | [LeetCode 2617](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/) | Hard | BFS Shortest Path Patterns |
+| [Offline caching with Belady's rule](../06-recursion-backtracking-greedy/07-greedy-classics.md#p9-offline-caching-with-beladys-rule-classic-hard) | Classic | Hard | Classic Greedy Algorithms |
+| [van Emde Boas tree](../07-trees/15-more-tree-types.md#p3-van-emde-boas-tree-classic-advanced) | Classic | Advanced | More Tree Types |
+
+## Offline query processing
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Most Beautiful Item for Each Query](../05-core-patterns/20-offline-query-processing.md#p1-most-beautiful-item-for-each-query-leetcode-2070-medium) | [LeetCode 2070](https://leetcode.com/problems/most-beautiful-item-for-each-query/) | Medium | Offline Query Processing |
+| [Count distinct values in ranges with an offline Fenwick tree](../05-core-patterns/20-offline-query-processing.md#p2-count-distinct-values-in-ranges-with-an-offline-fenwick-tree-classic-medium) | Classic | Medium | Offline Query Processing |
+| [Maximum XOR With an Element From Array](../07-trees/13-trie.md#p8-maximum-xor-with-an-element-from-array-leetcode-1707-hard) | [LeetCode 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) | Hard | Trie (Prefix Tree) |
+| [Minimum Interval to Include Each Query](../05-core-patterns/09-merge-intervals.md#p11-minimum-interval-to-include-each-query-leetcode-1851-hard) | [LeetCode 1851](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | Merge Intervals |
+| [Maximum Number of Points From Grid Queries](../05-core-patterns/20-offline-query-processing.md#p3-maximum-number-of-points-from-grid-queries-leetcode-2503-hard) | [LeetCode 2503](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) | Hard | Offline Query Processing |
+| [Maximum Sum Queries](../05-core-patterns/20-offline-query-processing.md#p4-maximum-sum-queries-leetcode-2736-hard) | [LeetCode 2736](https://leetcode.com/problems/maximum-sum-queries/) | Hard | Offline Query Processing |
+| [Count distinct values in a range with Mo's algorithm](../12-advanced-data-structures/05-sqrt-decomposition-and-mos-algorithm.md#p2-count-distinct-values-in-a-range-with-mos-algorithm-classic-hard) | Classic | Hard | Sqrt Decomposition and Mo's Algorithm |
+
+## Prefix and suffix scan
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Best Time to Buy and Sell Stock](../02-arrays-strings-hashing/01-arrays-from-zero.md#p5-best-time-to-buy-and-sell-stock-leetcode-121-easy) | [LeetCode 121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | Arrays From Zero |
+| [Product of Array Except Self](../02-arrays-strings-hashing/01-arrays-from-zero.md#p8-product-of-array-except-self-leetcode-238-medium) | [LeetCode 238](https://leetcode.com/problems/product-of-array-except-self/) | Medium | Arrays From Zero |
+| [Shortest Unsorted Continuous Subarray](../02-arrays-strings-hashing/01-arrays-from-zero.md#p11-shortest-unsorted-continuous-subarray-leetcode-581-medium) | [LeetCode 581](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) | Medium | Arrays From Zero |
+| [Push Dominoes](../05-core-patterns/22-left-and-right-scans.md#p4-push-dominoes-leetcode-838-medium) | [LeetCode 838](https://leetcode.com/problems/push-dominoes/) | Medium | Left and Right Scans |
+| [Best Sightseeing Pair](../05-core-patterns/22-left-and-right-scans.md#p2-best-sightseeing-pair-leetcode-1014-medium) | [LeetCode 1014](https://leetcode.com/problems/best-sightseeing-pair/) | Medium | Left and Right Scans |
+| [Number of Ways to Select Buildings](../05-core-patterns/22-left-and-right-scans.md#p3-number-of-ways-to-select-buildings-leetcode-2222-medium) | [LeetCode 2222](https://leetcode.com/problems/number-of-ways-to-select-buildings/) | Medium | Left and Right Scans |
+| [Minimum Sum of Mountain Triplets II](../05-core-patterns/22-left-and-right-scans.md#p1-minimum-sum-of-mountain-triplets-ii-leetcode-2909-medium) | [LeetCode 2909](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-ii/) | Medium | Left and Right Scans |
+| [Count how often each prefix occurs](../10-string-algorithms/03-z-algorithm.md#p2-count-how-often-each-prefix-occurs-classic-medium) | Classic | Medium | Z-Algorithm |
+| [Candy](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p14-candy-leetcode-135-hard) | [LeetCode 135](https://leetcode.com/problems/candy/) | Hard | Greedy Foundations |
+| [Maximum Sum of 3 Non-Overlapping Subarrays](../05-core-patterns/22-left-and-right-scans.md#p5-maximum-sum-of-3-non-overlapping-subarrays-leetcode-689-hard) | [LeetCode 689](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) | Hard | Left and Right Scans |
+| [Minimum Number of Removals to Make Mountain Array](../09-dynamic-programming/06-longest-increasing-subsequence.md#p11-minimum-number-of-removals-to-make-mountain-array-leetcode-1671-hard) | [LeetCode 1671](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/) | Hard | Longest Increasing Subsequence |
+| [Maximum Product of the Length of Two Palindromic Substrings](../10-string-algorithms/01-palindromes-and-manacher.md#p7-maximum-product-of-the-length-of-two-palindromic-substrings-leetcode-1960-hard) | [LeetCode 1960](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) | Hard | Palindromes and Manacher's Algorithm |
+| [Minimum Difference in Sums After Removal of Elements](../05-core-patterns/22-left-and-right-scans.md#p6-minimum-difference-in-sums-after-removal-of-elements-leetcode-2163-hard) | [LeetCode 2163](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) | Hard | Left and Right Scans |
+
+## Reverse the process
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Pacific Atlantic Water Flow](../08-graphs/03-grid-graphs.md#p9-pacific-atlantic-water-flow-leetcode-417-medium) | [LeetCode 417](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | Grid Graphs |
+| [Broken Calculator](../05-core-patterns/21-transform-the-input.md#p3-broken-calculator-leetcode-991-medium) | [LeetCode 991](https://leetcode.com/problems/broken-calculator/) | Medium | Transform the Input |
+| [Reaching Points](../05-core-patterns/21-transform-the-input.md#p5-reaching-points-leetcode-780-hard) | [LeetCode 780](https://leetcode.com/problems/reaching-points/) | Hard | Transform the Input |
+
+## Coordinate compression
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Coordinate Compression](../05-core-patterns/21-transform-the-input.md#p1-coordinate-compression-classic-easy) | Classic | Easy | Transform the Input |
+| [Rectangle Area II](../12-advanced-data-structures/02-segment-tree-lazy-propagation.md#p6-rectangle-area-ii-leetcode-850-hard) | [LeetCode 850](https://leetcode.com/problems/rectangle-area-ii/) | Hard | Segment Tree With Lazy Propagation |
+| [Maximum Sum Queries](../05-core-patterns/20-offline-query-processing.md#p4-maximum-sum-queries-leetcode-2736-hard) | [LeetCode 2736](https://leetcode.com/problems/maximum-sum-queries/) | Hard | Offline Query Processing |
+| [Maximum Balanced Subsequence Sum](../09-dynamic-programming/15-dp-optimizations.md#p5-maximum-balanced-subsequence-sum-leetcode-2926-hard) | [LeetCode 2926](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) | Hard | DP Optimizations |
+
+## Separate the variables
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Number of Points with Cost](../09-dynamic-programming/03-grid-dp.md#p8-maximum-number-of-points-with-cost-leetcode-1937-medium) | [LeetCode 1937](https://leetcode.com/problems/maximum-number-of-points-with-cost/) | Medium | Grid DP |
+| [Count Number of Bad Pairs](../05-core-patterns/21-transform-the-input.md#p2-count-number-of-bad-pairs-leetcode-2364-medium) | [LeetCode 2364](https://leetcode.com/problems/count-number-of-bad-pairs/) | Medium | Transform the Input |
+| [Max Value of Equation](../05-core-patterns/13-monotonic-queue.md#p5-max-value-of-equation-leetcode-1499-hard) | [LeetCode 1499](https://leetcode.com/problems/max-value-of-equation/) | Hard | Monotonic Queue |
+| [Minimum Adjacent Swaps for K Consecutive Ones](../05-core-patterns/21-transform-the-input.md#p6-minimum-adjacent-swaps-for-k-consecutive-ones-leetcode-1703-hard) | [LeetCode 1703](https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/) | Hard | Transform the Input |
+
+## Removing absolute values
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum of Absolute Value Expression](../05-core-patterns/21-transform-the-input.md#p4-maximum-of-absolute-value-expression-leetcode-1131-medium) | [LeetCode 1131](https://leetcode.com/problems/maximum-of-absolute-value-expression/) | Medium | Transform the Input |
+
+## Median minimizes distance
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimum Moves to Equal Array Elements II](../04-sorting-searching/03-quick-sort-and-quickselect.md#p3-minimum-moves-to-equal-array-elements-ii-leetcode-462-medium) | [LeetCode 462](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/) | Medium | Quick Sort and Quickselect |
+| [Minimum Adjacent Swaps for K Consecutive Ones](../05-core-patterns/21-transform-the-input.md#p6-minimum-adjacent-swaps-for-k-consecutive-ones-leetcode-1703-hard) | [LeetCode 1703](https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/) | Hard | Transform the Input |
+
+## Invariants and parity
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Divisor Game](../11-math-geometry-games/08-game-theory.md#p2-divisor-game-leetcode-1025-easy) | [LeetCode 1025](https://leetcode.com/problems/divisor-game/) | Easy | Game Theory |
+| [Bulb Switcher](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p9-bulb-switcher-leetcode-319-medium) | [LeetCode 319](https://leetcode.com/problems/bulb-switcher/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Stone Game](../11-math-geometry-games/08-game-theory.md#p6-stone-game-leetcode-877-medium) | [LeetCode 877](https://leetcode.com/problems/stone-game/) | Medium | Game Theory |
+| [Remove Colored Pieces if Both Neighbors are the Same Color](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p8-remove-colored-pieces-if-both-neighbors-are-the-same-color-leetcode-2038-medium) | [LeetCode 2038](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Transform to Chessboard](../02-arrays-strings-hashing/05-matrix-problems.md#p16-transform-to-chessboard-leetcode-782-hard) | [LeetCode 782](https://leetcode.com/problems/transform-to-chessboard/) | Hard | Matrix Problems |
+
+## Constructive
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Beautiful Array](../06-recursion-backtracking-greedy/05-divide-and-conquer.md#p5-beautiful-array-leetcode-932-medium) | [LeetCode 932](https://leetcode.com/problems/beautiful-array/) | Medium | Divide and Conquer |
+| [Moving Stones Until Consecutive](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p10-moving-stones-until-consecutive-leetcode-1033-medium) | [LeetCode 1033](https://leetcode.com/problems/moving-stones-until-consecutive/) | Medium | Simulation, Enumeration and Brainteasers |
 
 ## Enumeration
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
-| [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium) | [LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/) | Medium | String Parsing and Log Processing |
+| [Analyze User Website Visit Pattern](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p11-analyze-user-website-visit-pattern-leetcode-1152-medium-premium) | [LeetCode 1152](https://leetcode.com/problems/analyze-user-website-visit-pattern/) (Premium) | Medium | String Parsing and Log Processing |
+| [Maximal Network Rank](../08-graphs/01-graph-from-zero.md#p5-maximal-network-rank-leetcode-1615-medium) | [LeetCode 1615](https://leetcode.com/problems/maximal-network-rank/) | Medium | Graphs From Zero |
+| [Detect Squares](../13-design-problems/04-hashing-and-randomized-design.md#p8-detect-squares-leetcode-2013-medium) | [LeetCode 2013](https://leetcode.com/problems/detect-squares/) | Medium | Hashing and Randomized Design |
+| [Count Triplets: geometric progression with ratio r](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p13-count-triplets-geometric-progression-with-ratio-r-classic-medium) | Classic | Medium | Simulation, Enumeration and Brainteasers |
+| [Find the Closest Palindrome](../11-math-geometry-games/01-number-basics.md#p15-find-the-closest-palindrome-leetcode-564-hard) | [LeetCode 564](https://leetcode.com/problems/find-the-closest-palindrome/) | Hard | Number Basics |
+| [Super Palindromes](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p15-super-palindromes-leetcode-906-hard) | [LeetCode 906](https://leetcode.com/problems/super-palindromes/) | Hard | Simulation, Enumeration and Brainteasers |
+| [Substring With Largest Variance](../05-core-patterns/08-kadane-and-subarray-dp.md#p9-substring-with-largest-variance-leetcode-2272-hard) | [LeetCode 2272](https://leetcode.com/problems/substring-with-largest-variance/) | Hard | Kadane's Algorithm |
+| [Create Components With Same Value](../07-trees/03-tree-dfs-problems.md#p27-create-components-with-same-value-leetcode-2440-hard) | [LeetCode 2440](https://leetcode.com/problems/create-components-with-same-value/) | Hard | Tree DFS Problems |
+
+## Regret greedy
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Furthest Building You Can Reach](../05-core-patterns/14-top-k-and-heaps.md#p10-furthest-building-you-can-reach-leetcode-1642-medium) | [LeetCode 1642](https://leetcode.com/problems/furthest-building-you-can-reach/) | Medium | Top K With Heaps |
+| [Course Schedule III](../06-recursion-backtracking-greedy/07-greedy-classics.md#p10-course-schedule-iii-leetcode-630-hard) | [LeetCode 630](https://leetcode.com/problems/course-schedule-iii/) | Hard | Classic Greedy Algorithms |
+| [Minimum Number of Refueling Stops](../06-recursion-backtracking-greedy/07-greedy-classics.md#p11-minimum-number-of-refueling-stops-leetcode-871-hard) | [LeetCode 871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) | Hard | Classic Greedy Algorithms |
+
+## Bidirectional BFS
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Word Ladder](../08-graphs/04-bfs-shortest-path-patterns.md#p10-word-ladder-leetcode-127-hard) | [LeetCode 127](https://leetcode.com/problems/word-ladder/) | Hard | BFS Shortest Path Patterns |
+
+## Ternary search
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Ternary search on a unimodal array](../04-sorting-searching/08-other-searches.md#p6-ternary-search-on-a-unimodal-array-classic-medium) | Classic | Medium | Other Searching Algorithms |
 
 ## Run-length grouping
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Summary Ranges](../02-arrays-strings-hashing/01-arrays-from-zero.md#p3-summary-ranges-leetcode-228-easy) | [LeetCode 228](https://leetcode.com/problems/summary-ranges/) | Easy | Arrays From Zero |
+| [Find Mode in Binary Search Tree](../07-trees/06-bst-from-zero.md#p5-find-mode-in-binary-search-tree-leetcode-501-easy) | [LeetCode 501](https://leetcode.com/problems/find-mode-in-binary-search-tree/) | Easy | Binary Search Trees From Zero |
+| [Long Pressed Name](../05-core-patterns/02-two-pointers-same-direction.md#p5-long-pressed-name-leetcode-925-easy) | [LeetCode 925](https://leetcode.com/problems/long-pressed-name/) | Easy | Two Pointers: Same Direction |
+| [Run-length encoding and decoding](../10-string-algorithms/09-data-compression.md#p1-run-length-encoding-and-decoding-classic-easy) | Classic | Easy | Data Compression |
 | [Count and Say](../02-arrays-strings-hashing/02-strings-from-zero.md#p13-count-and-say-leetcode-38-medium) | [LeetCode 38](https://leetcode.com/problems/count-and-say/) | Medium | Strings From Zero |
 | [String Compression](../02-arrays-strings-hashing/02-strings-from-zero.md#p14-string-compression-leetcode-443-medium) | [LeetCode 443](https://leetcode.com/problems/string-compression/) | Medium | Strings From Zero |
+| [Strong Password Checker](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p13-strong-password-checker-leetcode-420-hard) | [LeetCode 420](https://leetcode.com/problems/strong-password-checker/) | Hard | String Parsing and Log Processing |
+
+## Pair counting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count Number of Bad Pairs](../05-core-patterns/21-transform-the-input.md#p2-count-number-of-bad-pairs-leetcode-2364-medium) | [LeetCode 2364](https://leetcode.com/problems/count-number-of-bad-pairs/) | Medium | Transform the Input |
+| [Number of Disc Intersections](../05-core-patterns/07-difference-array-and-sweep-line.md#p10-number-of-disc-intersections-classic-medium) | Classic | Medium | Difference Arrays and Sweep Line |
+| [Count pairs with each possible sum using NTT](../11-math-geometry-games/10-fft-and-ntt.md#p3-count-pairs-with-each-possible-sum-using-ntt-classic-advanced) | Classic | Advanced | FFT and NTT |
+
+## Permutation cycles
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimum Number of Operations to Sort a Binary Tree by Level](../05-core-patterns/10-cyclic-sort.md#p6-minimum-number-of-operations-to-sort-a-binary-tree-by-level-leetcode-2471-medium) | [LeetCode 2471](https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/) | Medium | Cyclic Sort and Index as Hash |
+| [Cycle sort](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p3-cycle-sort-classic-medium) | Classic | Medium | External Sorting and Sorting Networks |
+| [Minimum Swaps to Sort an Array](../05-core-patterns/10-cyclic-sort.md#p5-minimum-swaps-to-sort-an-array-classic-medium) | Classic | Medium | Cyclic Sort and Index as Hash |
+| [Couples Holding Hands](../05-core-patterns/10-cyclic-sort.md#p8-couples-holding-hands-leetcode-765-hard) | [LeetCode 765](https://leetcode.com/problems/couples-holding-hands/) | Hard | Cyclic Sort and Index as Hash |
+
+## K-th by counting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Median of a Row Wise Sorted Matrix](../04-sorting-searching/07-binary-search-on-answer.md#p10-median-of-a-row-wise-sorted-matrix-leetcode-2387-medium-premium) | [LeetCode 2387](https://leetcode.com/problems/median-of-a-row-wise-sorted-matrix/) (Premium) | Medium | Binary Search on the Answer |
+| [k-th smallest with binary descent](../12-advanced-data-structures/03-fenwick-tree.md#p3-k-th-smallest-with-binary-descent-classic-medium) | Classic | Medium | Fenwick Tree (Binary Indexed Tree) |
+| [Permutation Sequence](../06-recursion-backtracking-greedy/03-backtracking-permutations-combinations.md#p9-permutation-sequence-leetcode-60-hard) | [LeetCode 60](https://leetcode.com/problems/permutation-sequence/) | Hard | Backtracking: Permutations and Combinations |
+| [K-th Smallest in Lexicographical Order](../07-trees/13-trie.md#p13-k-th-smallest-in-lexicographical-order-leetcode-440-hard) | [LeetCode 440](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) | Hard | Trie (Prefix Tree) |
+| [Kth Smallest Number in Multiplication Table](../04-sorting-searching/07-binary-search-on-answer.md#p13-kth-smallest-number-in-multiplication-table-leetcode-668-hard) | [LeetCode 668](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) | Hard | Binary Search on the Answer |
+| [Find K-th Smallest Pair Distance](../04-sorting-searching/07-binary-search-on-answer.md#p14-find-k-th-smallest-pair-distance-leetcode-719-hard) | [LeetCode 719](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | Hard | Binary Search on the Answer |
+| [Nth Magical Number](../04-sorting-searching/07-binary-search-on-answer.md#p15-nth-magical-number-leetcode-878-hard) | [LeetCode 878](https://leetcode.com/problems/nth-magical-number/) | Hard | Binary Search on the Answer |
+| [Kth Smallest Instructions](../11-math-geometry-games/04-combinatorics.md#p9-kth-smallest-instructions-leetcode-1643-hard) | [LeetCode 1643](https://leetcode.com/problems/kth-smallest-instructions/) | Hard | Combinatorics |
+| [k-th smallest value in a range](../12-advanced-data-structures/06-persistent-data-structures.md#p4-k-th-smallest-value-in-a-range-classic-hard) | Classic | Hard | Persistent Data Structures |
+| [k-th lexicographic substring](../10-string-algorithms/07-suffix-automaton-and-suffix-tree.md#p4-k-th-lexicographic-substring-classic-advanced) | Classic | Advanced | Suffix Automaton and Suffix Tree |
+
+## Inclusion-exclusion
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Inclusion-exclusion: count numbers divisible by a or b](../11-math-geometry-games/04-combinatorics.md#p3-inclusion-exclusion-count-numbers-divisible-by-a-or-b-classic-easy) | Classic | Easy | Combinatorics |
+| [Derangements](../11-math-geometry-games/04-combinatorics.md#p7-derangements-classic-medium) | Classic | Medium | Combinatorics |
+| [Nth Magical Number](../04-sorting-searching/07-binary-search-on-answer.md#p15-nth-magical-number-leetcode-878-hard) | [LeetCode 878](https://leetcode.com/problems/nth-magical-number/) | Hard | Binary Search on the Answer |
+
+## Harmonic enumeration
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count pairs with GCD equal to k](../11-math-geometry-games/11-gcd-counting-and-mobius.md#p1-count-pairs-with-gcd-equal-to-k-classic-medium) | Classic | Medium | GCD Counting and Mobius Inversion |
+| [Number of Different Subsequences GCDs](../11-math-geometry-games/11-gcd-counting-and-mobius.md#p3-number-of-different-subsequences-gcds-leetcode-1819-hard) | [LeetCode 1819](https://leetcode.com/problems/number-of-different-subsequences-gcds/) | Hard | GCD Counting and Mobius Inversion |
+
+## Virtual node
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Trapping Rain Water II](../08-graphs/18-graph-modeling-tricks.md#p2-trapping-rain-water-ii-leetcode-407-hard) | [LeetCode 407](https://leetcode.com/problems/trapping-rain-water-ii/) | Hard | Graph Modeling Tricks |
+| [Optimize Water Distribution in a Village](../08-graphs/11-minimum-spanning-tree.md#p5-optimize-water-distribution-in-a-village-leetcode-1168-hard-premium) | [LeetCode 1168](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) (Premium) | Hard | Minimum Spanning Trees |
+| [Johnson's algorithm](../08-graphs/10-floyd-warshall-and-all-pairs.md#p7-johnsons-algorithm-classic-advanced) | Classic | Advanced | Floyd-Warshall and All-Pairs Paths |
+
+## DP on a DAG
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Longest Increasing Path in a Matrix](../08-graphs/06-topological-sort.md#p9-longest-increasing-path-in-a-matrix-leetcode-329-hard) | [LeetCode 329](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Hard | Topological Sort |
+| [Parallel Courses III](../08-graphs/06-topological-sort.md#p8-parallel-courses-iii-leetcode-2050-hard) | [LeetCode 2050](https://leetcode.com/problems/parallel-courses-iii/) | Hard | Topological Sort |
 
 ## Functional graph
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Maximum Employees to Be Invited to a Meeting](../08-graphs/12-strongly-connected-components.md#p5-maximum-employees-to-be-invited-to-a-meeting-leetcode-2127-hard) | [LeetCode 2127](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/) | Hard | Strongly Connected Components |
+| [Longest Cycle in a Graph](../08-graphs/12-strongly-connected-components.md#p3-longest-cycle-in-a-graph-leetcode-2360-hard) | [LeetCode 2360](https://leetcode.com/problems/longest-cycle-in-a-graph/) | Hard | Strongly Connected Components |
+| [Maximize Value of Function in a Ball Passing Game](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p8-maximize-value-of-function-in-a-ball-passing-game-leetcode-2836-hard) | [LeetCode 2836](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/) | Hard | LCA and Binary Lifting |
 | [Count Visited Nodes in a Directed Graph](../05-core-patterns/03-fast-and-slow-pointers.md#p14-count-visited-nodes-in-a-directed-graph-leetcode-2876-hard) | [LeetCode 2876](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) | Hard | Fast and Slow Pointers |
+
+## Lowest common ancestor
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Lowest Common Ancestor of a Binary Search Tree](../07-trees/06-bst-from-zero.md#p9-lowest-common-ancestor-of-a-binary-search-tree-leetcode-235-medium) | [LeetCode 235](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | Medium | Binary Search Trees From Zero |
+| [Lowest Common Ancestor of a Binary Tree](../07-trees/03-tree-dfs-problems.md#p19-lowest-common-ancestor-of-a-binary-tree-leetcode-236-medium) | [LeetCode 236](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | Medium | Tree DFS Problems |
+| [Lowest Common Ancestor of a Binary Tree III](../07-trees/03-tree-dfs-problems.md#p20-lowest-common-ancestor-of-a-binary-tree-iii-leetcode-1650-medium-premium) | [LeetCode 1650](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/) (Premium) | Medium | Tree DFS Problems |
+| [Step-By-Step Directions From a Binary Tree Node to Another](../07-trees/03-tree-dfs-problems.md#p24-step-by-step-directions-from-a-binary-tree-node-to-another-leetcode-2096-medium) | [LeetCode 2096](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) | Medium | Tree DFS Problems |
+| [LCA with binary lifting](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p3-lca-with-binary-lifting-classic-medium) | Classic | Medium | LCA and Binary Lifting |
+| [Minimum Edge Weight Equilibrium Queries in a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p7-minimum-edge-weight-equilibrium-queries-in-a-tree-leetcode-2846-hard) | [LeetCode 2846](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/) | Hard | LCA and Binary Lifting |
+| [LCA with Euler tour and sparse table](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p4-lca-with-euler-tour-and-sparse-table-classic-hard) | Classic | Hard | LCA and Binary Lifting |
+
+## Rerooting DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sum of Distances in Tree](../09-dynamic-programming/11-tree-dp.md#p5-sum-of-distances-in-tree-leetcode-834-hard) | [LeetCode 834](https://leetcode.com/problems/sum-of-distances-in-tree/) | Hard | Tree DP |
+
+## Euler tour
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Smallest Missing Genetic Value in Each Subtree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p6-smallest-missing-genetic-value-in-each-subtree-leetcode-2003-hard) | [LeetCode 2003](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) | Hard | LCA and Binary Lifting |
+| [Minimum Score After Removals on a Tree](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p5-minimum-score-after-removals-on-a-tree-leetcode-2322-hard) | [LeetCode 2322](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) | Hard | LCA and Binary Lifting |
+| [LCA with Euler tour and sparse table](../12-advanced-data-structures/09-lca-and-binary-lifting.md#p4-lca-with-euler-tour-and-sparse-table-classic-hard) | Classic | Hard | LCA and Binary Lifting |
+
+## Small-to-large merging
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Small-to-large merging on a tree](../12-advanced-data-structures/10-heavy-light-and-centroid-decomposition.md#p1-small-to-large-merging-on-a-tree-classic-medium) | Classic | Medium | Heavy-Light and Centroid Decomposition |
+
+## Sum over subsets
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Sum over subsets DP](../09-dynamic-programming/15-dp-optimizations.md#p2-sum-over-subsets-dp-classic-medium) | Classic | Medium | DP Optimizations |
+
+## Lazy deletion
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Stock Price Fluctuation](../13-design-problems/04-hashing-and-randomized-design.md#p9-stock-price-fluctuation-leetcode-2034-medium) | [LeetCode 2034](https://leetcode.com/problems/stock-price-fluctuation/) | Medium | Hashing and Randomized Design |
+| [Max Stack](../13-design-problems/02-stack-and-queue-design.md#p4-max-stack-leetcode-716-hard-premium) | [LeetCode 716](https://leetcode.com/problems/max-stack/) (Premium) | Hard | Stack and Queue Design Problems |
+| [Minimum Pair Removal to Sort Array II](../03-linked-lists-stacks-queues/04-linked-list-problems.md#p16-minimum-pair-removal-to-sort-array-ii-leetcode-3510-hard) | [LeetCode 3510](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) | Hard | Linked List Problems |
 
 ## Bitset speed-up
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [Maximum Total Reward Using Operations II](../09-dynamic-programming/04-zero-one-knapsack.md#p14-maximum-total-reward-using-operations-ii-leetcode-3181-hard) | [LeetCode 3181](https://leetcode.com/problems/maximum-total-reward-using-operations-ii/) | Hard | 0/1 Knapsack |
+| [Lights out with Gaussian elimination modulo 2](../11-math-geometry-games/09-gaussian-elimination-and-xor-basis.md#p3-lights-out-with-gaussian-elimination-modulo-2-classic-advanced) | Classic | Advanced | Gaussian Elimination and XOR Basis |
 
 ## State machine parsing
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
 | [Remove Comments](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p9-remove-comments-leetcode-722-medium) | [LeetCode 722](https://leetcode.com/problems/remove-comments/) | Medium | String Parsing and Log Processing |
+| [Valid Number](../10-string-algorithms/08-finite-automata-and-regex.md#p2-valid-number-leetcode-65-hard) | [LeetCode 65](https://leetcode.com/problems/valid-number/) | Hard | Finite Automata and Regex |
+| [Tag Validator](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p12-tag-validator-leetcode-591-hard) | [LeetCode 591](https://leetcode.com/problems/tag-validator/) | Hard | String Parsing and Log Processing |
+
+## Finite automaton
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Build a KMP automaton](../10-string-algorithms/08-finite-automata-and-regex.md#p1-build-a-kmp-automaton-classic-medium) | Classic | Medium | Finite Automata and Regex |
+| [Valid Number](../10-string-algorithms/08-finite-automata-and-regex.md#p2-valid-number-leetcode-65-hard) | [LeetCode 65](https://leetcode.com/problems/valid-number/) | Hard | Finite Automata and Regex |
+| [Regex matching by NFA simulation](../10-string-algorithms/08-finite-automata-and-regex.md#p3-regex-matching-by-nfa-simulation-classic-hard) | Classic | Hard | Finite Automata and Regex |
+
+## Automaton DP
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Find All Good Strings](../10-string-algorithms/08-finite-automata-and-regex.md#p4-find-all-good-strings-leetcode-1397-hard) | [LeetCode 1397](https://leetcode.com/problems/find-all-good-strings/) | Hard | Finite Automata and Regex |
+
+## Branch and bound
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Fair Distribution of Cookies](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p8-fair-distribution-of-cookies-leetcode-2305-medium) | [LeetCode 2305](https://leetcode.com/problems/fair-distribution-of-cookies/) | Medium | Backtracking: Constraint Search |
+| [Branch and bound for 0/1 knapsack](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p15-branch-and-bound-for-01-knapsack-classic-hard) | Classic | Hard | Backtracking: Constraint Search |
+
+## Interactive problem
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [First Bad Version](../04-sorting-searching/06-binary-search-basics.md#p4-first-bad-version-leetcode-278-easy) | [LeetCode 278](https://leetcode.com/problems/first-bad-version/) | Easy | Binary Search Basics |
+| [Guess Number Higher or Lower](../04-sorting-searching/06-binary-search-basics.md#p2-guess-number-higher-or-lower-leetcode-374-easy) | [LeetCode 374](https://leetcode.com/problems/guess-number-higher-or-lower/) | Easy | Binary Search Basics |
+| [Find a hidden number with a limited number of queries](../05-core-patterns/23-interactive-problems.md#p1-find-a-hidden-number-with-a-limited-number-of-queries-classic-easy) | Classic | Easy | Interactive Problems |
+| [Find the Celebrity](../05-core-patterns/23-interactive-problems.md#p2-find-the-celebrity-leetcode-277-medium-premium) | [LeetCode 277](https://leetcode.com/problems/find-the-celebrity/) (Premium) | Medium | Interactive Problems |
+| [Search in a Sorted Array of Unknown Size](../04-sorting-searching/08-other-searches.md#p3-search-in-a-sorted-array-of-unknown-size-leetcode-702-medium-premium) | [LeetCode 702](https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/) (Premium) | Medium | Other Searching Algorithms |
+| [Robot Room Cleaner](../05-core-patterns/23-interactive-problems.md#p4-robot-room-cleaner-leetcode-489-hard-premium) | [LeetCode 489](https://leetcode.com/problems/robot-room-cleaner/) (Premium) | Hard | Interactive Problems |
+| [Guess the Word](../05-core-patterns/23-interactive-problems.md#p3-guess-the-word-leetcode-843-hard) | [LeetCode 843](https://leetcode.com/problems/guess-the-word/) | Hard | Interactive Problems |
+| [Find in Mountain Array](../04-sorting-searching/08-other-searches.md#p7-find-in-mountain-array-leetcode-1095-hard) | [LeetCode 1095](https://leetcode.com/problems/find-in-mountain-array/) | Hard | Other Searching Algorithms |
+
+## Candidate elimination
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Find Center of Star Graph](../08-graphs/01-graph-from-zero.md#p1-find-center-of-star-graph-leetcode-1791-easy) | [LeetCode 1791](https://leetcode.com/problems/find-center-of-star-graph/) | Easy | Graphs From Zero |
+| [Minimum and maximum in 3n/2 comparisons](../04-sorting-searching/03-quick-sort-and-quickselect.md#p1-minimum-and-maximum-in-3n2-comparisons-classic-easy) | Classic | Easy | Quick Sort and Quickselect |
+| [Search a 2D Matrix II](../02-arrays-strings-hashing/05-matrix-problems.md#p12-search-a-2d-matrix-ii-leetcode-240-medium) | [LeetCode 240](https://leetcode.com/problems/search-a-2d-matrix-ii/) | Medium | Matrix Problems |
+| [Find the Celebrity](../05-core-patterns/23-interactive-problems.md#p2-find-the-celebrity-leetcode-277-medium-premium) | [LeetCode 277](https://leetcode.com/problems/find-the-celebrity/) (Premium) | Medium | Interactive Problems |
+| [Second largest in n + log n comparisons](../04-sorting-searching/03-quick-sort-and-quickselect.md#p5-second-largest-in-n--log-n-comparisons-classic-medium) | Classic | Medium | Quick Sort and Quickselect |
+| [Guess the Word](../05-core-patterns/23-interactive-problems.md#p3-guess-the-word-leetcode-843-hard) | [LeetCode 843](https://leetcode.com/problems/guess-the-word/) | Hard | Interactive Problems |
+
+## Approximation algorithm
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Ski rental](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p1-ski-rental-classic-easy) | Classic | Easy | NP-Hard Problems and Approximation |
+| [First-fit decreasing bin packing](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p3-first-fit-decreasing-bin-packing-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Greedy set cover](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p4-greedy-set-cover-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Vertex cover 2-approximation](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p2-vertex-cover-2-approximation-classic-medium) | Classic | Medium | NP-Hard Problems and Approximation |
+| [Metric TSP with an MST](../06-recursion-backtracking-greedy/09-np-hard-and-approximation.md#p5-metric-tsp-with-an-mst-classic-hard) | Classic | Hard | NP-Hard Problems and Approximation |
+
+## Concurrency
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Print in Order](../13-design-problems/06-concurrency-basics.md#p1-print-in-order-leetcode-1114-easy) | [LeetCode 1114](https://leetcode.com/problems/print-in-order/) | Easy | Concurrency Basics |
+| [Traffic Light Controlled Intersection](../13-design-problems/06-concurrency-basics.md#p2-traffic-light-controlled-intersection-leetcode-1279-easy-premium) | [LeetCode 1279](https://leetcode.com/problems/traffic-light-controlled-intersection/) (Premium) | Easy | Concurrency Basics |
+| [Print FooBar Alternately](../13-design-problems/06-concurrency-basics.md#p3-print-foobar-alternately-leetcode-1115-medium) | [LeetCode 1115](https://leetcode.com/problems/print-foobar-alternately/) | Medium | Concurrency Basics |
+| [Print Zero Even Odd](../13-design-problems/06-concurrency-basics.md#p4-print-zero-even-odd-leetcode-1116-medium) | [LeetCode 1116](https://leetcode.com/problems/print-zero-even-odd/) | Medium | Concurrency Basics |
+| [Building H2O](../13-design-problems/06-concurrency-basics.md#p8-building-h2o-leetcode-1117-medium) | [LeetCode 1117](https://leetcode.com/problems/building-h2o/) | Medium | Concurrency Basics |
+| [Design Bounded Blocking Queue](../13-design-problems/06-concurrency-basics.md#p6-design-bounded-blocking-queue-leetcode-1188-medium-premium) | [LeetCode 1188](https://leetcode.com/problems/design-bounded-blocking-queue/) (Premium) | Medium | Concurrency Basics |
+| [Fizz Buzz Multithreaded](../13-design-problems/06-concurrency-basics.md#p5-fizz-buzz-multithreaded-leetcode-1195-medium) | [LeetCode 1195](https://leetcode.com/problems/fizz-buzz-multithreaded/) | Medium | Concurrency Basics |
+| [The Dining Philosophers](../13-design-problems/06-concurrency-basics.md#p7-the-dining-philosophers-leetcode-1226-medium) | [LeetCode 1226](https://leetcode.com/problems/the-dining-philosophers/) | Medium | Concurrency Basics |
+| [Web Crawler Multithreaded](../13-design-problems/06-concurrency-basics.md#p9-web-crawler-multithreaded-leetcode-1242-medium-premium) | [LeetCode 1242](https://leetcode.com/problems/web-crawler-multithreaded/) (Premium) | Medium | Concurrency Basics |
+| [Read-write lock that does not starve writers](../13-design-problems/06-concurrency-basics.md#p11-read-write-lock-that-does-not-starve-writers-classic-hard) | Classic | Hard | Concurrency Basics |
+| [Thread pool with futures](../13-design-problems/06-concurrency-basics.md#p10-thread-pool-with-futures-classic-hard) | Classic | Hard | Concurrency Basics |
 
 ## String parsing
 
 | Problem | Source | Difficulty | Chapter |
 |---|---|---|---|
+| [Word Pattern](../02-arrays-strings-hashing/04-hashing-patterns.md#p7-word-pattern-leetcode-290-easy) | [LeetCode 290](https://leetcode.com/problems/word-pattern/) | Easy | Hashing Patterns |
+| [Valid Word Abbreviation](../05-core-patterns/02-two-pointers-same-direction.md#p6-valid-word-abbreviation-leetcode-408-easy-premium) | [LeetCode 408](https://leetcode.com/problems/valid-word-abbreviation/) (Premium) | Easy | Two Pointers: Same Direction |
 | [Unique Email Addresses](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p1-unique-email-addresses-leetcode-929-easy) | [LeetCode 929](https://leetcode.com/problems/unique-email-addresses/) | Easy | String Parsing and Log Processing |
 | [Reformat Date](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p2-reformat-date-leetcode-1507-easy) | [LeetCode 1507](https://leetcode.com/problems/reformat-date/) | Easy | String Parsing and Log Processing |
 | [Simplify Path](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p11-simplify-path-leetcode-71-medium) | [LeetCode 71](https://leetcode.com/problems/simplify-path/) | Medium | Stack From Zero |
 | [Compare Version Numbers](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p6-compare-version-numbers-leetcode-165-medium) | [LeetCode 165](https://leetcode.com/problems/compare-version-numbers/) | Medium | String Parsing and Log Processing |
+| [Encode and Decode Strings](../02-arrays-strings-hashing/04-hashing-patterns.md#p15-encode-and-decode-strings-leetcode-271-medium-premium) | [LeetCode 271](https://leetcode.com/problems/encode-and-decode-strings/) (Premium) | Medium | Hashing Patterns |
 | [Validate IP Address](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p8-validate-ip-address-leetcode-468-medium) | [LeetCode 468](https://leetcode.com/problems/validate-ip-address/) | Medium | String Parsing and Log Processing |
 | [Find Duplicate File in System](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p7-find-duplicate-file-in-system-leetcode-609-medium) | [LeetCode 609](https://leetcode.com/problems/find-duplicate-file-in-system/) | Medium | String Parsing and Log Processing |
 | [Exclusive Time of Functions](../03-linked-lists-stacks-queues/05-stack-from-zero.md#p16-exclusive-time-of-functions-leetcode-636-medium) | [LeetCode 636](https://leetcode.com/problems/exclusive-time-of-functions/) | Medium | Stack From Zero |
 | [Invalid Transactions](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p10-invalid-transactions-leetcode-1169-medium) | [LeetCode 1169](https://leetcode.com/problems/invalid-transactions/) | Medium | String Parsing and Log Processing |
+| [Contest scoreboard from standard input](../14-interview-practice/03-online-assessment-playbook.md#p1-contest-scoreboard-from-standard-input-classic-medium) | Classic | Medium | Online Assessment Playbook |
+| [Number of Atoms](../03-linked-lists-stacks-queues/06-stack-expressions-and-parentheses.md#p18-number-of-atoms-leetcode-726-hard) | [LeetCode 726](https://leetcode.com/problems/number-of-atoms/) | Hard | Stacks for Expressions and Parentheses |
 
 ## Date and time arithmetic
 
@@ -467,3 +2736,187 @@ Practice one pattern at a time. Problems run from easiest to hardest.
 | [Day of the Year](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p3-day-of-the-year-leetcode-1154-easy) | [LeetCode 1154](https://leetcode.com/problems/day-of-the-year/) | Easy | String Parsing and Log Processing |
 | [Day of the Week](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p4-day-of-the-week-leetcode-1185-easy) | [LeetCode 1185](https://leetcode.com/problems/day-of-the-week/) | Easy | String Parsing and Log Processing |
 | [Number of Days Between Two Dates](../02-arrays-strings-hashing/07-string-parsing-and-log-processing.md#p5-number-of-days-between-two-dates-leetcode-1360-easy) | [LeetCode 1360](https://leetcode.com/problems/number-of-days-between-two-dates/) | Easy | String Parsing and Log Processing |
+
+## Difference constraints
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimum Time to Complete All Tasks](../08-graphs/09-bellman-ford-and-spfa.md#p7-minimum-time-to-complete-all-tasks-leetcode-2589-hard) | [LeetCode 2589](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/) | Hard | Bellman-Ford and SPFA |
+| [System of Difference Constraints](../08-graphs/09-bellman-ford-and-spfa.md#p6-system-of-difference-constraints-classic-hard) | Classic | Hard | Bellman-Ford and SPFA |
+
+## Graph coloring
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Flower Planting With No Adjacent](../08-graphs/05-cycle-detection-and-bipartite.md#p1-flower-planting-with-no-adjacent-leetcode-1042-medium) | [LeetCode 1042](https://leetcode.com/problems/flower-planting-with-no-adjacent/) | Medium | Cycle Detection and Bipartite Graphs |
+| [Graph m-coloring](../06-recursion-backtracking-greedy/04-backtracking-constraint-search.md#p5-graph-m-coloring-classic-medium) | Classic | Medium | Backtracking: Constraint Search |
+
+## Stable matching
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Stable marriage with Gale-Shapley](../08-graphs/16-bipartite-matching.md#p5-stable-marriage-with-gale-shapley-classic-medium) | Classic | Medium | Bipartite Matching |
+
+## Global min cut
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Stoer-Wagner global minimum cut](../08-graphs/19-cuts-and-general-matching.md#p3-stoer-wagner-global-minimum-cut-classic-advanced) | Classic | Advanced | Cuts, General Matching and Graph Theory |
+
+## Data compression
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Run-length encoding and decoding](../10-string-algorithms/09-data-compression.md#p1-run-length-encoding-and-decoding-classic-easy) | Classic | Easy | Data Compression |
+| [Huffman coding](../06-recursion-backtracking-greedy/07-greedy-classics.md#p5-huffman-coding-classic-medium) | Classic | Medium | Classic Greedy Algorithms |
+| [Huffman encode and decode](../10-string-algorithms/09-data-compression.md#p2-huffman-encode-and-decode-classic-medium) | Classic | Medium | Data Compression |
+| [LZW encode and decode](../10-string-algorithms/09-data-compression.md#p3-lzw-encode-and-decode-classic-medium) | Classic | Medium | Data Compression |
+| [Burrows-Wheeler transform](../10-string-algorithms/09-data-compression.md#p4-burrows-wheeler-transform-classic-hard) | Classic | Hard | Data Compression |
+
+## External sorting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [External merge sort simulation](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p4-external-merge-sort-simulation-classic-medium) | Classic | Medium | External Sorting and Sorting Networks |
+
+## Sorting network
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [A sorting network for 4 inputs](../04-sorting-searching/09-external-sorting-and-sorting-networks.md#p1-a-sorting-network-for-4-inputs-classic-easy) | Classic | Easy | External Sorting and Sorting Networks |
+
+## Memory allocation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Design Memory Allocator](../13-design-problems/05-system-style-design.md#p9-design-memory-allocator-leetcode-2502-medium) | [LeetCode 2502](https://leetcode.com/problems/design-memory-allocator/) | Medium | System-Style Design Problems |
+| [A fixed-size memory pool with a free list](../03-linked-lists-stacks-queues/10-array-based-lists-and-memory.md#p2-a-fixed-size-memory-pool-with-a-free-list-classic-medium) | Classic | Medium | Array-Based Lists and Memory |
+
+## Convex hull trick
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Convex hull trick](../09-dynamic-programming/15-dp-optimizations.md#p6-convex-hull-trick-classic-hard) | Classic | Hard | DP Optimizations |
+
+## Angular sweep
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Number of Visible Points](../11-math-geometry-games/07-computational-geometry.md#p12-maximum-number-of-visible-points-leetcode-1610-hard) | [LeetCode 1610](https://leetcode.com/problems/maximum-number-of-visible-points/) | Hard | Computational Geometry |
+
+## Retrograde game analysis
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Cat and Mouse](../11-math-geometry-games/08-game-theory.md#p11-cat-and-mouse-leetcode-913-hard) | [LeetCode 913](https://leetcode.com/problems/cat-and-mouse/) | Hard | Game Theory |
+
+## Mobius inversion
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Count coprime pairs with Mobius inversion](../11-math-geometry-games/11-gcd-counting-and-mobius.md#p4-count-coprime-pairs-with-mobius-inversion-classic-advanced) | Classic | Advanced | GCD Counting and Mobius Inversion |
+
+## Hashing
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Encode and Decode TinyURL](../13-design-problems/04-hashing-and-randomized-design.md#p3-encode-and-decode-tinyurl-leetcode-535-medium) | [LeetCode 535](https://leetcode.com/problems/encode-and-decode-tinyurl/) | Medium | Hashing and Randomized Design |
+| [Find Duplicate Subtrees](../07-trees/05-tree-construction-and-serialization.md#p10-find-duplicate-subtrees-leetcode-652-medium) | [LeetCode 652](https://leetcode.com/problems/find-duplicate-subtrees/) | Medium | Tree Construction and Serialization |
+| [Number of Distinct Islands](../08-graphs/03-grid-graphs.md#p11-number-of-distinct-islands-leetcode-694-medium-premium) | [LeetCode 694](https://leetcode.com/problems/number-of-distinct-islands/) (Premium) | Medium | Grid Graphs |
+| [Consistent hashing](../12-advanced-data-structures/11-probabilistic-data-structures.md#p3-consistent-hashing-classic-medium) | Classic | Medium | Probabilistic Data Structures |
+| [Tree isomorphism with canonical hashing](../08-graphs/19-cuts-and-general-matching.md#p1-tree-isomorphism-with-canonical-hashing-classic-medium) | Classic | Medium | Cuts, General Matching and Graph Theory |
+| [Zobrist hashing of a board](../02-arrays-strings-hashing/08-advanced-hashing.md#p1-zobrist-hashing-of-a-board-classic-medium) | Classic | Medium | Advanced Hashing |
+
+## Parallel binary search
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Parallel binary search](../05-core-patterns/20-offline-query-processing.md#p5-parallel-binary-search-classic-advanced) | Classic | Advanced | Offline Query Processing |
+
+## Boyer-Moore voting
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Majority Element](../02-arrays-strings-hashing/01-arrays-from-zero.md#p6-majority-element-leetcode-169-easy) | [LeetCode 169](https://leetcode.com/problems/majority-element/) | Easy | Arrays From Zero |
+| [Majority Element II](../02-arrays-strings-hashing/01-arrays-from-zero.md#p9-majority-element-ii-leetcode-229-medium) | [LeetCode 229](https://leetcode.com/problems/majority-element-ii/) | Medium | Arrays From Zero |
+
+## 2D difference array
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Increment Submatrices by One](../05-core-patterns/07-difference-array-and-sweep-line.md#p7-increment-submatrices-by-one-leetcode-2536-medium) | [LeetCode 2536](https://leetcode.com/problems/increment-submatrices-by-one/) | Medium | Difference Arrays and Sweep Line |
+| [Stamping the Grid](../05-core-patterns/07-difference-array-and-sweep-line.md#p16-stamping-the-grid-leetcode-2132-hard) | [LeetCode 2132](https://leetcode.com/problems/stamping-the-grid/) | Hard | Difference Arrays and Sweep Line |
+
+## Manhattan rotation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Minimize Manhattan Distances](../11-math-geometry-games/07-computational-geometry.md#p13-minimize-manhattan-distances-leetcode-3102-hard) | [LeetCode 3102](https://leetcode.com/problems/minimize-manhattan-distances/) | Hard | Computational Geometry |
+
+## Subarray bitwise states
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Bitwise ORs of Subarrays](../05-core-patterns/17-bit-manipulation.md#p18-bitwise-ors-of-subarrays-leetcode-898-medium) | [LeetCode 898](https://leetcode.com/problems/bitwise-ors-of-subarrays/) | Medium | Bit Manipulation |
+| [Find a Value of a Mysterious Function Closest to Target](../12-advanced-data-structures/04-sparse-table-and-rmq.md#p4-find-a-value-of-a-mysterious-function-closest-to-target-leetcode-1521-hard) | [LeetCode 1521](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) | Hard | Sparse Table and Range Minimum Queries |
+
+## Greedy reach extension
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Jump Game II](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p7-jump-game-ii-leetcode-45-medium) | [LeetCode 45](https://leetcode.com/problems/jump-game-ii/) | Medium | Greedy Foundations |
+| [Jump Game](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p6-jump-game-leetcode-55-medium) | [LeetCode 55](https://leetcode.com/problems/jump-game/) | Medium | Greedy Foundations |
+| [Patching Array](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p16-patching-array-leetcode-330-hard) | [LeetCode 330](https://leetcode.com/problems/patching-array/) | Hard | Greedy Foundations |
+| [Minimum Number of Taps to Open to Water a Garden](../06-recursion-backtracking-greedy/06-greedy-foundations.md#p15-minimum-number-of-taps-to-open-to-water-a-garden-leetcode-1326-hard) | [LeetCode 1326](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/) | Hard | Greedy Foundations |
+
+## Grid simulation
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Game of Life](../02-arrays-strings-hashing/05-matrix-problems.md#p13-game-of-life-leetcode-289-medium) | [LeetCode 289](https://leetcode.com/problems/game-of-life/) | Medium | Matrix Problems |
+| [Candy Crush](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p12-candy-crush-leetcode-723-medium-premium) | [LeetCode 723](https://leetcode.com/problems/candy-crush/) (Premium) | Medium | Simulation, Enumeration and Brainteasers |
+| [Walking Robot Simulation](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p3-walking-robot-simulation-leetcode-874-medium) | [LeetCode 874](https://leetcode.com/problems/walking-robot-simulation/) | Medium | Simulation, Enumeration and Brainteasers |
+| [Where Will the Ball Fall](../02-arrays-strings-hashing/06-simulation-and-enumeration.md#p4-where-will-the-ball-fall-leetcode-1706-medium) | [LeetCode 1706](https://leetcode.com/problems/where-will-the-ball-fall/) | Medium | Simulation, Enumeration and Brainteasers |
+
+## Circular array by doubling
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Next Greater Element II](../05-core-patterns/12-monotonic-stack.md#p5-next-greater-element-ii-leetcode-503-medium) | [LeetCode 503](https://leetcode.com/problems/next-greater-element-ii/) | Medium | Monotonic Stack |
+
+## Interval scheduling
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Activity selection](../06-recursion-backtracking-greedy/07-greedy-classics.md#p1-activity-selection-classic-easy) | Classic | Easy | Classic Greedy Algorithms |
+| [Non-overlapping Intervals](../05-core-patterns/09-merge-intervals.md#p6-non-overlapping-intervals-leetcode-435-medium) | [LeetCode 435](https://leetcode.com/problems/non-overlapping-intervals/) | Medium | Merge Intervals |
+| [Minimum Number of Arrows to Burst Balloons](../05-core-patterns/09-merge-intervals.md#p7-minimum-number-of-arrows-to-burst-balloons-leetcode-452-medium) | [LeetCode 452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | Medium | Merge Intervals |
+| [Maximum Length of Pair Chain](../09-dynamic-programming/06-longest-increasing-subsequence.md#p5-maximum-length-of-pair-chain-leetcode-646-medium) | [LeetCode 646](https://leetcode.com/problems/maximum-length-of-pair-chain/) | Medium | Longest Increasing Subsequence |
+| [Set Intersection Size At Least Two](../04-sorting-searching/05-custom-sorting.md#p9-set-intersection-size-at-least-two-leetcode-757-hard) | [LeetCode 757](https://leetcode.com/problems/set-intersection-size-at-least-two/) | Hard | Sorting With a Custom Order |
+
+## Cartesian tree
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Cartesian tree from an array](../07-trees/09-splay-tree-and-treap.md#p1-cartesian-tree-from-an-array-classic-medium) | Classic | Medium | Splay Trees and Treaps |
+
+## Implicit graph
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Open the Lock](../08-graphs/04-bfs-shortest-path-patterns.md#p6-open-the-lock-leetcode-752-medium) | [LeetCode 752](https://leetcode.com/problems/open-the-lock/) | Medium | BFS Shortest Path Patterns |
+| [Minimum Knight Moves](../08-graphs/04-bfs-shortest-path-patterns.md#p9-minimum-knight-moves-leetcode-1197-medium-premium) | [LeetCode 1197](https://leetcode.com/problems/minimum-knight-moves/) (Premium) | Medium | BFS Shortest Path Patterns |
+| [Bus Routes](../08-graphs/04-bfs-shortest-path-patterns.md#p13-bus-routes-leetcode-815-hard) | [LeetCode 815](https://leetcode.com/problems/bus-routes/) | Hard | BFS Shortest Path Patterns |
+
+## Pigeonhole principle
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Maximum Gap](../04-sorting-searching/04-non-comparison-sorts.md#p4-maximum-gap-leetcode-164-medium) | [LeetCode 164](https://leetcode.com/problems/maximum-gap/) | Medium | Counting, Radix and Bucket Sort |
+| [Smallest Integer Divisible by K](../11-math-geometry-games/03-modular-arithmetic.md#p4-smallest-integer-divisible-by-k-leetcode-1015-medium) | [LeetCode 1015](https://leetcode.com/problems/smallest-integer-divisible-by-k/) | Medium | Modular Arithmetic |
+
+## Monotonic pointers
+
+| Problem | Source | Difficulty | Chapter |
+|---|---|---|---|
+| [Interval List Intersections](../05-core-patterns/09-merge-intervals.md#p4-interval-list-intersections-leetcode-986-medium) | [LeetCode 986](https://leetcode.com/problems/interval-list-intersections/) | Medium | Merge Intervals |
